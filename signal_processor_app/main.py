@@ -3494,6 +3494,8 @@ class BatchCompareTab(QWidget):
         self.second_slice_start_spin = QDoubleSpinBox()
         self.second_slice_start_spin.setRange(0, 100)
         self.second_slice_start_spin.setSuffix(" s")
+        self.second_slice_start_spin.setToolTip(
+            "显示窗口起点。按原文件绝对时间填（如 5.0），或按相对预处理起点的偏移填（如 0.0）")
         second_slice_layout.addWidget(QLabel("第二时间切片起始:"))
         second_slice_layout.addWidget(self.second_slice_start_spin)
         
@@ -3501,6 +3503,8 @@ class BatchCompareTab(QWidget):
         self.second_slice_end_spin.setRange(0, 100)
         self.second_slice_end_spin.setSuffix(" s")
         self.second_slice_end_spin.setValue(0.1)
+        self.second_slice_end_spin.setToolTip(
+            "显示窗口终点，与起点同一套时间基准（如 5.5 或 0.5）")
         second_slice_layout.addWidget(QLabel("第二时间切片结束:"))
         second_slice_layout.addWidget(self.second_slice_end_spin)
         
@@ -3998,16 +4002,41 @@ class BatchCompareTab(QWidget):
             QMessageBox.warning(self, "提示", "第二时间切片结束时间必须大于起始时间")
             return
         
+        applied = 0
         for group in self.groups:
-            proc_meta = group.get('proc_meta', {})
-            original_start = proc_meta.get('slice_start', 0)
-            
-            display_start_time = original_start + start_time
-            display_end_time = original_start + end_time
-            
+            proc_meta = group.get('proc_meta') or {}
+            fs = group.get('fs') or proc_meta.get('fs') or 1.0
+            slice_start = proc_meta.get('slice_start', 0.0)
+            raw = group.get('proc_data')
+            if raw is None:
+                raw = group.get('data')
+            data_len = len(raw) if raw is not None else 0
+            slice_end = proc_meta.get('slice_end', slice_start + data_len / fs)
+
+            # 兼容两种填法：
+            #   起始 >= 预处理切片起点 -> 按原文件绝对时间（如 5.0~5.5s）
+            #   起始 <  预处理切片起点 -> 按相对切片起点的偏移（如 0.0~0.5s）
+            if start_time >= slice_start:
+                display_start_time = start_time
+                display_end_time = end_time
+            else:
+                display_start_time = slice_start + start_time
+                display_end_time = slice_start + end_time
+
+            display_start_time = max(slice_start, min(display_start_time, slice_end))
+            display_end_time = max(slice_start, min(display_end_time, slice_end))
+            if display_end_time <= display_start_time:
+                log(f"[Batch] 组 {group.get('label')} 第二时间切片超出预处理范围，已跳过")
+                continue
+
             group['display_slice_start'] = display_start_time
             group['display_slice_end'] = display_end_time
+            applied += 1
         
+        if applied == 0:
+            QMessageBox.warning(self, "提示", "第二时间切片超出预处理范围，请检查起止时间")
+            return
+
         log(f"[Batch] 应用第二时间切片: {start_time}s - {end_time}s")
         self.visualize_waveforms()
     
@@ -4479,27 +4508,29 @@ class BatchCompareTab(QWidget):
                 
                 all_data = []
                 all_time_ranges = []
+                all_groups = []
                 
                 for i, group in enumerate(self.groups):
                     data = self.get_channel_data(group, channel_name)
                     if data is not None:
-                        proc_meta = group.get('proc_meta', {})
-                        slice_start = proc_meta.get('slice_start', 0)
+                        proc_meta = group.get('proc_meta') or {}
+                        fs = group.get('fs') or proc_meta.get('fs') or 1.0
+                        slice_start = proc_meta.get('slice_start', 0.0)
                         display_start = group.get('display_slice_start', slice_start)
-                        display_end = group.get('display_slice_end', slice_start + len(data) / group['fs'])
-                        
-                        if display_start > slice_start:
-                            offset_start = int((display_start - slice_start) * group['fs'])
-                            offset_end = int((display_end - slice_start) * group['fs'])
-                            data = data[offset_start:offset_end]
-                        
-                        all_data.append(data)
+                        display_end = group.get('display_slice_end', slice_start + len(data) / fs)
+                        # 显示窗口 -> 预处理切片内的相对索引（第二切片按绝对/相对时间填都能对上）
+                        offset_start = max(0, int(round((display_start - slice_start) * fs)))
+                        offset_end = min(len(data), int(round((display_end - slice_start) * fs)))
+                        if offset_end <= offset_start:
+                            continue
+                        all_groups.append(group)
+                        all_data.append(data[offset_start:offset_end])
                         all_time_ranges.append((display_start, display_end))
                 
                 if not all_data:
                     continue
                 
-                for i, (group, data, (display_start, display_end)) in enumerate(zip(self.groups, all_data, all_time_ranges)):
+                for i, (group, data, (display_start, display_end)) in enumerate(zip(all_groups, all_data, all_time_ranges)):
                     if use_downsample and len(data) > downsample_points:
                         from scipy import signal
                         data = signal.resample(data, downsample_points)
@@ -4584,129 +4615,168 @@ class BatchCompareTab(QWidget):
             md_content += "### 通道波形对比\n\n"
             
             import itertools
+
+            def _display_segment(group, data):
+                """把第二时间切片换算成预处理数据内的索引，返回 (片段, 绝对起点, 绝对终点)。"""
+                proc_meta = group.get('proc_meta') or {}
+                fs = group.get('fs') or proc_meta.get('fs') or 1.0
+                slice_start = proc_meta.get('slice_start', 0.0)
+                display_start = group.get('display_slice_start', slice_start)
+                display_end = group.get('display_slice_end', slice_start + len(data) / fs)
+                i0 = max(0, int(round((display_start - slice_start) * fs)))
+                i1 = min(len(data), int(round((display_end - slice_start) * fs)))
+                if i1 <= i0:
+                    return None, display_start, display_end
+                return data[i0:i1], display_start, display_end
+
             for ch_idx, channel_name in enumerate(channels):
                 channel_results = [r for r in self.result_data if r.get('channel') == channel_name]
                 pairs = list(itertools.combinations(labels, 2))
                 n_pairs = len(pairs)
                 
                 n_rows = n_groups + n_groups + n_pairs + n_pairs
-                n_cols = 1
-                
-                fig_height = n_rows * 1.8
+                row_h = 1.6  # 每行 1.6 英寸，按行数延长；不再压到 24 英寸
+                fig_height = max(6.0, n_rows * row_h)
                 fig_width = 12.0
-                if fig_height > 24:
-                    fig_height = 24
-                figsize = (fig_width, fig_height)
                 
-                fig, axes = plt.subplots(n_rows, n_cols, figsize=figsize)
+                fig, axes = plt.subplots(n_rows, 1, figsize=(fig_width, fig_height), squeeze=False)
+                axes = axes[:, 0]
+                
+                # 每段最后一行才显示 x 刻度和 xlabel，其余行隐藏，避免被下一张子图盖住
+                block_ends = {
+                    n_groups - 1,
+                    2 * n_groups - 1,
+                    2 * n_groups + n_pairs - 1,
+                    2 * n_groups + 2 * n_pairs - 1,
+                }
+                
+                def _finish_axis(ax, idx, xlabel=None):
+                    ax.tick_params(axis='both', labelsize=8)
+                    ax.grid(True, alpha=0.3)
+                    if idx in block_ends:
+                        if xlabel:
+                            ax.set_xlabel(xlabel, fontsize=8)
+                    else:
+                        ax.tick_params(axis='x', labelbottom=False)
                 
                 row_idx = 0
                 
                 for i, group in enumerate(self.groups):
+                    ax = axes[row_idx]
                     data = self.get_channel_data(group, channel_name)
                     if data is not None:
-                        if use_downsample and len(data) > downsample_points:
-                            from scipy import signal
-                            data = signal.resample(data, downsample_points)
-                        
-                        display_start = group.get('display_slice_start', 0)
-                        display_end = group.get('display_slice_end', len(data) / group['fs'])
-                        t = np.linspace(display_start, display_end, len(data))
-                        axes[row_idx].plot(t, data, linewidth=1.0)
-                        axes[row_idx].set_title(f"时域 - {group['label']}", fontsize=10)
-                        axes[row_idx].set_xlabel("时间(s)", fontsize=8)
-                        axes[row_idx].tick_params(axis='both', labelsize=8)
-                        axes[row_idx].grid(True, alpha=0.3)
+                        seg, t0, t1 = _display_segment(group, data)
+                        if seg is not None and len(seg) > 1:
+                            if use_downsample and len(seg) > downsample_points:
+                                from scipy import signal
+                                seg = signal.resample(seg, downsample_points)
+                            t = np.linspace(t0, t1, len(seg))
+                            ax.plot(t, seg, linewidth=0.8)
+                        else:
+                            ax.text(0.5, 0.5, "无显示切片数据", ha='center', va='center',
+                                    transform=ax.transAxes, fontsize=9)
+                    ax.set_title(f"时域 - {group['label']}", fontsize=10, pad=4)
+                    _finish_axis(ax, row_idx, "时间 (s)")
                     row_idx += 1
                 
                 for i, group in enumerate(self.groups):
+                    ax = axes[row_idx]
                     data = self.get_channel_data(group, channel_name)
                     if data is not None:
-                        if use_downsample and len(data) > downsample_points:
+                        seg, _, _ = _display_segment(group, data)
+                        if seg is not None and len(seg) > 1:
                             from scipy import signal
-                            data = signal.resample(data, downsample_points)
-                        
-                        fs = group['fs']
-                        from scipy import signal
-                        f, Pxx = signal.welch(data, fs=fs, nperseg=min(len(data), 1024))
-                        axes[row_idx].semilogy(f, Pxx, linewidth=1.0)
-                        axes[row_idx].set_xlim(0, fs/2)
-                        axes[row_idx].set_title(f"频域 - {group['label']}", fontsize=10)
-                        axes[row_idx].set_xlabel("频率(Hz)", fontsize=8)
-                        axes[row_idx].tick_params(axis='both', labelsize=8)
-                        axes[row_idx].grid(True, alpha=0.3)
+                            if use_downsample and len(seg) > downsample_points:
+                                seg = signal.resample(seg, downsample_points)
+                            fs = group['fs']
+                            f, Pxx = signal.welch(seg, fs=fs, nperseg=min(len(seg), 1024))
+                            ax.semilogy(f, Pxx, linewidth=0.8)
+                            ax.set_xlim(0, fs / 2)
+                        else:
+                            ax.text(0.5, 0.5, "无显示切片数据", ha='center', va='center',
+                                    transform=ax.transAxes, fontsize=9)
+                    ax.set_title(f"频域 - {group['label']}", fontsize=10, pad=4)
+                    _finish_axis(ax, row_idx, "频率 (Hz)")
                     row_idx += 1
                 
                 for (label_a, label_b) in pairs:
+                    ax = axes[row_idx]
                     result = None
                     for r in channel_results:
-                        if (r.get('group_a') == label_a and r.get('group_b') == label_b and r.get('domain') == '时域') or \
-                           (r.get('group_a') == label_b and r.get('group_b') == label_a and r.get('domain') == '时域'):
+                        if (r.get('domain') == '时域' and
+                                ((r.get('group_a') == label_a and r.get('group_b') == label_b) or
+                                 (r.get('group_a') == label_b and r.get('group_b') == label_a))):
                             result = r
                             break
                     
                     if result:
                         data_a = result.get('data_a')
                         data_b = result.get('data_b')
+                        method = result.get('method', '')
                         corr_value = result.get('value', 0)
                         
                         if data_a is not None and data_b is not None:
                             max_points = min(len(data_a), len(data_b), 500)
-                            axes[row_idx].scatter(data_a[:max_points], data_b[:max_points], s=2, alpha=0.4)
-                            axes[row_idx].set_title(f"时域相关性 - {label_a} vs {label_b}", fontsize=10)
-                            axes[row_idx].set_xlabel(label_a, fontsize=8)
-                            axes[row_idx].set_ylabel(label_b, fontsize=8)
-                            axes[row_idx].tick_params(axis='both', labelsize=8)
-                            axes[row_idx].grid(True, alpha=0.3)
-                            axes[row_idx].text(0.05, 0.95, f"相关性系数: {corr_value:.4f}", 
-                                              transform=axes[row_idx].transAxes, 
-                                              ha='left', va='top', fontsize=8,
-                                              bbox=dict(boxstyle='round', facecolor='white', alpha=0.8))
+                            ax.scatter(data_a[:max_points], data_b[:max_points], s=2, alpha=0.4)
+                            ax.text(0.05, 0.95, f"{method}: {corr_value:.4f}",
+                                    transform=ax.transAxes, ha='left', va='top', fontsize=8,
+                                    bbox=dict(boxstyle='round', facecolor='white', alpha=0.8))
+                            ax.set_ylabel(label_b, fontsize=8)
                         else:
-                            axes[row_idx].text(0.5, 0.5, 
-                                              f"{label_a} vs {label_b}\n值: {corr_value:.6f}", 
-                                              ha='center', va='center', fontsize=10)
+                            ax.text(0.5, 0.5, f"{label_a} vs {label_b}\n值: {corr_value:.6f}",
+                                    ha='center', va='center', fontsize=9, transform=ax.transAxes)
                     else:
-                        axes[row_idx].text(0.5, 0.5, f"{label_a} vs {label_b}\n无时域数据", 
-                                          ha='center', va='center', fontsize=10)
+                        ax.text(0.5, 0.5, f"{label_a} vs {label_b}\n无时域数据",
+                                ha='center', va='center', fontsize=9, transform=ax.transAxes)
+                    
+                    ax.set_title(f"时域 - {label_a} vs {label_b}", fontsize=10, pad=4)
+                    _finish_axis(ax, row_idx, label_a)
                     row_idx += 1
                 
                 for (label_a, label_b) in pairs:
+                    ax = axes[row_idx]
                     result = None
                     for r in channel_results:
-                        if (r.get('group_a') == label_a and r.get('group_b') == label_b and r.get('domain') == '频域') or \
-                           (r.get('group_a') == label_b and r.get('group_b') == label_a and r.get('domain') == '频域'):
+                        if (r.get('domain') == '频域' and
+                                ((r.get('group_a') == label_a and r.get('group_b') == label_b) or
+                                 (r.get('group_a') == label_b and r.get('group_b') == label_a))):
                             result = r
                             break
                     
                     if result:
                         data_a = result.get('data_a')
                         data_b = result.get('data_b')
+                        method = result.get('method', '')
                         corr_value = result.get('value', 0)
                         
                         if data_a is not None and data_b is not None:
-                            max_points = min(len(data_a), len(data_b), 500)
-                            axes[row_idx].scatter(data_a[:max_points], data_b[:max_points], s=2, alpha=0.4)
-                            axes[row_idx].set_title(f"频域相关性 - {label_a} vs {label_b}", fontsize=10)
-                            axes[row_idx].set_xlabel(label_a, fontsize=8)
-                            axes[row_idx].set_ylabel(label_b, fontsize=8)
-                            axes[row_idx].tick_params(axis='both', labelsize=8)
-                            axes[row_idx].grid(True, alpha=0.3)
-                            axes[row_idx].text(0.05, 0.95, f"相关性系数: {corr_value:.4f}", 
-                                              transform=axes[row_idx].transAxes, 
-                                              ha='left', va='top', fontsize=8,
-                                              bbox=dict(boxstyle='round', facecolor='white', alpha=0.8))
+                            # 频域面板必须画幅度谱，不能再用原始时域采样点
+                            sa = get_spectrum(data_a)
+                            sb = get_spectrum(data_b)
+                            n_s = min(len(sa), len(sb))
+                            if n_s > 1:
+                                la = np.log10(np.maximum(sa[:n_s], 1e-18))
+                                lb = np.log10(np.maximum(sb[:n_s], 1e-18))
+                                step = max(1, n_s // 3000)
+                                ax.scatter(la[::step], lb[::step], s=2, alpha=0.4)
+                                ax.set_ylabel(f"{label_b} log10幅度", fontsize=8)
+                            ax.text(0.05, 0.95, f"{method}: {corr_value:.4f}",
+                                    transform=ax.transAxes, ha='left', va='top', fontsize=8,
+                                    bbox=dict(boxstyle='round', facecolor='white', alpha=0.8))
                         else:
-                            axes[row_idx].text(0.5, 0.5, 
-                                              f"{label_a} vs {label_b}\n值: {corr_value:.6f}", 
-                                              ha='center', va='center', fontsize=10)
+                            ax.text(0.5, 0.5, f"{label_a} vs {label_b}\n值: {corr_value:.6f}",
+                                    ha='center', va='center', fontsize=9, transform=ax.transAxes)
                     else:
-                        axes[row_idx].text(0.5, 0.5, f"{label_a} vs {label_b}\n无频域数据", 
-                                          ha='center', va='center', fontsize=10)
+                        ax.text(0.5, 0.5, f"{label_a} vs {label_b}\n无频域数据",
+                                ha='center', va='center', fontsize=9, transform=ax.transAxes)
+                    
+                    ax.set_title(f"频域 - {label_a} vs {label_b}", fontsize=10, pad=4)
+                    _finish_axis(ax, row_idx, f"{label_a} log10幅度")
                     row_idx += 1
                 
-                fig.suptitle(f"通道 {channel_name} - 综合分析", fontsize=12)
-                fig.tight_layout(rect=[0.02, 0.02, 1, 0.96])
+                # 不再用 tight_layout：30+ 子图时它会失败并退回默认版式（顶/底大片空白、标题互相覆盖）
+                fig.suptitle(f"通道 {channel_name} - 综合分析", fontsize=14, y=0.995)
+                fig.subplots_adjust(left=0.10, right=0.965, top=0.975, bottom=0.015, hspace=0.65)
                 
                 path = os.path.join(report_dir, f"batch_{channel_name}.png")
                 fig.savefig(path, dpi=150, bbox_inches='tight')
