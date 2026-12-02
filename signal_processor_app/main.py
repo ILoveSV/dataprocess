@@ -3983,40 +3983,63 @@ class BatchCompareTab(QWidget):
         
         log(f"[Batch] 应用预处理: 切片[{start_time}-{end_time}s], 降采样={use_downsample}")
         
-        for i, group in enumerate(self.groups):
-            data = group['data']
-            fs = group['fs']
-            
-            start_idx = int(start_time * fs)
-            end_idx = int(end_time * fs)
-            
-            if start_idx >= len(data):
-                log(f"[Batch] 组 {group['label']} 起始索引超出范围")
-                continue
-            
-            end_idx = min(end_idx, len(data))
-            sliced_data = data[start_idx:end_idx]
-            
-            if use_downsample and len(sliced_data) > max_points:
-                from scipy import signal
-                sliced_data = signal.resample(sliced_data, max_points)
-            
-            group['proc_data'] = sliced_data
-            group['proc_meta'] = {
-                'fs': fs,
-                'slice_start': start_time,
-                'slice_end': end_time,
-                'downsampled': use_downsample,
-                'original_length': len(data),
-                'processed_length': len(sliced_data),
-                'channel_map': group['meta'].get('channel_map', {})
-            }
+        n_groups = len(self.groups)
+        if QMessageBox.question(
+                self, "确认应用预处理",
+                f"将对 {n_groups} 组数据重新切片并刷新波形对比图。\n"
+                f"数据较大时可能需要几秒到几十秒，期间界面会显示进度。\n\n是否继续？",
+                QMessageBox.Yes | QMessageBox.No, QMessageBox.Yes) != QMessageBox.Yes:
+            return
         
-        QMessageBox.information(self, "完成", f"已对 {len(self.groups)} 组数据应用预处理")
+        dlg = self._show_progress("正在应用预处理...", n_groups + 2)
+        try:
+            for i, group in enumerate(self.groups):
+                if dlg.wasCanceled():
+                    return
+                data = group['data']
+                fs = group['fs']
+                
+                start_idx = int(start_time * fs)
+                end_idx = int(end_time * fs)
+                
+                if start_idx >= len(data):
+                    log(f"[Batch] 组 {group['label']} 起始索引超出范围")
+                    continue
+                
+                end_idx = min(end_idx, len(data))
+                sliced_data = data[start_idx:end_idx]
+                
+                if use_downsample and len(sliced_data) > max_points:
+                    from scipy import signal
+                    sliced_data = signal.resample(sliced_data, max_points)
+                
+                group['proc_data'] = sliced_data
+                group['proc_meta'] = {
+                    'fs': fs,
+                    'slice_start': start_time,
+                    'slice_end': end_time,
+                    'downsampled': use_downsample,
+                    'original_length': len(data),
+                    'processed_length': len(sliced_data),
+                    'channel_map': group['meta'].get('channel_map', {})
+                }
+                dlg.setValue(i + 1)
+                dlg.setLabelText(f"正在切片: {group['label']} ({i+1}/{n_groups})")
+                QApplication.processEvents()
+            
+            dlg.setLabelText("正在刷新波形对比图...")
+            dlg.setValue(n_groups + 1)
+            QApplication.processEvents()
+            self.update_channel_combo()
+            self.visualize_waveforms()
+            dlg.setValue(n_groups + 2)
+            QApplication.processEvents()
+        finally:
+            dlg.close()
+        
         self.compute_btn.setEnabled(True)
         self.apply_second_slice_btn.setEnabled(True)
-        self.update_channel_combo()
-        self.visualize_waveforms()
+        QMessageBox.information(self, "完成", f"已对 {len(self.groups)} 组数据应用预处理")
     
     def apply_second_time_slice(self):
         start_time = self.second_slice_start_spin.value()
@@ -4128,6 +4151,18 @@ class BatchCompareTab(QWidget):
         self.add_report_btn.setEnabled(has_results)
         self.apply_proc_btn.setEnabled(len(self.groups) > 0)
     
+    def _show_progress(self, label, maximum):
+        """统一样式的模态进度框；调用方负责在循环里 processEvents。"""
+        dlg = QProgressDialog(label, "取消", 0, max(1, int(maximum)), self)
+        dlg.setWindowTitle("请稍候")
+        dlg.setWindowModality(Qt.WindowModal)
+        dlg.setMinimumDuration(0)
+        dlg.setAutoClose(False)
+        dlg.setValue(0)
+        dlg.show()
+        QApplication.processEvents()
+        return dlg
+    
     def compute_all_pairs(self):
         n_groups = len(self.groups)
         if n_groups < 2:
@@ -4164,6 +4199,15 @@ class BatchCompareTab(QWidget):
             QMessageBox.warning(self, "提示", "未找到通道数据")
             return
         
+        est_calls = n_groups * n_groups * len(selected_methods) * len(channels)
+        if QMessageBox.question(
+                self, "确认计算",
+                f"将计算 {n_groups} 组 × {len(channels)} 通道 × {len(selected_methods)} 种算法"
+                f"（约 {est_calls} 项）。\n"
+                f"数据较大时可能需要几十秒，期间界面会显示进度。\n\n是否继续？",
+                QMessageBox.Yes | QMessageBox.No, QMessageBox.Yes) != QMessageBox.Yes:
+            return
+        
         log(f"[Batch] 开始计算 {n_groups}×{n_groups} 两两相似性 (类型: {calc_type})")
         
         self.compute_btn.setEnabled(False)
@@ -4183,7 +4227,10 @@ class BatchCompareTab(QWidget):
             "取消", 0, total_tasks, self
         )
         self._progress_dialog.setWindowModality(Qt.WindowModal)
-        self._progress_dialog.setMinimumDuration(500)
+        self._progress_dialog.setMinimumDuration(0)
+        self._progress_dialog.setAutoClose(False)
+        self._progress_dialog.show()
+        QApplication.processEvents()
         
         tf_method = self.tf_method_combo.currentText()
         tf_params = self.get_tf_params()
@@ -4393,9 +4440,25 @@ class BatchCompareTab(QWidget):
             self._channels = channels if isinstance(channels, list) else []
             self._calc_type = calc_type
             
-            self.display_results(all_results)
-            self.update_heatmap_combo()
-            self.update_ui_state()
+            dlg = self._show_progress("正在整理计算结果...", 3)
+            try:
+                dlg.setLabelText("正在更新结果表格...")
+                dlg.setValue(1)
+                QApplication.processEvents()
+                self.display_results(all_results)
+                
+                dlg.setLabelText("正在更新热力图...")
+                dlg.setValue(2)
+                QApplication.processEvents()
+                self.update_heatmap_combo()
+                self.update_ui_state()
+                
+                dlg.setLabelText("正在绘制波形对比图...")
+                dlg.setValue(3)
+                QApplication.processEvents()
+                self.visualize_waveforms()
+            finally:
+                dlg.close()
             
             QMessageBox.information(self, "计算完成", 
                 f"成功完成 {len(all_results)} 项计算\n\n"
@@ -4403,8 +4466,6 @@ class BatchCompareTab(QWidget):
                 f"数据组数: {len(self.groups)}\n"
                 f"算法数: {len(self.heatmap_results)}\n"
                 f"通道数: {len(self._channels)}")
-            
-            self.visualize_waveforms()
         except Exception as e:
             log(f"[Batch] _on_compute_done 异常: {e}")
             import traceback
@@ -4695,6 +4756,7 @@ class BatchCompareTab(QWidget):
                 ax.tick_params(axis='both', labelsize=8)
                 ax.legend(fontsize=8)
                 ax.grid(True, alpha=0.3)
+                QApplication.processEvents()
             
             axes[-1].set_xlabel("频率 (Hz)" if mode == "频域波形" else "时间 (s)", fontsize=10)
             
@@ -4731,6 +4793,15 @@ class BatchCompareTab(QWidget):
             channels = self.get_all_channels()
             n_groups = len(self.groups)
             n_channels = len(channels)
+            
+            if QMessageBox.question(
+                    self, "确认生成报告",
+                    f"将为 {n_channels} 个通道生成报告图（每组 {n_groups} 组数据）。\n"
+                    f"组数较多时可能需要几十秒，期间界面会显示进度。\n\n是否继续？",
+                    QMessageBox.Yes | QMessageBox.No, QMessageBox.Yes) != QMessageBox.Yes:
+                return
+            
+            dlg = self._show_progress("正在生成报告图...", n_channels + 3 + len(self.heatmap_results))
             
             use_downsample = self.downsample_display_check.isChecked()
             downsample_points = self.downsample_display_spin.value()
@@ -4776,6 +4847,9 @@ class BatchCompareTab(QWidget):
                 return data[i0:i1], display_start, display_end
 
             for ch_idx, channel_name in enumerate(channels):
+                dlg.setLabelText(f"正在生成通道 {channel_name} 报告图...")
+                dlg.setValue(ch_idx)
+                QApplication.processEvents()
                 channel_results = [r for r in self.result_data if r.get('channel') == channel_name]
                 pairs = list(itertools.combinations(labels, 2))
                 n_pairs = len(pairs)
@@ -4952,10 +5026,15 @@ class BatchCompareTab(QWidget):
                 all_images.append(path)
                 md_content += f"#### 通道 {channel_name}\n\n"
                 md_content += f"![通道 {channel_name}](batch_{channel_name}.png)\n\n"
+                dlg.setValue(ch_idx + 1)
+                QApplication.processEvents()
             
             md_content += "### 相似度矩阵\n\n"
             
             for ch_idx, channel_name in enumerate(channels):
+                dlg.setLabelText(f"正在生成通道 {channel_name} 相似度矩阵...")
+                dlg.setValue(n_channels + 1 + ch_idx)
+                QApplication.processEvents()
                 channel_results = [r for r in self.result_data if r.get('channel') == channel_name]
                 
                 time_matrix = np.eye(n_groups)
@@ -5009,10 +5088,15 @@ class BatchCompareTab(QWidget):
                 all_images.append(path)
                 md_content += f"#### 通道 {channel_name} 相似度矩阵\n\n"
                 md_content += f"![矩阵 {channel_name}](matrix_{channel_name}.png)\n\n"
+                dlg.setValue(n_channels + 1 + ch_idx)
+                QApplication.processEvents()
             
             # 保存热力图
             md_content += "### 相似度热力图\n\n"
-            for alg_name in self.heatmap_results.keys():
+            for _hm_i, alg_name in enumerate(self.heatmap_results.keys()):
+                dlg.setLabelText(f"正在生成热力图: {alg_name}...")
+                dlg.setValue(n_channels + 2 + _hm_i)
+                QApplication.processEvents()
                 idx = self.heatmap_alg_combo.findText(alg_name)
                 if idx >= 0:
                     self.heatmap_alg_combo.setCurrentIndex(idx)
@@ -5094,11 +5178,19 @@ class BatchCompareTab(QWidget):
             )
             REPORT_MANAGER.add_block(block)
             
+            dlg.setValue(dlg.maximum())
+            QApplication.processEvents()
+            dlg.close()
             QMessageBox.information(self, "成功", 
                 f"报告BLOCK已添加\n共生成 {len(all_images)} 张图片")
             log(f"[Batch] 报告BLOCK添加成功，图片数: {len(all_images)}")
             
         except Exception as e:
+            try:
+                if 'dlg' in locals() and dlg is not None:
+                    dlg.close()
+            except Exception:
+                pass
             import traceback
             log(f"[Batch] add_report_block 异常: {e}")
             log(f"[Batch] 堆栈跟踪:\n{traceback.format_exc()}")
@@ -6101,6 +6193,18 @@ class BackgroundSubtractionTab(QWidget):
         self.compute_btn.setEnabled(has_data and has_bg_all)
         self.add_report_btn.setEnabled(has_results)
         self.apply_proc_btn.setEnabled(len(self.exp_groups) > 0)
+    
+    def _show_progress(self, label, maximum):
+        """统一样式的模态进度框；调用方负责在循环里 processEvents。"""
+        dlg = QProgressDialog(label, "取消", 0, max(1, int(maximum)), self)
+        dlg.setWindowTitle("请稍候")
+        dlg.setWindowModality(Qt.WindowModal)
+        dlg.setMinimumDuration(0)
+        dlg.setAutoClose(False)
+        dlg.setValue(0)
+        dlg.show()
+        QApplication.processEvents()
+        return dlg
     
     def compute_all_pairs(self):
         n_groups = len(self.exp_groups)
@@ -9001,12 +9105,36 @@ class ReportTab(QWidget):
             pass
 
     def _simple_md_to_html(self, text):
-        """简易markdown转HTML"""
+        """简易markdown转HTML（支持表格、标题、引用、图片）"""
         import html as html_mod
+        import re
+        from pathlib import Path
         lines = text.split('\n')
         out = []
         in_table = False
+        img_re = re.compile(r'^\s*!\[(.*?)\]\((.*?)\)\s*$')
         for line in lines:
+            m = img_re.match(line)
+            if m:
+                if in_table:
+                    out.append("</table>")
+                    in_table = False
+                alt, src = m.group(1), m.group(2).strip()
+                path = src
+                if not os.path.isabs(path):
+                    path = os.path.join(self.report_dir, path)
+                path = os.path.abspath(path)
+                if os.path.exists(path):
+                    try:
+                        uri = Path(path).as_uri()
+                    except Exception:
+                        uri = path
+                    out.append(
+                        f'<p><img src="{uri}" alt="{html_mod.escape(alt)}" '
+                        f'style="max-width:100%;"></p>')
+                else:
+                    out.append(f'<p>[图片未找到: {html_mod.escape(src)}]</p>')
+                continue
             esc = html_mod.escape(line)
             if line.startswith('# '):
                 out.append(f"<h1>{esc[2:]}</h1>")

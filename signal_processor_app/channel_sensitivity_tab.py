@@ -15,7 +15,7 @@ from PyQt5.QtWidgets import (
     QLabel, QPushButton, QComboBox, QFileDialog, QMessageBox,
     QDoubleSpinBox, QTableWidget, QTableWidgetItem, QHeaderView,
     QSplitter, QScrollArea, QAbstractItemView, QListWidget,
-    QListWidgetItem, QFormLayout, QLineEdit
+    QListWidgetItem, QFormLayout, QLineEdit, QApplication, QProgressDialog
 )
 from PyQt5.QtCore import Qt
 
@@ -36,6 +36,56 @@ from signal_processing import (
 )
 from visualization import create_canvas
 from matplotlib.backends.backend_qt5agg import NavigationToolbar2QT as NavigationToolbar
+
+
+def _fmt_time_range(t0, t1):
+    """按窗口长度自动选 s/ms/µs，给出绝对时间范围和宽度。"""
+    dur = t1 - t0
+    if dur < 1e-3:
+        return f"{t0*1e6:.3f}–{t1*1e6:.3f} µs（宽 {dur*1e6:.3f} µs）"
+    if dur < 1:
+        return f"{t0*1e3:.3f}–{t1*1e3:.3f} ms（宽 {dur*1e3:.3f} ms）"
+    return f"{t0:.6f}–{t1:.6f} s（宽 {dur:.6f} s）"
+
+
+def _time_axis_values(t0, t1, n):
+    """返回 (x, xlabel)：短窗口用相对窗口起点的 µs/ms，长窗口用绝对秒。"""
+    dur = t1 - t0
+    if dur < 1e-3:
+        return np.linspace(0.0, dur * 1e6, n), "相对窗口起点 (µs)"
+    if dur < 1:
+        return np.linspace(0.0, dur * 1e3, n), "相对窗口起点 (ms)"
+    return np.linspace(t0, t1, n), "时间 (s)"
+
+
+def _show_progress(parent, label, maximum):
+    dlg = QProgressDialog(label, "取消", 0, max(1, int(maximum)), parent)
+    dlg.setWindowTitle("请稍候")
+    dlg.setWindowModality(Qt.WindowModal)
+    dlg.setMinimumDuration(0)
+    dlg.setAutoClose(False)
+    dlg.setValue(0)
+    dlg.show()
+    QApplication.processEvents()
+    return dlg
+
+
+def _pick_secondary_peak_freq(avg_spectrum, fs):
+    """从平均谱里挑用于显示的高频峰：取幅度≥最大值20%的最高频峰。"""
+    freqs = np.linspace(0.0, fs / 2.0, len(avg_spectrum))
+    valid = freqs >= 1000.0
+    if not np.any(valid):
+        valid = freqs > 0
+    if not np.any(valid):
+        return 0.0
+    mag = avg_spectrum[valid]
+    fr = freqs[valid]
+    if mag.size == 0:
+        return 0.0
+    thresh = 0.2 * float(np.max(mag))
+    candidates = np.where(mag >= thresh)[0]
+    idx = int(candidates[np.argmax(fr[candidates])]) if candidates.size else int(np.argmax(mag))
+    return float(fr[idx])
 
 
 class BasicResponseSensitivityTab(QWidget):
@@ -136,15 +186,19 @@ class BasicResponseSensitivityTab(QWidget):
         second_slice_layout.addWidget(QLabel("起始时间:"))
         self.second_slice_start_spin = QDoubleSpinBox()
         self.second_slice_start_spin.setRange(0, 100)
+        self.second_slice_start_spin.setDecimals(6)
         self.second_slice_start_spin.setValue(0)
         self.second_slice_start_spin.setSuffix(" s")
+        self.second_slice_start_spin.setToolTip("相对一次切片起点，单位秒；可填 0.000010 = 10 µs")
         second_slice_layout.addWidget(self.second_slice_start_spin)
         
         second_slice_layout.addWidget(QLabel("结束时间:"))
         self.second_slice_end_spin = QDoubleSpinBox()
         self.second_slice_end_spin.setRange(0, 100)
+        self.second_slice_end_spin.setDecimals(6)
         self.second_slice_end_spin.setValue(0.1)
         self.second_slice_end_spin.setSuffix(" s")
+        self.second_slice_end_spin.setToolTip("相对一次切片起点，单位秒；可填 0.000100 = 100 µs")
         second_slice_layout.addWidget(self.second_slice_end_spin)
         
         self.apply_second_slice_btn = QPushButton("应用显示切片")
@@ -360,6 +414,14 @@ class BasicResponseSensitivityTab(QWidget):
             QMessageBox.warning(self, "提示", "第二时间切片结束时间必须大于起始时间")
             return
         
+        min_dur = 2.0 / self.fs
+        if (rel_end_time - rel_start_time) < min_dur:
+            QMessageBox.warning(
+                self, "提示",
+                f"当前采样率 {self.fs:.0f} Hz，最小可显示窗口约 {min_dur*1e6:.2f} µs（2 个采样点）。\n"
+                f"当前设置 {((rel_end_time-rel_start_time)*1e6):.3f} µs 太短，请增大窗口。")
+            return
+        
         slice_start = self.slice_start_spin.value()
         slice_end = self.slice_end_spin.value()
         slice_duration = slice_end - slice_start
@@ -456,26 +518,28 @@ class BasicResponseSensitivityTab(QWidget):
             self.sensitivity_table.setItem(row, 3, QTableWidgetItem(str(row + 1)))
     
     def find_secondary_slice(self):
-        all_spectra = self.exp_freq
-        if not all_spectra:
-            return 0, 100
+        """自动选二次切片：优先取 1 kHz 以上的显著高频峰，窗口取 5 个周期。
+
+        旧逻辑取全谱最大峰，经常落在 100 Hz 一类的低频包络上，
+        窗口会变成几十毫秒甚至整个切片；这里改为找高频峰，并限制窗口上限。
+        返回的是相对一次切片的样本下标。
+        """
+        spectra = list(getattr(self, 'exp_freq', [])) + list(getattr(self, 'bg_freq', []))
+        sliced = getattr(self, 'exp_sliced', None)
+        n_samples = len(sliced) if sliced is not None else 0
+        if not spectra or n_samples == 0:
+            return 0, min(n_samples, 4)
         
-        avg_spectrum = np.mean(all_spectra, axis=0)
-        max_idx = np.argmax(avg_spectrum)
-        freq_step = self.fs / len(avg_spectrum)
-        peak_freq = max_idx * freq_step
+        avg_spectrum = np.mean(spectra, axis=0)
+        peak_freq = _pick_secondary_peak_freq(avg_spectrum, self.fs)
+        window_duration = (5.0 / peak_freq) if peak_freq > 0 else 1e-3
         
-        if peak_freq > 0:
-            cycle_period = 1 / peak_freq
-            window_duration = 7 * cycle_period
-        else:
-            window_duration = 0.1
-        
-        n_samples = len(self.exp_sliced)
-        max_start = max(0, n_samples - int(window_duration * self.fs))
-        start_sample = max_start // 2
-        
-        return start_sample, start_sample + int(window_duration * self.fs)
+        min_samples = 4
+        max_samples = max(min_samples, min(n_samples // 2, int(0.05 * self.fs)))
+        win_samples = int(round(window_duration * self.fs))
+        win_samples = max(min_samples, min(win_samples, max_samples))
+        start_sample = max(0, (n_samples - win_samples) // 2)
+        return start_sample, start_sample + win_samples
     
     def visualize_all(self):
         self.visualize_time_domain()
@@ -484,17 +548,23 @@ class BasicResponseSensitivityTab(QWidget):
         self.visualize_freq_correlation()
     
     def visualize_time_domain(self):
-        if hasattr(self, 'display_slice_start'):
+        slice_start = self.slice_start_spin.value()
+        if getattr(self, 'display_slice_start', None) is not None:
             start_time = self.display_slice_start
             end_time = self.display_slice_end
+            offset_start = int(round((start_time - slice_start) * self.fs))
+            offset_end = int(round((end_time - slice_start) * self.fs))
         else:
-            start_idx, end_idx = self.find_secondary_slice()
-            start_time = start_idx / self.fs
-            end_time = end_idx / self.fs
+            offset_start, offset_end = self.find_secondary_slice()
+            start_time = slice_start + offset_start / self.fs
+            end_time = slice_start + offset_end / self.fs
         
-        slice_start = self.slice_start_spin.value()
-        offset_start = int((start_time - slice_start) * self.fs)
-        offset_end = int((end_time - slice_start) * self.fs)
+        n_avail = len(self.bg_sliced) if self.bg_sliced is not None else 0
+        offset_start = max(0, min(offset_start, n_avail))
+        offset_end = max(offset_start, min(offset_end, n_avail))
+        if offset_end <= offset_start:
+            log("[Basic] 第二时间切片为空，跳过时域可视化")
+            return
         
         fig = self.time_canvas.figure
         fig.clear()
@@ -518,14 +588,14 @@ class BasicResponseSensitivityTab(QWidget):
                         data = self.bg_sliced[offset_start:offset_end, i].flatten()
                     else:
                         data = self.bg_sliced[offset_start:offset_end].flatten()
-                    t = np.linspace(start_time, end_time, len(data))
+                    t, xlabel_txt = _time_axis_values(start_time, end_time, len(data))
                     ax.plot(t, data, linewidth=1.0, color='#FF9800')
                 else:
                     if self.n_channels > 1:
                         data = self.exp_sliced[offset_start:offset_end, i].flatten()
                     else:
                         data = self.exp_sliced[offset_start:offset_end].flatten()
-                    t = np.linspace(start_time, end_time, len(data))
+                    t, xlabel_txt = _time_axis_values(start_time, end_time, len(data))
                     ax.plot(t, data, linewidth=1.0, color='#2196F3')
                 
                 ax.tick_params(axis='both', labelsize=6, pad=3)
@@ -542,7 +612,7 @@ class BasicResponseSensitivityTab(QWidget):
                     ax.set_yticklabels([])
                 
                 if i == n_rows - 1:
-                    ax.set_xlabel("时间(s)", fontsize=7, labelpad=4)
+                    ax.set_xlabel(xlabel_txt, fontsize=7, labelpad=4)
                 else:
                     ax.set_xticklabels([])
         
@@ -555,7 +625,7 @@ class BasicResponseSensitivityTab(QWidget):
         ax_exp_title.text(0.5, 0.5, '实验组', ha='center', va='center', fontsize=12, fontweight='bold', color='#1565C0')
         ax_exp_title.set_axis_off()
         
-        fig.suptitle(f"时域对比（第二时间切片: {start_time:.3f}s - {end_time:.3f}s）", fontsize=14, fontweight='bold', y=1.02)
+        fig.suptitle(f"时域对比（第二时间切片: {_fmt_time_range(start_time, end_time)}）", fontsize=12, fontweight='bold', y=1.02)
         fig.subplots_adjust(top=0.94, bottom=0.06, left=0.06, right=0.98, hspace=0.6, wspace=0.5)
         self.time_canvas.draw()
     
@@ -878,17 +948,23 @@ class BasicResponseSensitivityTab(QWidget):
             
             all_images = []
             
-            if hasattr(self, 'display_slice_start'):
+            slice_start = self.slice_start_spin.value()
+            if getattr(self, 'display_slice_start', None) is not None:
                 start_time = self.display_slice_start
                 end_time = self.display_slice_end
+                offset_start = int(round((start_time - slice_start) * self.fs))
+                offset_end = int(round((end_time - slice_start) * self.fs))
             else:
-                start_idx, end_idx = self.find_secondary_slice()
-                start_time = start_idx / self.fs
-                end_time = end_idx / self.fs
+                offset_start, offset_end = self.find_secondary_slice()
+                start_time = slice_start + offset_start / self.fs
+                end_time = slice_start + offset_end / self.fs
             
-            slice_start = self.slice_start_spin.value()
-            offset_start = int((start_time - slice_start) * self.fs)
-            offset_end = int((end_time - slice_start) * self.fs)
+            n_avail = len(self.bg_sliced) if getattr(self, 'bg_sliced', None) is not None else 0
+            offset_start = max(0, min(offset_start, n_avail))
+            offset_end = max(offset_start, min(offset_end, n_avail))
+            if offset_end <= offset_start:
+                QMessageBox.warning(self, "提示", "第二时间切片为空，无法生成报告图")
+                return
             
             for i, channel_name in enumerate(self.channels):
                 n_subplots = 3
@@ -896,22 +972,20 @@ class BasicResponseSensitivityTab(QWidget):
                 figsize = calc_figsize(n_subplots * 2, n_cols=n_cols)
                 fig, axes = plt.subplots(n_subplots, n_cols, figsize=figsize)
                 
-                t = np.linspace(start_time, end_time, 
-                               len(self.bg_sliced[offset_start:offset_end, i].flatten()) 
-                               if self.n_channels > 1 else len(self.bg_sliced[offset_start:offset_end].flatten()))
-                
                 if self.n_channels > 1:
                     bg_data = self.bg_sliced[offset_start:offset_end, i].flatten()
                     exp_data = self.exp_sliced[offset_start:offset_end, i].flatten()
                 else:
                     bg_data = self.bg_sliced[offset_start:offset_end].flatten()
                     exp_data = self.exp_sliced[offset_start:offset_end].flatten()
-                
+                t, t_label = _time_axis_values(start_time, end_time, len(bg_data))
                 axes[0, 0].plot(t, bg_data, linewidth=1.0, color='orange')
+                axes[0, 0].set_xlabel(t_label, fontsize=8)
+                axes[0, 1].plot(t, exp_data, linewidth=1.0)
+                axes[0, 1].set_xlabel(t_label, fontsize=8)
                 axes[0, 0].set_title(f"背景组", fontsize=10)
                 axes[0, 0].tick_params(axis='both', labelsize=8)
                 
-                axes[0, 1].plot(t, exp_data, linewidth=1.0)
                 axes[0, 1].set_title(f"实验组", fontsize=10)
                 axes[0, 1].tick_params(axis='both', labelsize=8)
                 
@@ -965,8 +1039,9 @@ class BasicResponseSensitivityTab(QWidget):
             md_content += "\n"
             
             block = ReportBlock(
+                source_tab='通道敏感性分析',
                 title=f"敏感性分析 - {self.exp_state_mapper.get_state_name()}",
-                content=md_content,
+                content_md=md_content,
                 images=all_images
             )
             
@@ -1018,7 +1093,10 @@ class BasicResponseSensitivityTab(QWidget):
             
             md_content += "#### 2.1 时域二次切片对比\n\n"
             md_content += f"![时域对比](basic_time_viz.png)\n\n"
-            md_content += f"**说明**: 显示各通道背景组与实验组的时域信号对比，二次切片范围为 {self.find_secondary_slice()[0]/self.fs:.3f}s - {self.find_secondary_slice()[1]/self.fs:.3f}s。\n\n"
+            _s0, _s1 = self.find_secondary_slice()
+            _t0 = self.slice_start_spin.value() + _s0 / self.fs
+            _t1 = self.slice_start_spin.value() + _s1 / self.fs
+            md_content += f"**说明**: 显示各通道背景组与实验组的时域信号对比，二次切片范围为 {_fmt_time_range(_t0, _t1)}。\n\n"
             
             md_content += "#### 2.2 频域对比\n\n"
             md_content += f"![频域对比](basic_freq_viz.png)\n\n"
@@ -1042,15 +1120,20 @@ class BasicResponseSensitivityTab(QWidget):
             
             md_content += "\n"
             
-            report_path = os.path.join(report_dir, "basic_response_sensitivity_report.md")
-            with open(report_path, 'w', encoding='utf-8') as f:
-                f.write(md_content)
-            
+            # 先生成/保存图片，再写 md，避免打开 md 时图片还没落盘
             from report_manager import save_figure_to_file
+            try:
+                self.visualize_all()
+            except Exception as viz_err:
+                log(f"[Basic] 生成报告前刷新可视化失败: {viz_err}")
             save_figure_to_file(self.time_canvas.figure, os.path.join(report_dir, "basic_time_viz.png"))
             save_figure_to_file(self.freq_canvas.figure, os.path.join(report_dir, "basic_freq_viz.png"))
             save_figure_to_file(self.time_corr_canvas.figure, os.path.join(report_dir, "basic_time_corr.png"))
             save_figure_to_file(self.freq_corr_canvas.figure, os.path.join(report_dir, "basic_freq_corr.png"))
+            
+            report_path = os.path.join(report_dir, "basic_response_sensitivity_report.md")
+            with open(report_path, 'w', encoding='utf-8') as f:
+                f.write(md_content)
             
             QMessageBox.information(self, "完成", f"报告已生成: {report_path}")
             
@@ -1184,6 +1267,34 @@ class AzimuthDiffSensitivityTab(QWidget):
         slice_layout.addWidget(self.apply_slice_btn)
         
         left_layout.addWidget(slice_group)
+        
+        # 第二时间切片（显示窗口，相对一次切片）
+        second_slice_group = QGroupBox("第二时间切片（显示窗口，相对一次切片）")
+        second_slice_layout = QHBoxLayout(second_slice_group)
+        second_slice_layout.addWidget(QLabel("起始:"))
+        self.second_start_us = QDoubleSpinBox()
+        self.second_start_us.setRange(0, 10000000)
+        self.second_start_us.setDecimals(3)
+        self.second_start_us.setSuffix(" µs")
+        self.second_start_us.setValue(0)
+        self.second_start_us.setToolTip("相对一次切片起点；如 10 µs、100 µs")
+        second_slice_layout.addWidget(self.second_start_us)
+        
+        second_slice_layout.addWidget(QLabel("结束:"))
+        self.second_end_us = QDoubleSpinBox()
+        self.second_end_us.setRange(0, 10000000)
+        self.second_end_us.setDecimals(3)
+        self.second_end_us.setSuffix(" µs")
+        self.second_end_us.setValue(100)
+        self.second_end_us.setToolTip("相对一次切片起点；窗口至少 2 个采样点")
+        second_slice_layout.addWidget(self.second_end_us)
+        
+        self.apply_second_btn = QPushButton("应用显示切片")
+        self.apply_second_btn.clicked.connect(self.apply_second_time_slice)
+        self.apply_second_btn.setEnabled(False)
+        second_slice_layout.addWidget(self.apply_second_btn)
+        
+        left_layout.addWidget(second_slice_group)
         
         # 背景对消算法
         bg_sub_group = QGroupBox("背景对消算法")
@@ -1401,11 +1512,57 @@ class AzimuthDiffSensitivityTab(QWidget):
         self.bg2_sliced = self.bg2_data[start_idx:end_idx]
         
         log(f"[Azimuth] 时间切片: {start_time}s - {end_time}s, {len(self.exp1_sliced)} samples")
+        self.display_slice_start = None
+        self.display_slice_end = None
         self.apply_bg_btn.setEnabled(True)
+        if hasattr(self, 'apply_second_btn'):
+            self.apply_second_btn.setEnabled(True)
+        QMessageBox.information(self, "完成", f"时间切片已应用（{len(self.exp1_sliced)} 个采样点）")
+    
+    def apply_second_time_slice(self):
+        rel_start = self.second_start_us.value() * 1e-6
+        rel_end = self.second_end_us.value() * 1e-6
+        
+        if rel_start >= rel_end:
+            QMessageBox.warning(self, "提示", "第二时间切片结束必须大于起始")
+            return
+        
+        min_dur = 2.0 / self.fs
+        if (rel_end - rel_start) < min_dur:
+            QMessageBox.warning(
+                self, "提示",
+                f"当前采样率 {self.fs:.0f} Hz，最小窗口约 {min_dur*1e6:.2f} µs（2 个采样点）。\n"
+                f"当前 {((rel_end-rel_start)*1e6):.3f} µs 太短，请增大窗口。")
+            return
+        
+        slice_start = self.slice_start_spin.value()
+        slice_end = self.slice_end_spin.value()
+        if rel_end > (slice_end - slice_start) + 1e-12:
+            QMessageBox.warning(
+                self, "提示",
+                f"第二时间切片超出一时间切片范围（0 – {(slice_end-slice_start)*1e6:.1f} µs）。")
+            return
+        
+        if getattr(self, 'dbg1_data', None) is None:
+            QMessageBox.warning(self, "提示", "请先执行背景对消")
+            return
+        
+        self.display_slice_start = slice_start + rel_start
+        self.display_slice_end = slice_start + rel_end
+        log(f"[Azimuth] 第二时间切片: {_fmt_time_range(self.display_slice_start, self.display_slice_end)}")
+        self.visualize_all()
     
     def apply_background_subtraction(self):
         method = self.bg_method_combo.currentText()
         
+        if QMessageBox.question(
+                self, "确认背景对消",
+                f"将对 {self.n_channels} 个通道执行“{method}”背景对消。\n"
+                f"数据较大时可能需要几秒，期间会显示进度。\n\n是否继续？",
+                QMessageBox.Yes | QMessageBox.No, QMessageBox.Yes) != QMessageBox.Yes:
+            return
+        
+        dlg = _show_progress(self, "正在执行背景对消...", self.n_channels + 1)
         self.dbg1_data = []
         self.dbg2_data = []
         
@@ -1434,6 +1591,9 @@ class AzimuthDiffSensitivityTab(QWidget):
             
             self.dbg1_data.append(dbg1)
             self.dbg2_data.append(dbg2)
+            dlg.setValue(ch + 1)
+            dlg.setLabelText(f"背景对消: 通道 {ch+1}/{self.n_channels}")
+            QApplication.processEvents()
         
         if self.n_channels > 1:
             self.dbg1_data = np.column_stack(self.dbg1_data)
@@ -1446,6 +1606,9 @@ class AzimuthDiffSensitivityTab(QWidget):
         self.compute_corr_btn.setEnabled(True)
         self.gen_report_btn.setEnabled(True)
         
+        dlg.setValue(dlg.maximum())
+        QApplication.processEvents()
+        dlg.close()
         QMessageBox.information(self, "完成", "背景对消已完成")
     
     def compute_freq_domain(self):
@@ -1468,6 +1631,18 @@ class AzimuthDiffSensitivityTab(QWidget):
         method = self.corr_method_combo.currentText()
         is_time_domain = method in TIME_DOMAIN_METHODS
         
+        if getattr(self, 'dbg1_data', None) is None:
+            QMessageBox.warning(self, "提示", "请先执行背景对消")
+            return
+        
+        if QMessageBox.question(
+                self, "确认计算相关性",
+                f"将计算 {len(self.channels)} 个通道的“{method}”并刷新 4 张图。\n"
+                f"可能需要几秒，期间会显示进度。\n\n是否继续？",
+                QMessageBox.Yes | QMessageBox.No, QMessageBox.Yes) != QMessageBox.Yes:
+            return
+        
+        dlg = _show_progress(self, "正在计算相关性...", len(self.channels) + 1)
         self.correlation_results = {}
         self.sensitivity_results = []
         
@@ -1500,6 +1675,9 @@ class AzimuthDiffSensitivityTab(QWidget):
                     'Kb': kb,
                     'index': i
                 })
+                dlg.setValue(i + 1)
+                dlg.setLabelText(f"相关性: 通道 {i+1}/{len(self.channels)}")
+                QApplication.processEvents()
                 
             except Exception as e:
                 log(f"[Azimuth] 通道 {ch} 相关性计算失败: {e}")
@@ -1507,8 +1685,13 @@ class AzimuthDiffSensitivityTab(QWidget):
         
         self.sensitivity_results.sort(key=lambda x: x['Kb'])
         
+        dlg.setLabelText("正在绘图...")
+        dlg.setValue(dlg.maximum())
+        QApplication.processEvents()
         self.display_sensitivity_table()
         self.visualize_all()
+        dlg.close()
+        QMessageBox.information(self, "完成", "相关性计算完成")
     
     def display_sensitivity_table(self):
         self.sensitivity_table.setRowCount(len(self.sensitivity_results))
@@ -1519,26 +1702,23 @@ class AzimuthDiffSensitivityTab(QWidget):
             self.sensitivity_table.setItem(row, 2, QTableWidgetItem(str(row + 1)))
     
     def find_secondary_slice(self):
-        all_spectra = self.dbg1_freq + self.dbg2_freq
-        if not all_spectra:
-            return 0, 100
+        """自动选二次切片：优先取 1 kHz 以上的显著高频峰，窗口取 5 个周期。"""
+        spectra = list(getattr(self, 'dbg1_freq', [])) + list(getattr(self, 'dbg2_freq', []))
+        data = getattr(self, 'dbg1_data', None)
+        n_samples = len(data) if data is not None else 0
+        if not spectra or n_samples == 0:
+            return 0, min(n_samples, 4)
         
-        avg_spectrum = np.mean(all_spectra, axis=0)
-        max_idx = np.argmax(avg_spectrum)
-        freq_step = self.fs / len(avg_spectrum)
-        peak_freq = max_idx * freq_step
+        avg_spectrum = np.mean(spectra, axis=0)
+        peak_freq = _pick_secondary_peak_freq(avg_spectrum, self.fs)
+        window_duration = (5.0 / peak_freq) if peak_freq > 0 else 1e-3
         
-        if peak_freq > 0:
-            cycle_period = 1 / peak_freq
-            window_duration = 7 * cycle_period
-        else:
-            window_duration = 0.1
-        
-        n_samples = len(self.dbg1_data)
-        max_start = max(0, n_samples - int(window_duration * self.fs))
-        start_sample = max_start // 2
-        
-        return start_sample, start_sample + int(window_duration * self.fs)
+        min_samples = 4
+        max_samples = max(min_samples, min(n_samples // 2, int(0.05 * self.fs)))
+        win_samples = int(round(window_duration * self.fs))
+        win_samples = max(min_samples, min(win_samples, max_samples))
+        start_sample = max(0, (n_samples - win_samples) // 2)
+        return start_sample, start_sample + win_samples
     
     def visualize_all(self):
         self.visualize_time_domain()
@@ -1547,7 +1727,23 @@ class AzimuthDiffSensitivityTab(QWidget):
         self.visualize_freq_correlation()
     
     def visualize_time_domain(self):
-        start_idx, end_idx = self.find_secondary_slice()
+        slice_start = self.slice_start_spin.value()
+        if getattr(self, 'display_slice_start', None) is not None:
+            start_time = self.display_slice_start
+            end_time = self.display_slice_end
+            start_idx = int(round((start_time - slice_start) * self.fs))
+            end_idx = int(round((end_time - slice_start) * self.fs))
+        else:
+            start_idx, end_idx = self.find_secondary_slice()
+            start_time = slice_start + start_idx / self.fs
+            end_time = slice_start + end_idx / self.fs
+        
+        n_avail = len(self.dbg1_data) if getattr(self, 'dbg1_data', None) is not None else 0
+        start_idx = max(0, min(start_idx, n_avail))
+        end_idx = max(start_idx, min(end_idx, n_avail))
+        if end_idx <= start_idx:
+            log("[Azimuth] 第二时间切片为空，跳过时域可视化")
+            return
         
         fig = self.time_canvas.figure
         fig.clear()
@@ -1571,14 +1767,14 @@ class AzimuthDiffSensitivityTab(QWidget):
                         data = self.dbg1_data[start_idx:end_idx, i].flatten()
                     else:
                         data = self.dbg1_data[start_idx:end_idx].flatten()
-                    t = np.linspace(start_idx/self.fs, end_idx/self.fs, len(data))
+                    t, xlabel_txt = _time_axis_values(start_time, end_time, len(data))
                     ax.plot(t, data, linewidth=1.0, color='#FF9800')
                 else:
                     if self.n_channels > 1:
                         data = self.dbg2_data[start_idx:end_idx, i].flatten()
                     else:
                         data = self.dbg2_data[start_idx:end_idx].flatten()
-                    t = np.linspace(start_idx/self.fs, end_idx/self.fs, len(data))
+                    t, xlabel_txt = _time_axis_values(start_time, end_time, len(data))
                     ax.plot(t, data, linewidth=1.0, color='#2196F3')
                 
                 ax.tick_params(axis='both', labelsize=6, pad=3)
@@ -1595,7 +1791,7 @@ class AzimuthDiffSensitivityTab(QWidget):
                     ax.set_yticklabels([])
                 
                 if i == n_rows - 1:
-                    ax.set_xlabel("时间(s)", fontsize=7, labelpad=4)
+                    ax.set_xlabel(xlabel_txt, fontsize=7, labelpad=4)
                 else:
                     ax.set_xticklabels([])
         
@@ -1608,7 +1804,7 @@ class AzimuthDiffSensitivityTab(QWidget):
         ax_exp_title.text(0.5, 0.5, '去背景状态2', ha='center', va='center', fontsize=12, fontweight='bold', color='#1565C0')
         ax_exp_title.set_axis_off()
         
-        fig.suptitle(f"去背景时域二次切片对比（时间范围: {start_idx/self.fs:.3f}s - {end_idx/self.fs:.3f}s）", fontsize=14, fontweight='bold', y=1.02)
+        fig.suptitle(f"去背景时域二次切片对比（时间范围: {_fmt_time_range(start_time, end_time)}）", fontsize=12, fontweight='bold', y=1.02)
         fig.subplots_adjust(top=0.94, bottom=0.06, left=0.06, right=0.98, hspace=0.6, wspace=0.5)
         self.time_canvas.draw()
     
@@ -1906,12 +2102,11 @@ class AzimuthDiffSensitivityTab(QWidget):
             
             from experiment_state import STATE_REGISTRY
             state_names = []
-            exp_state_name = self.exp_state_mapper.get_state_name()
-            bg_state_name = self.bg_state_mapper.get_state_name()
-            if exp_state_name:
-                state_names.append(exp_state_name)
-            if bg_state_name and bg_state_name != exp_state_name:
-                state_names.append(bg_state_name)
+            for _mapper in (self.exp1_state_mapper, self.bg1_state_mapper,
+                            self.exp2_state_mapper, self.bg2_state_mapper):
+                _name = _mapper.get_state_name()
+                if _name and _name not in state_names:
+                    state_names.append(_name)
             
             md_content += STATE_REGISTRY.to_markdown_table(names=state_names)
             md_content += "\n"
@@ -1931,17 +2126,31 @@ class AzimuthDiffSensitivityTab(QWidget):
             
             all_images = []
             
-            if hasattr(self, 'display_slice_start'):
-                start_time = self.display_slice_start
-                end_time = self.display_slice_end
-            else:
-                start_idx, end_idx = self.find_secondary_slice()
-                start_time = start_idx / self.fs
-                end_time = end_idx / self.fs
+            if QMessageBox.question(
+                    self, "确认生成报告",
+                    f"将为 {self.n_channels} 个通道生成报告图。\n"
+                    f"可能需要十几秒，期间会显示进度。\n\n是否继续？",
+                    QMessageBox.Yes | QMessageBox.No, QMessageBox.Yes) != QMessageBox.Yes:
+                return
+            dlg = _show_progress(self, "正在生成报告图...", self.n_channels + 1)
             
             slice_start = self.slice_start_spin.value()
-            offset_start = int((start_time - slice_start) * self.fs)
-            offset_end = int((end_time - slice_start) * self.fs)
+            if getattr(self, 'display_slice_start', None) is not None:
+                start_time = self.display_slice_start
+                end_time = self.display_slice_end
+                offset_start = int(round((start_time - slice_start) * self.fs))
+                offset_end = int(round((end_time - slice_start) * self.fs))
+            else:
+                offset_start, offset_end = self.find_secondary_slice()
+                start_time = slice_start + offset_start / self.fs
+                end_time = slice_start + offset_end / self.fs
+            
+            n_avail = len(self.dbg1_data) if getattr(self, 'dbg1_data', None) is not None else 0
+            offset_start = max(0, min(offset_start, n_avail))
+            offset_end = max(offset_start, min(offset_end, n_avail))
+            if offset_end <= offset_start:
+                QMessageBox.warning(self, "提示", "第二时间切片为空，无法生成报告图")
+                return
             
             for i, channel_name in enumerate(self.channels):
                 n_subplots = 3
@@ -1949,23 +2158,21 @@ class AzimuthDiffSensitivityTab(QWidget):
                 figsize = calc_figsize(n_subplots * 2, n_cols=n_cols)
                 fig, axes = plt.subplots(n_subplots, n_cols, figsize=figsize)
                 
-                t = np.linspace(start_time, end_time, 
-                               len(self.bg_sliced[offset_start:offset_end, i].flatten()) 
-                               if self.n_channels > 1 else len(self.bg_sliced[offset_start:offset_end].flatten()))
-                
                 if self.n_channels > 1:
-                    bg_data = self.bg_sliced[offset_start:offset_end, i].flatten()
-                    exp_data = self.exp_sliced[offset_start:offset_end, i].flatten()
+                    bg_data = self.dbg1_data[offset_start:offset_end, i].flatten()
+                    exp_data = self.dbg2_data[offset_start:offset_end, i].flatten()
                 else:
-                    bg_data = self.bg_sliced[offset_start:offset_end].flatten()
-                    exp_data = self.exp_sliced[offset_start:offset_end].flatten()
-                
+                    bg_data = self.dbg1_data[offset_start:offset_end].flatten()
+                    exp_data = self.dbg2_data[offset_start:offset_end].flatten()
+                t, t_label = _time_axis_values(start_time, end_time, len(bg_data))
                 axes[0, 0].plot(t, bg_data, linewidth=1.0, color='orange')
-                axes[0, 0].set_title(f"背景组", fontsize=10)
+                axes[0, 0].set_xlabel(t_label, fontsize=8)
+                axes[0, 0].set_title(f"去背景状态1", fontsize=10)
                 axes[0, 0].tick_params(axis='both', labelsize=8)
                 
                 axes[0, 1].plot(t, exp_data, linewidth=1.0)
-                axes[0, 1].set_title(f"实验组", fontsize=10)
+                axes[0, 1].set_xlabel(t_label, fontsize=8)
+                axes[0, 1].set_title(f"去背景状态2", fontsize=10)
                 axes[0, 1].tick_params(axis='both', labelsize=8)
                 
                 from scipy import signal
@@ -1973,12 +2180,12 @@ class AzimuthDiffSensitivityTab(QWidget):
                 f_exp, Pxx_exp = signal.welch(exp_data, fs=self.fs, nperseg=min(len(exp_data), 1024))
                 
                 axes[1, 0].semilogy(f_bg, Pxx_bg, linewidth=1.0, color='orange')
-                axes[1, 0].set_title(f"背景组频谱", fontsize=10)
+                axes[1, 0].set_title(f"去背景状态1频谱", fontsize=10)
                 axes[1, 0].set_xlim(0, self.fs/2)
                 axes[1, 0].tick_params(axis='both', labelsize=8)
                 
                 axes[1, 1].semilogy(f_exp, Pxx_exp, linewidth=1.0)
-                axes[1, 1].set_title(f"实验组频谱", fontsize=10)
+                axes[1, 1].set_title(f"去背景状态2频谱", fontsize=10)
                 axes[1, 1].set_xlim(0, self.fs/2)
                 axes[1, 1].tick_params(axis='both', labelsize=8)
                 
@@ -2001,6 +2208,9 @@ class AzimuthDiffSensitivityTab(QWidget):
                 
                 md_content += f"#### 通道 {channel_name}\n\n"
                 md_content += f"![通道 {channel_name}](sensitivity_{channel_name}.png)\n\n"
+                dlg.setValue(i + 1)
+                dlg.setLabelText(f"报告图: 通道 {i+1}/{self.n_channels}")
+                QApplication.processEvents()
             
             md_content += "### 3. 敏感性排序\n\n"
             md_content += f"> **敏感性判断**: 相关性越小(Kb越小)，敏感性越高。\n\n"
@@ -2018,12 +2228,16 @@ class AzimuthDiffSensitivityTab(QWidget):
             md_content += "\n"
             
             block = ReportBlock(
-                title=f"敏感性分析 - {self.exp_state_mapper.get_state_name()}",
-                content=md_content,
+                source_tab='通道敏感性分析',
+                title=f"方位差异敏感性分析 - {self.exp1_state_mapper.get_state_name()}",
+                content_md=md_content,
                 images=all_images
             )
             
             REPORT_MANAGER.add_block(block)
+            dlg.setValue(dlg.maximum())
+            QApplication.processEvents()
+            dlg.close()
             QMessageBox.information(self, "成功", 
                 f"已添加报告BLOCK到Markdown报告Tab\n标题: {block.title}")
             
@@ -2043,6 +2257,14 @@ class AzimuthDiffSensitivityTab(QWidget):
                 return
             
             os.makedirs(report_dir, exist_ok=True)
+            
+            if QMessageBox.question(
+                    self, "确认生成报告",
+                    "将刷新 4 张可视化图、保存 PNG 并写入 markdown 报告。\n"
+                    "可能需要几秒，期间会显示进度。\n\n是否继续？",
+                    QMessageBox.Yes | QMessageBox.No, QMessageBox.Yes) != QMessageBox.Yes:
+                return
+            dlg = _show_progress(self, "正在生成报告...", 7)
             
             md_content = f"## 方位差异敏感性分析报告\n\n"
             
@@ -2075,7 +2297,13 @@ class AzimuthDiffSensitivityTab(QWidget):
             
             md_content += "#### 2.1 去背景时域二次切片对比\n\n"
             md_content += f"![时域对比](azimuth_time_viz.png)\n\n"
-            md_content += f"**说明**: 显示各通道去背景实验状态1与状态2的时域信号对比，二次切片范围为 {self.find_secondary_slice()[0]/self.fs:.3f}s - {self.find_secondary_slice()[1]/self.fs:.3f}s。\n\n"
+            if getattr(self, 'display_slice_start', None) is not None:
+                _t0, _t1 = self.display_slice_start, self.display_slice_end
+            else:
+                _s0, _s1 = self.find_secondary_slice()
+                _t0 = self.slice_start_spin.value() + _s0 / self.fs
+                _t1 = self.slice_start_spin.value() + _s1 / self.fs
+            md_content += f"**说明**: 显示各通道去背景实验状态1与状态2的时域信号对比，二次切片范围为 {_fmt_time_range(_t0, _t1)}。\n\n"
             
             md_content += "#### 2.2 去背景频域对比\n\n"
             md_content += f"![频域对比](azimuth_freq_viz.png)\n\n"
@@ -2099,19 +2327,45 @@ class AzimuthDiffSensitivityTab(QWidget):
             
             md_content += "\n"
             
+            # 先生成/保存图片，再写 md，避免打开 md 时图片还没落盘
+            from report_manager import save_figure_to_file
+            dlg.setLabelText("正在刷新可视化...")
+            dlg.setValue(1)
+            QApplication.processEvents()
+            try:
+                self.visualize_all()
+            except Exception as viz_err:
+                log(f"[Azimuth] 生成报告前刷新可视化失败: {viz_err}")
+            dlg.setValue(2)
+            QApplication.processEvents()
+            save_figure_to_file(self.time_canvas.figure, os.path.join(report_dir, "azimuth_time_viz.png"))
+            dlg.setValue(3)
+            QApplication.processEvents()
+            save_figure_to_file(self.freq_canvas.figure, os.path.join(report_dir, "azimuth_freq_viz.png"))
+            dlg.setValue(4)
+            QApplication.processEvents()
+            save_figure_to_file(self.time_corr_canvas.figure, os.path.join(report_dir, "azimuth_time_corr.png"))
+            dlg.setValue(5)
+            QApplication.processEvents()
+            save_figure_to_file(self.freq_corr_canvas.figure, os.path.join(report_dir, "azimuth_freq_corr.png"))
+            dlg.setValue(6)
+            QApplication.processEvents()
+            
             report_path = os.path.join(report_dir, "azimuth_diff_sensitivity_report.md")
             with open(report_path, 'w', encoding='utf-8') as f:
                 f.write(md_content)
-            
-            from report_manager import save_figure_to_file
-            save_figure_to_file(self.time_canvas.figure, os.path.join(report_dir, "azimuth_time_viz.png"))
-            save_figure_to_file(self.freq_canvas.figure, os.path.join(report_dir, "azimuth_freq_viz.png"))
-            save_figure_to_file(self.time_corr_canvas.figure, os.path.join(report_dir, "azimuth_time_corr.png"))
-            save_figure_to_file(self.freq_corr_canvas.figure, os.path.join(report_dir, "azimuth_freq_corr.png"))
+            dlg.setValue(7)
+            QApplication.processEvents()
+            dlg.close()
             
             QMessageBox.information(self, "完成", f"报告已生成: {report_path}")
             
         except Exception as e:
+            try:
+                if 'dlg' in locals() and dlg is not None:
+                    dlg.close()
+            except Exception:
+                pass
             log(f"[Azimuth] 生成报告失败: {e}")
             QMessageBox.warning(self, "错误", f"生成报告失败: {e}")
 
