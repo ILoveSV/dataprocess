@@ -39,12 +39,12 @@ from matplotlib.backends.backend_qt5agg import NavigationToolbar2QT as Navigatio
 
 
 def _fmt_time_range(t0, t1):
-    """按窗口长度自动选 s/ms/µs，给出绝对时间范围和宽度。"""
+    """按窗口长度自动选 s/ms/µs 描述，绝对时间用 6 位小数保证 µs 级可读。"""
     dur = t1 - t0
     if dur < 1e-3:
-        return f"{t0*1e6:.3f}–{t1*1e6:.3f} µs（宽 {dur*1e6:.3f} µs）"
+        return f"{t0:.6f}–{t1:.6f} s（宽 {dur*1e6:.3f} µs）"
     if dur < 1:
-        return f"{t0*1e3:.3f}–{t1*1e3:.3f} ms（宽 {dur*1e3:.3f} ms）"
+        return f"{t0:.6f}–{t1:.6f} s（宽 {dur*1e3:.3f} ms）"
     return f"{t0:.6f}–{t1:.6f} s（宽 {dur:.6f} s）"
 
 
