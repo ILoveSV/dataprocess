@@ -1167,7 +1167,8 @@ def compute_time_similarity(data_a, data_b, method_name, fs=1.0):
             indicators['方向'] = '正相关' if value > 0 else ('负相关' if value < 0 else '无相关')
         
         elif method_name in ['互相关系数', '归一化互相关']:
-            indicators['峰值位置'] = float(np.argmax(np.correlate(x, y, mode='full')) - (len(x)-1))
+            correlation = signal.correlate(x, y, mode='full', method='auto')
+            indicators['峰值位置'] = float(np.argmax(correlation) - (len(x)-1))
             indicators['归一化值'] = float(value / (x_std * y_std + 1e-10)) if x_std > 0 and y_std > 0 else 0
         
         elif method_name in ['欧氏距离', '曼哈顿距离', '切比雪夫距离']:
