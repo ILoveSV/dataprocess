@@ -53,6 +53,30 @@ from visualization import (
 )
 
 
+# ============= 通用显示辅助 =============
+
+def _minmax_envelope(y, max_points=4000):
+    """把超长波形压成 min/max 包络（保留尖峰），仅用于显示。
+
+    返回 (y_disp, sample_index)；sample_index 是原数组的下标位置，便于映射回时间轴。
+    数据量不大时原样返回。
+    """
+    y = np.asarray(y)
+    n = len(y)
+    if n <= max_points * 2:
+        return y, np.arange(n, dtype=float)
+    step = int(np.ceil(n / float(max_points)))
+    m = (n // step) * step
+    if m <= 0:
+        return y, np.arange(n, dtype=float)
+    y2 = y[:m].reshape(-1, step)
+    env = np.empty(y2.shape[0] * 2, dtype=float)
+    env[0::2] = y2.min(axis=1)
+    env[1::2] = y2.max(axis=1)
+    centers = np.arange(y2.shape[0], dtype=float) * step + (step - 1) / 2.0
+    return env, np.repeat(centers, 2)
+
+
 # ============= 按钮状态管理器 =============
 class ButtonStateManager:
     """统一管理按钮的四种状态：默认/运行中/成功/失败"""
@@ -4129,19 +4153,6 @@ class BatchCompareTab(QWidget):
             QMessageBox.warning(self, "提示", "请至少选择一种算法")
             return
         
-        log(f"[Batch] 开始计算 {n_groups}×{n_groups} 两两相似性 (类型: {calc_type})")
-        
-        self.compute_btn.setEnabled(False)
-        self.add_report_btn.setEnabled(False)
-        
-        total_tasks = n_groups * n_groups * len(selected_methods)
-        self._progress_dialog = QProgressDialog(
-            f"正在计算 {len(selected_methods)} 种算法的 {n_groups}×{n_groups} 组合...",
-            "取消", 0, total_tasks, self
-        )
-        self._progress_dialog.setWindowModality(Qt.WindowModal)
-        self._progress_dialog.setMinimumDuration(500)
-        
         channels = []
         if self.channel_combo.count() > 0:
             channels = [self.channel_combo.itemText(i) for i in range(self.channel_combo.count())]
@@ -4152,6 +4163,27 @@ class BatchCompareTab(QWidget):
         if not channels:
             QMessageBox.warning(self, "提示", "未找到通道数据")
             return
+        
+        log(f"[Batch] 开始计算 {n_groups}×{n_groups} 两两相似性 (类型: {calc_type})")
+        
+        self.compute_btn.setEnabled(False)
+        self.add_report_btn.setEnabled(False)
+        
+        # 方向相关的算法不能靠镜像：KL 散度本身不对称，互相关类指标的峰值位置会变号。
+        # 其余指标（欧氏/余弦/皮尔逊/SSIM/DTW/相干性等）都是对称的，只算一次再镜像。
+        DIRECTIONAL_METHODS = {'频谱KL散度', '互相关系数', '归一化互相关'}
+        n_sym = sum(1 for m in selected_methods if m not in DIRECTIONAL_METHODS)
+        n_dir = len(selected_methods) - n_sym
+        per_channel_calls = (n_groups * (n_groups + 1) // 2 * n_sym
+                             + n_groups * n_groups * n_dir)
+        total_tasks = per_channel_calls * len(channels)
+        
+        self._progress_dialog = QProgressDialog(
+            f"正在计算 {len(selected_methods)} 种算法的 {n_groups}×{n_groups} 组合...",
+            "取消", 0, total_tasks, self
+        )
+        self._progress_dialog.setWindowModality(Qt.WindowModal)
+        self._progress_dialog.setMinimumDuration(500)
         
         tf_method = self.tf_method_combo.currentText()
         tf_params = self.get_tf_params()
@@ -4164,61 +4196,151 @@ class BatchCompareTab(QWidget):
                 heatmap_results[method] = np.eye(n_groups)
             
             done = 0
-            total = n_groups * n_groups * len(selected_methods)
+            total = per_channel_calls * len(channels)
             
-            for ch in channels:
+            def _swap_ab(indicators):
+                """镜像结果时交换 A/B 两列的统计指标，避免表里的均值/标准差张冠李戴。"""
+                out = dict(indicators or {})
+                for a, b in (('数据A均值', '数据B均值'),
+                             ('数据A标准差', '数据B标准差'),
+                             ('数据A长度', '数据B长度')):
+                    va, vb = out.get(a), out.get(b)
+                    if vb is not None:
+                        out[a] = vb
+                    elif a in out:
+                        out.pop(a)
+                    if va is not None:
+                        out[b] = va
+                    elif b in out:
+                        out.pop(b)
+                return out
+            
+            def _compute_channel(ch):
+                errors = []
+                ch_results = []
+                ch_heat = {m: np.eye(n_groups) for m in selected_methods}
+                # 每个通道只取一次列数据，避免每个组对都重新 flatten
+                series = [self.get_channel_data(g, ch) for g in self.groups]
+                
                 for i in range(n_groups):
-                    for j in range(n_groups):
-                        group_i = self.groups[i]
-                        group_j = self.groups[j]
-                        
-                        data_i = self.get_channel_data(group_i, ch)
-                        data_j = self.get_channel_data(group_j, ch)
-                        
-                        if data_i is None or data_j is None:
-                            done += len(selected_methods)
+                    data_i = series[i]
+                    if data_i is None:
+                        continue
+                    for j in range(i, n_groups):
+                        data_j = series[j]
+                        if data_j is None:
                             continue
-                        
                         for method in selected_methods:
                             try:
                                 is_time_domain = method in time_methods
+                                fs = self.groups[i]['fs']
                                 
                                 if is_time_domain:
-                                    from signal_processing import compute_time_similarity_batch
-                                    result = compute_time_similarity_batch(
-                                        data_i, data_j, [method], fs=group_i['fs']
-                                    )
+                                    r = compute_time_similarity_batch(data_i, data_j, [method], fs=fs)
                                 else:
-                                    from signal_processing import compute_freq_similarity_batch
-                                    result = compute_freq_similarity_batch(
-                                        data_i, data_j, [method], fs=group_i['fs']
-                                    )
+                                    r = compute_freq_similarity_batch(data_i, data_j, [method], fs=fs)
                                 
-                                if result and len(result) > 0 and result[0].get('ok', False):
-                                    value = result[0]['value']
-                                    indicators = result[0].get('indicators', {})
-                                    
-                                    all_results.append({
-                                        'method': method,
-                                        'value': value,
-                                        'indicators': indicators,
-                                        'group_a': group_i['label'],
-                                        'group_b': group_j['label'],
-                                        'channel': ch,
-                                        'data_a': data_i,
-                                        'data_b': data_j,
-                                        'fs': group_i['fs'],
-                                        'domain': '时域' if is_time_domain else '频域'
-                                    })
-                                    
-                                    if ch == channels[0]:
-                                        heatmap_results[method][i, j] = value
+                                if not (r and len(r) > 0 and r[0].get('ok', False)):
+                                    errors.append(f"{ch}:{method}({self.groups[i]['label']},{self.groups[j]['label']}) 无结果")
+                                    continue
+                                
+                                value = r[0]['value']
+                                indicators = r[0].get('indicators', {})
+                                result = {
+                                    'method': method,
+                                    'value': value,
+                                    'indicators': indicators,
+                                    'group_a': self.groups[i]['label'],
+                                    'group_b': self.groups[j]['label'],
+                                    'channel': ch,
+                                    'fs': fs,
+                                    'domain': '时域' if is_time_domain else '频域',
+                                }
+                                ch_results.append(result)
+                                ch_heat[method][i, j] = value
+                                
+                                if i != j:
+                                    if method in DIRECTIONAL_METHODS:
+                                        # 反向单独算：KL 不对称，互相关的峰值位置会变号
+                                        if is_time_domain:
+                                            r2 = compute_time_similarity_batch(data_j, data_i, [method], fs=fs)
+                                        else:
+                                            r2 = compute_freq_similarity_batch(data_j, data_i, [method], fs=fs)
+                                        if r2 and r2[0].get('ok', False):
+                                            ch_results.append({
+                                                'method': method,
+                                                'value': r2[0]['value'],
+                                                'indicators': r2[0].get('indicators', {}),
+                                                'group_a': self.groups[j]['label'],
+                                                'group_b': self.groups[i]['label'],
+                                                'channel': ch,
+                                                'fs': fs,
+                                                'domain': '时域' if is_time_domain else '频域',
+                                            })
+                                            ch_heat[method][j, i] = r2[0]['value']
+                                    else:
+                                        # 对称指标：直接镜像，省一半计算
+                                        ch_results.append({
+                                            'method': method,
+                                            'value': value,
+                                            'indicators': _swap_ab(indicators),
+                                            'group_a': self.groups[j]['label'],
+                                            'group_b': self.groups[i]['label'],
+                                            'channel': ch,
+                                            'fs': fs,
+                                            'domain': '时域' if is_time_domain else '频域',
+                                        })
+                                        ch_heat[method][j, i] = value
                             except Exception as e:
-                                log(f"[Batch] 计算 {ch}:{method}({group_i['label']}, {group_j['label']}) 失败: {e}")
-                            
-                            done += 1
-                            if progress_cb:
-                                progress_cb(done, total, method, f"{group_i['label']}-{group_j['label']}")
+                                errors.append(f"{ch}:{method}({self.groups[i]['label']},{self.groups[j]['label']}) {e}")
+                return ch, ch_results, ch_heat, errors
+            
+            import concurrent.futures as _fut
+            
+            def _accept(ch, ch_results, ch_heat, errors):
+                nonlocal done
+                all_results.extend(ch_results)
+                if ch == channels[0]:
+                    for m, mat in ch_heat.items():
+                        heatmap_results[m] = mat
+                for err in errors:
+                    log(f"[Batch] {err}")
+                done += per_channel_calls
+                if progress_cb:
+                    progress_cb(done, total, f"通道 {ch}", f"{len(ch_results)} 项")
+            
+            # 按通道并行（通道之间完全独立）；线程共享内存，不复制 400k 数据
+            max_workers = min(len(channels), max(1, min(8, (os.cpu_count() or 4))))
+            if max_workers <= 1 or len(channels) == 1:
+                for ch in channels:
+                    try:
+                        _accept(*_compute_channel(ch))
+                    except RuntimeError:
+                        raise
+                    except Exception as e:
+                        log(f"[Batch] 通道 {ch} 计算失败: {e}")
+                        done += per_channel_calls
+                        if progress_cb:
+                            progress_cb(done, total, "通道失败", str(e)[:40])
+            else:
+                with _fut.ThreadPoolExecutor(max_workers=max_workers) as ex:
+                    futures = [ex.submit(_compute_channel, ch) for ch in channels]
+                    try:
+                        for fut in _fut.as_completed(futures):
+                            try:
+                                _accept(*fut.result())
+                            except RuntimeError:
+                                raise
+                            except Exception as e:
+                                log(f"[Batch] 通道计算失败: {e}")
+                                done += per_channel_calls
+                                if progress_cb:
+                                    progress_cb(done, total, "通道失败", str(e)[:40])
+                    except RuntimeError:
+                        # 用户取消：不再提交，等待已在跑的通道收尾
+                        for f in futures:
+                            f.cancel()
+                        raise
             
             return all_results, heatmap_results, channels, calc_type
         
@@ -4304,26 +4426,85 @@ class BatchCompareTab(QWidget):
             time_results = [r for r in results if r.get('domain') == '时域']
             freq_results = [r for r in results if r.get('domain') == '频域']
             
+            def _fit_columns(table, widths):
+                """大表不要逐列扫全部行；小表才自动量宽。"""
+                if table.rowCount() <= 300:
+                    table.resizeColumnsToContents()
+                else:
+                    table.horizontalHeader().setStretchLastSection(True)
+                    for idx, w in enumerate(widths):
+                        if idx < table.columnCount():
+                            table.setColumnWidth(idx, w)
+            
             def populate_table(table, data, domain_name):
-                table.setRowCount(0)
-                table.setColumnCount(6)
-                table.setHorizontalHeaderLabels(['算法', '通道', '组A', '组B', '值', '指标'])
+                table.setSortingEnabled(False)
+                table.setUpdatesEnabled(False)
+                try:
+                    table.setRowCount(0)
+                    table.setColumnCount(6)
+                    table.setHorizontalHeaderLabels(['算法', '通道', '组A', '组B', '值', '指标'])
+                    
+                    sorted_data = sorted(data, key=lambda x: x.get('value', 0), reverse=True)
+                    table.setRowCount(len(sorted_data))
+                    
+                    for i, r in enumerate(sorted_data):
+                        try:
+                            table.setItem(i, 0, QTableWidgetItem(r.get('method', '')))
+                            table.setItem(i, 1, QTableWidgetItem(r.get('channel', '')))
+                            table.setItem(i, 2, QTableWidgetItem(r.get('group_a', '')))
+                            table.setItem(i, 3, QTableWidgetItem(r.get('group_b', '')))
+                            
+                            value = r.get('value')
+                            if isinstance(value, (int, float)):
+                                table.setItem(i, 4, QTableWidgetItem(f"{value:.6f}"))
+                            else:
+                                table.setItem(i, 4, QTableWidgetItem(str(value)))
+                            
+                            indicators = r.get('indicators', {})
+                            if indicators:
+                                parts = []
+                                for k, v in indicators.items():
+                                    if isinstance(v, (int, float)):
+                                        parts.append(f"{k}={v:.4f}")
+                                    else:
+                                        parts.append(f"{k}={v}")
+                                indicator_str = "; ".join(parts)
+                            else:
+                                indicator_str = ""
+                            table.setItem(i, 5, QTableWidgetItem(indicator_str))
+                        except Exception as row_err:
+                            log(f"[Batch] display_results {domain_name}行{i}错误: {row_err}")
+                            continue
+                finally:
+                    table.setUpdatesEnabled(True)
+                _fit_columns(table, [140, 70, 90, 90, 100, 480])
+            
+            populate_table(self.time_result_table, time_results, "时域")
+            populate_table(self.freq_result_table, freq_results, "频域")
+            
+            self.result_table.setSortingEnabled(False)
+            self.result_table.setUpdatesEnabled(False)
+            try:
+                self.result_table.setRowCount(0)
+                self.result_table.setColumnCount(7)
+                self.result_table.setHorizontalHeaderLabels(['领域', '算法', '通道', '组A', '组B', '值', '指标'])
                 
-                sorted_data = sorted(data, key=lambda x: x.get('value', 0), reverse=True)
+                sorted_all = sorted(results, key=lambda x: x.get('value', 0), reverse=True)
+                self.result_table.setRowCount(len(sorted_all))
                 
-                for i, r in enumerate(sorted_data):
+                for i, r in enumerate(sorted_all):
                     try:
-                        table.insertRow(i)
-                        table.setItem(i, 0, QTableWidgetItem(r.get('method', '')))
-                        table.setItem(i, 1, QTableWidgetItem(r.get('channel', '')))
-                        table.setItem(i, 2, QTableWidgetItem(r.get('group_a', '')))
-                        table.setItem(i, 3, QTableWidgetItem(r.get('group_b', '')))
+                        self.result_table.setItem(i, 0, QTableWidgetItem(r.get('domain', '时域')))
+                        self.result_table.setItem(i, 1, QTableWidgetItem(r.get('method', '')))
+                        self.result_table.setItem(i, 2, QTableWidgetItem(r.get('channel', '')))
+                        self.result_table.setItem(i, 3, QTableWidgetItem(r.get('group_a', '')))
+                        self.result_table.setItem(i, 4, QTableWidgetItem(r.get('group_b', '')))
                         
                         value = r.get('value')
                         if isinstance(value, (int, float)):
-                            table.setItem(i, 4, QTableWidgetItem(f"{value:.6f}"))
+                            self.result_table.setItem(i, 5, QTableWidgetItem(f"{value:.6f}"))
                         else:
-                            table.setItem(i, 4, QTableWidgetItem(str(value)))
+                            self.result_table.setItem(i, 5, QTableWidgetItem(str(value)))
                         
                         indicators = r.get('indicators', {})
                         if indicators:
@@ -4336,54 +4517,13 @@ class BatchCompareTab(QWidget):
                             indicator_str = "; ".join(parts)
                         else:
                             indicator_str = ""
-                        table.setItem(i, 5, QTableWidgetItem(indicator_str))
+                        self.result_table.setItem(i, 6, QTableWidgetItem(indicator_str))
                     except Exception as row_err:
-                        log(f"[Batch] display_results {domain_name}行{i}错误: {row_err}")
+                        log(f"[Batch] display_results 合并行{i}错误: {row_err}")
                         continue
-                
-                table.resizeColumnsToContents()
-            
-            populate_table(self.time_result_table, time_results, "时域")
-            populate_table(self.freq_result_table, freq_results, "频域")
-            
-            self.result_table.setRowCount(0)
-            self.result_table.setColumnCount(7)
-            self.result_table.setHorizontalHeaderLabels(['领域', '算法', '通道', '组A', '组B', '值', '指标'])
-            
-            sorted_all = sorted(results, key=lambda x: x.get('value', 0), reverse=True)
-            
-            for i, r in enumerate(sorted_all):
-                try:
-                    self.result_table.insertRow(i)
-                    self.result_table.setItem(i, 0, QTableWidgetItem(r.get('domain', '时域')))
-                    self.result_table.setItem(i, 1, QTableWidgetItem(r.get('method', '')))
-                    self.result_table.setItem(i, 2, QTableWidgetItem(r.get('channel', '')))
-                    self.result_table.setItem(i, 3, QTableWidgetItem(r.get('group_a', '')))
-                    self.result_table.setItem(i, 4, QTableWidgetItem(r.get('group_b', '')))
-                    
-                    value = r.get('value')
-                    if isinstance(value, (int, float)):
-                        self.result_table.setItem(i, 5, QTableWidgetItem(f"{value:.6f}"))
-                    else:
-                        self.result_table.setItem(i, 5, QTableWidgetItem(str(value)))
-                    
-                    indicators = r.get('indicators', {})
-                    if indicators:
-                        parts = []
-                        for k, v in indicators.items():
-                            if isinstance(v, (int, float)):
-                                parts.append(f"{k}={v:.4f}")
-                            else:
-                                parts.append(f"{k}={v}")
-                        indicator_str = "; ".join(parts)
-                    else:
-                        indicator_str = ""
-                    self.result_table.setItem(i, 6, QTableWidgetItem(indicator_str))
-                except Exception as row_err:
-                    log(f"[Batch] display_results 合并行{i}错误: {row_err}")
-                    continue
-            
-            self.result_table.resizeColumnsToContents()
+            finally:
+                self.result_table.setUpdatesEnabled(True)
+            _fit_columns(self.result_table, [60, 140, 70, 90, 90, 100, 480])
             
             self.update_corr_ranking_table()
         except Exception as e:
@@ -4543,7 +4683,13 @@ class BatchCompareTab(QWidget):
                         ax.set_xlim(0, fs/2)
                     else:
                         t = np.linspace(display_start, display_end, len(data))
-                        ax.plot(t, data, linewidth=1.0, label=group['label'])
+                        if len(data) > 8000:
+                            # 40 万点直接画到 10 英寸里既慢又没有像素收益，压成 min/max 包络
+                            y_disp, idx = _minmax_envelope(data, 4000)
+                            t_disp = np.interp(idx, np.arange(len(t)), t)
+                        else:
+                            y_disp, t_disp = data, t
+                        ax.plot(t_disp, y_disp, linewidth=1.0, label=group['label'])
                 
                 ax.set_ylabel(channel_name, rotation=0, labelpad=20, fontsize=10)
                 ax.tick_params(axis='both', labelsize=8)
@@ -4634,6 +4780,15 @@ class BatchCompareTab(QWidget):
                 pairs = list(itertools.combinations(labels, 2))
                 n_pairs = len(pairs)
                 
+                # 结果里不再保存原始数组；画相关性散点时按组标签现取，并按通道缓存
+                _series_cache = {}
+                def _channel_series(label):
+                    if label not in _series_cache:
+                        grp = next((g for g in self.groups if g.get('label') == label), None)
+                        _series_cache[label] = (self.get_channel_data(grp, channel_name)
+                                                if grp is not None else None)
+                    return _series_cache[label]
+                
                 n_rows = n_groups + n_groups + n_pairs + n_pairs
                 row_h = 1.6  # 每行 1.6 英寸，按行数延长；不再压到 24 英寸
                 fig_height = max(6.0, n_rows * row_h)
@@ -4671,7 +4826,12 @@ class BatchCompareTab(QWidget):
                                 from scipy import signal
                                 seg = signal.resample(seg, downsample_points)
                             t = np.linspace(t0, t1, len(seg))
-                            ax.plot(t, seg, linewidth=0.8)
+                            if len(seg) > 8000:
+                                y_disp, idx = _minmax_envelope(seg, 4000)
+                                t_disp = np.interp(idx, np.arange(len(t)), t)
+                            else:
+                                y_disp, t_disp = seg, t
+                            ax.plot(t_disp, y_disp, linewidth=0.8)
                         else:
                             ax.text(0.5, 0.5, "无显示切片数据", ha='center', va='center',
                                     transform=ax.transAxes, fontsize=9)
@@ -4712,6 +4872,10 @@ class BatchCompareTab(QWidget):
                     if result:
                         data_a = result.get('data_a')
                         data_b = result.get('data_b')
+                        if data_a is None:
+                            data_a = _channel_series(label_a)
+                        if data_b is None:
+                            data_b = _channel_series(label_b)
                         method = result.get('method', '')
                         corr_value = result.get('value', 0)
                         
@@ -4746,6 +4910,10 @@ class BatchCompareTab(QWidget):
                     if result:
                         data_a = result.get('data_a')
                         data_b = result.get('data_b')
+                        if data_a is None:
+                            data_a = _channel_series(label_a)
+                        if data_b is None:
+                            data_b = _channel_series(label_b)
                         method = result.get('method', '')
                         corr_value = result.get('value', 0)
                         
