@@ -7,7 +7,12 @@
 """
 import os
 import json
+import re
 from datetime import datetime
+from pathlib import Path
+
+
+IMAGE_LINE = re.compile(r'^(\s*!\[[^\]\n]*\]\()([^\n]*)(\)[ \t]*)$', re.MULTILINE)
 
 
 # ========================
@@ -70,6 +75,13 @@ class ExperimentStateRegistry:
     def clear(self):
         self._states.clear()
         self._counter = 0
+
+    def snapshot(self):
+        return {'states': self.get_all_states(), 'counter': self._counter}
+
+    def restore(self, snapshot):
+        self._states = list(snapshot.get('states', []))
+        self._counter = max([snapshot.get('counter', 0)] + [state['id'] for state in self._states])
 
     def to_markdown_table(self, names=None):
         """将指定实验状态转为 markdown 表格
@@ -138,13 +150,25 @@ class ReportBlock:
         self.images = images or []
         self.created_at = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
 
-    def to_markdown(self):
+    def to_markdown(self, resolve_images=False):
         parts = []
         parts.append(f"## {self.title}")
         parts.append("")
         parts.append(f"> 来源: {self.source_tab} | 生成时间: {self.created_at}")
         parts.append("")
-        parts.append(self.content_md)
+        content = self.content_md
+        if resolve_images and self.images:
+            paths = {Path(path).name.casefold(): Path(path).resolve() for path in self.images}
+
+            def resolve(match):
+                source = match.group(2).strip().strip('<>')
+                image = paths.get(Path(source).name.casefold())
+                if image is not None and not os.path.isabs(source):
+                    return match.group(1) + image.as_uri() + match.group(3)
+                return match.group(0)
+
+            content = IMAGE_LINE.sub(resolve, content)
+        parts.append(content)
         return "\n".join(parts)
 
 
@@ -187,7 +211,7 @@ class ReportManager:
         """获取报告保存目录"""
         return self._report_dir
 
-    def to_full_markdown(self):
+    def to_full_markdown(self, resolve_images=False):
         if not self._blocks:
             return "# 实验报告\n\n（暂无内容）\n"
         parts = ["# NPMEMS_TC12 实验报告", ""]
@@ -198,7 +222,7 @@ class ReportManager:
         for i, b in enumerate(self._blocks, 1):
             parts.append(f"### BLOCK {i}")
             parts.append("")
-            parts.append(b.to_markdown())
+            parts.append(b.to_markdown(resolve_images=resolve_images))
             parts.append("")
             parts.append("---")
             parts.append("")

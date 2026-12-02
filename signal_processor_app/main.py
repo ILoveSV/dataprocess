@@ -25,7 +25,7 @@ from PyQt5.QtWidgets import (
     QStatusBar, QSizePolicy, QGridLayout, QStackedWidget, QFormLayout,
     QDialog, QScrollArea
 )
-from PyQt5.QtCore import Qt, QThread, pyqtSignal, QTimer
+from PyQt5.QtCore import Qt, pyqtSignal, QTimer, QUrl
 from PyQt5.QtGui import QFont, QIcon, QColor
 
 from matplotlib.backends.backend_qt5agg import NavigationToolbar2QT as NavigationToolbar
@@ -35,7 +35,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from file_reader import load_data, get_file_info
 from signal_processing import (
     TIME_DOMAIN_METHODS, FREQ_DOMAIN_METHODS, MATRIX_METHOD_MAP,
-    SIMILARITY_METHODS, MATRIX_METHODS, compute_time_similarity,
+    SIMILARITY_METHODS, MATRIX_METHODS, SimilarityCache, compute_time_similarity,
     compute_freq_similarity, convert_to_matrix, get_spectrum,
     COARSENING_METHODS, apply_coarsening,
     truncate_single_window, truncate_multi_window, truncate_periodic_window,
@@ -44,8 +44,10 @@ from signal_processing import (
     BACKGROUND_SUBTRACTION_METHODS, subtract_background
 )
 from channel_sensitivity_tab import ChannelSensitivityTab
+from app_configuration import AppConfiguration
+from folder_import import FolderImportDialog, scan_subfolders
 from similarity_methods_guide_tab import SimilarityMethodsGuideTab
-from shared_widgets import ExperimentStateMapper
+from shared_widgets import ComputeWorker, ExperimentStateMapper, TaskProgressDialog, task_message
 from visualization import (
     create_canvas, VISUALIZATION_METHODS, PLOT_METHODS, save_figure,
     plot_line, plot_scatter, plot_bar, plot_histogram, plot_heatmap,
@@ -439,7 +441,7 @@ class FileSelectorWidget(QWidget):
         if filepath:
             self.load_file(filepath)
     
-    def load_file(self, filepath):
+    def load_file(self, filepath, raise_errors=False):
         try:
             self.path_edit.setText(filepath)
             data, fs, meta = load_data(filepath)
@@ -449,7 +451,9 @@ class FileSelectorWidget(QWidget):
             self.meta['fs'] = fs
             self.file_loaded.emit(filepath, data, self.meta)
         except Exception as e:
-            QMessageBox.critical(self, "加载错误", f"无法加载文件:\n{filepath}\n\n错误: {str(e)}")
+            if raise_errors:
+                raise
+            task_message(self, "加载错误", f"无法加载文件:\n{filepath}\n\n错误: {e}")
     
     def get_data(self):
         return self.data
@@ -517,49 +521,6 @@ class ChannelSelectorWidget(QWidget):
 # ============= 实验状态对应关系组件 =============
 
 # ============= 并行计算后台 Worker =============
-
-class ComputeWorker(QThread):
-    """通用后台计算线程：在独立线程中执行任意 callable，避免阻塞 GUI
-
-    信号:
-        progress(done, total, method, value): 单项完成时发射
-        finished_ok(results): 全部完成，返回结果列表
-        error(msg): 发生致命错误
-    """
-    progress = pyqtSignal(int, int, str, object)
-    finished_ok = pyqtSignal(object)
-    error = pyqtSignal(str)
-
-    def __init__(self, fn, parent=None):
-        """
-        参数:
-            fn: callable，签名为 fn(progress_cb) -> list
-                其中 progress_cb(done, total, method, value) 由本线程提供
-        """
-        super().__init__(parent)
-        self._fn = fn
-        self._cancelled = False
-
-    def run(self):
-        try:
-            def cb(done, total, method, value):
-                if self._cancelled:
-                    raise RuntimeError('cancelled')
-                self.progress.emit(done, total, method, value)
-            results = self._fn(cb)
-            if self._cancelled:
-                return
-            self.finished_ok.emit(results)
-        except RuntimeError as e:
-            if str(e) == 'cancelled':
-                return
-            self.error.emit(str(e))
-        except Exception as e:
-            self.error.emit(str(e))
-
-    def cancel(self):
-        self._cancelled = True
-
 
 # ============= Tab1: 时域相似性处理 =============
 
@@ -3454,6 +3415,9 @@ class BatchCompareTab(QWidget):
         btn_layout.addWidget(self.clear_groups_btn)
         
         group_layout.addLayout(btn_layout)
+        self.import_folders_btn = QPushButton("批量导入子文件夹…")
+        self.import_folders_btn.clicked.connect(self.import_data_folders)
+        group_layout.addWidget(self.import_folders_btn)
         
         # 标签编辑
         label_layout = QHBoxLayout()
@@ -3463,6 +3427,7 @@ class BatchCompareTab(QWidget):
         label_layout.addWidget(self.label_edit)
         self.update_label_btn = QPushButton("更新标签")
         self.update_label_btn.clicked.connect(self.update_group_label)
+        self.label_edit.returnPressed.connect(self.update_group_label)
         label_layout.addWidget(self.update_label_btn)
         group_layout.addLayout(label_layout)
         
@@ -3473,6 +3438,7 @@ class BatchCompareTab(QWidget):
         self.exp_state_combo.addItem("（未关联）", "")
         self.exp_state_combo.setEnabled(False)
         self.exp_state_combo.currentIndexChanged.connect(self.associate_experiment_state)
+        self.group_list.currentRowChanged.connect(self._show_group_assignment)
         state_layout.addWidget(self.exp_state_combo, stretch=1)
         group_layout.addLayout(state_layout)
         
@@ -3855,6 +3821,110 @@ class BatchCompareTab(QWidget):
                 msg += f"\n\n失败 {fail_count} 个文件:\n" + "\n".join(failed_files)
             QMessageBox.information(self, "导入完成", msg)
     
+    def import_data_folders(self):
+        if self._batch_operation_active():
+            return
+        directory = QFileDialog.getExistingDirectory(
+            self, "选择包含各组子文件夹的总目录", getattr(self, '_last_group_directory', ""))
+        if not directory:
+            return
+        try:
+            folders = scan_subfolders(directory)
+        except OSError as exc:
+            task_message(self, "扫描文件夹失败", str(exc))
+            return
+        if not folders:
+            task_message(self, "未找到子文件夹", "请选择各组文件夹的上一级目录。")
+            return
+        from experiment_state import STATE_REGISTRY
+        dialog = FolderImportDialog(
+            self, directory, folders, STATE_REGISTRY.get_state_names(),
+            (group['label'] for group in self.groups),
+        )
+        accepted = dialog.exec_() == QDialog.Accepted
+        records = dialog.records
+        dialog.deleteLater()
+        if accepted:
+            self._last_group_directory = directory
+            self._load_reviewed_groups(records)
+
+    def _load_reviewed_groups(self, records):
+        def load(progress):
+            groups, failures = [], []
+            for index, (label, path, state) in enumerate(records):
+                progress(index, len(records), f"正在读取 {label}（{index + 1}/{len(records)}）", None)
+                try:
+                    data, meta, fs = self._load_file(path)
+                    if data is None:
+                        raise ValueError("文件读取失败")
+                    groups.append({
+                        'label': label, 'filepath': path, 'experiment_state': state,
+                        'data': data, 'meta': meta, 'fs': fs,
+                        'proc_data': None, 'proc_meta': None,
+                    })
+                except Exception as exc:
+                    failures.append(f"{label}：{path}\n{exc}")
+            return groups, failures
+
+        worker = ComputeWorker(load, self)
+        self._import_worker = worker
+        self.update_ui_state()
+        dialog = TaskProgressDialog(self, "正在读取所选文件…", len(records))
+        outcome = {}
+        cancelled = False
+
+        def cancel():
+            nonlocal cancelled
+            cancelled = True
+            worker.cancel()
+
+        def finish():
+            dialog.blockSignals(True)
+            dialog.close()
+            dialog.deleteLater()
+            self._import_worker = None
+            worker.deleteLater()
+            self.update_ui_state()
+            if cancelled:
+                return
+            if 'error' in outcome:
+                task_message(self, "导入失败", outcome['error'])
+                return
+            groups, failures = outcome.get('result', ([], []))
+            if groups:
+                self.groups.extend(groups)
+                for group in groups:
+                    label, state = group['label'], group['experiment_state']
+                    description = f"{label}[{state}]" if state else label
+                    self.group_list.addItem(f"{description}: {os.path.basename(group['filepath'])}")
+                window = self.window()
+                if hasattr(window, 'app_configuration'):
+                    window.app_configuration.save()
+                self.result_data = None
+                self.heatmap_results = {}
+                self._channels = []
+                for table in (self.time_result_table, self.freq_result_table,
+                              self.result_table, self.corr_ranking_table):
+                    table.setRowCount(0)
+                self.update_heatmap_combo()
+                self.heatmap_canvas.figure.clear()
+                self.heatmap_canvas.draw_idle()
+                self.update_channel_combo()
+                self.update_ui_state()
+            unassigned = sum(not group['experiment_state'] for group in groups)
+            message = f"已导入 {len(groups)} 组，其中 {unassigned} 组未关联实验状态。"
+            if failures:
+                message += f"\n\n有 {len(failures)} 组读取失败：\n" + '\n'.join(failures[:5])
+            task_message(self, "导入结果", message)
+
+        worker.progress.connect(dialog.update_progress)
+        worker.finished_ok.connect(lambda result: outcome.update(result=result))
+        worker.error.connect(lambda error: outcome.update(error=error))
+        worker.finished.connect(finish)
+        dialog.rejected.connect(cancel)
+        dialog.show()
+        worker.start()
+
     def _load_file(self, filepath):
         ext = os.path.splitext(filepath)[1].lower()
         if ext == '.tdms':
@@ -3892,18 +3962,48 @@ class BatchCompareTab(QWidget):
     def update_group_label(self):
         row = self.group_list.currentRow()
         if row < 0:
-            QMessageBox.warning(self, "提示", "请先选择一个数据组")
+            task_message(self, "提示", "请先选择一个数据组")
             return
         
         label = self.label_edit.text().strip()
-        if not label:
-            QMessageBox.warning(self, "提示", "标签不能为空")
+        if not label or any(i != row and group['label'] == label for i, group in enumerate(self.groups)):
+            task_message(self, "提示", "标签不能为空，也不能与其他数据组重复")
             return
         
-        self.groups[row]['label'] = label
-        item = self.group_list.item(row)
-        item.setText(f"{label}: {os.path.basename(self.groups[row]['filepath'])}")
+        group = self.groups[row]
+        previous = group['label']
+        group['label'] = label
+        self._update_group_row(row)
+        if self.result_data and label != previous:
+            for result in self.result_data:
+                for key in ('group_a', 'group_b'):
+                    if result.get(key) == previous:
+                        result[key] = label
+            self.display_results(self.result_data)
+            self.update_heatmap_combo()
+        self._refresh_preprocess_waveforms()
+        config = getattr(self.window(), 'app_configuration', None)
+        if config is not None:
+            config.save()
         log(f"[Batch] 更新标签: {label}")
+
+    def _update_group_row(self, row):
+        group = self.groups[row]
+        state = group.get('experiment_state')
+        label = f"{group['label']}[{state}]" if state else group['label']
+        self.group_list.item(row).setText(f"{label}: {os.path.basename(group['filepath'])}")
+
+    def _show_group_assignment(self, row):
+        if row < 0 or row >= len(self.groups):
+            return
+        group = self.groups[row]
+        self.label_edit.setText(group['label'])
+        prior = self.exp_state_combo.blockSignals(True)
+        try:
+            index = self.exp_state_combo.findData(group.get('experiment_state') or '')
+            self.exp_state_combo.setCurrentIndex(max(0, index))
+        finally:
+            self.exp_state_combo.blockSignals(prior)
     
     def refresh_experiment_states(self):
         """从全局注册表刷新实验状态下拉菜单"""
@@ -3916,6 +4016,7 @@ class BatchCompareTab(QWidget):
             self.exp_state_combo.addItem(n, n)
         self.exp_state_combo.blockSignals(False)
         self.exp_state_combo.setEnabled(len(names) > 0)
+        self._show_group_assignment(self.group_list.currentRow())
     
     def associate_experiment_state(self):
         """下拉菜单选择自动关联实验状态"""
@@ -3925,20 +4026,9 @@ class BatchCompareTab(QWidget):
         
         state_name = self.exp_state_combo.currentData()
         
-        if state_name:
-            self.groups[row]['experiment_state'] = state_name
-            item = self.group_list.item(row)
-            filepath = os.path.basename(self.groups[row]['filepath'])
-            label = self.groups[row]['label']
-            item.setText(f"{label}[{state_name}]: {filepath}")
-            log(f"[Batch] 数据组 {label} 关联实验状态: {state_name}")
-        else:
-            if 'experiment_state' in self.groups[row]:
-                del self.groups[row]['experiment_state']
-            item = self.group_list.item(row)
-            filepath = os.path.basename(self.groups[row]['filepath'])
-            label = self.groups[row]['label']
-            item.setText(f"{label}: {filepath}")
+        self.groups[row]['experiment_state'] = state_name or ''
+        self._update_group_row(row)
+        log(f"[Batch] 数据组 {self.groups[row]['label']} 关联实验状态: {state_name}")
     
     def push_experiment_state(self, state_name):
         """接收从实验状态定义Tab推送的实验状态，并自动关联到未关联的数据组"""
@@ -3982,7 +4072,7 @@ class BatchCompareTab(QWidget):
         if self._batch_operation_active():
             return
         if len(self.groups) == 0:
-            QMessageBox.warning(self, "提示", "请先添加数据组")
+            task_message(self, "提示", "请先添加数据组")
             return
         
         start_time = self.slice_start_spin.value()
@@ -3991,17 +4081,17 @@ class BatchCompareTab(QWidget):
         max_points = self.max_points_spin.value()
         
         if start_time >= end_time:
-            QMessageBox.warning(self, "提示", "结束时间必须大于起始时间")
+            task_message(self, "提示", "结束时间必须大于起始时间")
             return
         
         log(f"[Batch] 应用预处理: 切片[{start_time}-{end_time}s], 降采样={use_downsample}")
         
         n_groups = len(self.groups)
-        if QMessageBox.question(
+        if not task_message(
                 self, "确认应用预处理",
                 f"将对 {n_groups} 组数据重新切片。\n"
                 f"数据较大时可能需要几秒到几十秒，期间界面会显示进度。\n\n是否继续？",
-                QMessageBox.Yes | QMessageBox.No, QMessageBox.Yes) != QMessageBox.Yes:
+                confirm=True):
             return
         
         groups = tuple(self.groups)
@@ -4021,19 +4111,24 @@ class BatchCompareTab(QWidget):
                 
                 end_idx = min(end_idx, len(data))
                 sliced_data = data[start_idx:end_idx]
-                
-                if use_downsample and len(sliced_data) > max_points:
+                slice_length = len(sliced_data)
+                if not slice_length:
+                    continue
+                resampled = use_downsample and slice_length > max_points
+                if resampled:
                     from scipy import signal
                     sliced_data = signal.resample(sliced_data, max_points)
-                
+
+                names = list(group['meta'].get('channel_map', {}))
+                columns = sliced_data.reshape(len(sliced_data), -1)
                 proc_meta = {
-                    'fs': fs,
-                    'slice_start': start_time,
-                    'slice_end': end_time,
-                    'downsampled': use_downsample,
+                    'fs': fs * len(sliced_data) / slice_length,
+                    'slice_start': start_idx / fs,
+                    'slice_end': end_idx / fs,
+                    'downsampled': resampled,
                     'original_length': len(data),
                     'processed_length': len(sliced_data),
-                    'channel_map': group['meta'].get('channel_map', {})
+                    'channel_map': dict(zip(names, columns.T)) if len(names) == columns.shape[1] else {},
                 }
                 updates.append((group, sliced_data, proc_meta))
             return updates
@@ -4041,47 +4136,44 @@ class BatchCompareTab(QWidget):
         worker = ComputeWorker(process_groups, self)
         self._preprocess_worker = worker
         self.update_ui_state()
-        dlg = self._show_progress("正在应用预处理...", n_groups)
+        dlg = TaskProgressDialog(self, "正在应用预处理...", n_groups)
+        outcome = {}
+        cancelled = False
 
-        def update_progress(done, total, label, value):
-            if not dlg.wasCanceled():
-                dlg.setLabelText(label)
-                dlg.setValue(done)
+        def cancel():
+            nonlocal cancelled
+            cancelled = True
+            worker.cancel()
 
-        def apply_results(updates):
-            if dlg.wasCanceled():
+        def finish():
+            dlg.blockSignals(True)
+            dlg.close()
+            dlg.deleteLater()
+            worker.deleteLater()
+            self._preprocess_worker = None
+            self.update_ui_state()
+            if cancelled:
                 return
+            if 'error' in outcome:
+                task_message(self, "预处理错误", outcome['error'])
+                return
+            updates = outcome.get('result', [])
             if not updates:
-                dlg.close()
-                QMessageBox.warning(self, "提示", "没有数据组落在指定的切片范围内")
+                task_message(self, "提示", "没有数据组落在指定的切片范围内")
                 return
             for group, sliced_data, proc_meta in updates:
                 group['proc_data'] = sliced_data
                 group['proc_meta'] = proc_meta
-            dlg.close()
             self.update_channel_combo()
             self.apply_second_slice_btn.setEnabled(True)
-            QMessageBox.information(self, "完成", f"已对 {len(updates)}/{n_groups} 组数据应用预处理")
+            task_message(self, "完成", f"已对 {len(updates)}/{n_groups} 组数据应用预处理")
 
-        def show_error(message):
-            if not dlg.wasCanceled():
-                dlg.close()
-                QMessageBox.warning(self, "预处理错误", message)
-
-        def finish():
-            dlg.close()
-            dlg.deleteLater()
-            self._preprocess_worker = None
-            self.update_ui_state()
-
-        worker.progress.connect(update_progress)
-        worker.finished_ok.connect(apply_results)
-        worker.error.connect(show_error)
+        worker.progress.connect(dlg.update_progress)
+        worker.finished_ok.connect(lambda result: outcome.update(result=result))
+        worker.error.connect(lambda error: outcome.update(error=error))
         worker.finished.connect(finish)
-        worker.finished.connect(worker.deleteLater)
-        dlg.canceled.connect(worker.cancel)
-        if dlg.wasCanceled():
-            worker.cancel()
+        dlg.rejected.connect(cancel)
+        dlg.show()
         worker.start()
     
     def apply_second_time_slice(self):
@@ -4095,7 +4187,7 @@ class BatchCompareTab(QWidget):
         applied = 0
         for group in self.groups:
             proc_meta = group.get('proc_meta') or {}
-            fs = group.get('fs') or proc_meta.get('fs') or 1.0
+            fs = self._batch_sample_rate(group)
             slice_start = proc_meta.get('slice_start', 0.0)
             raw = group.get('proc_data')
             if raw is None:
@@ -4178,12 +4270,31 @@ class BatchCompareTab(QWidget):
         
         try:
             idx = int(channel_name.replace('CH', '')) - 1
-            if len(data.shape) > 1 and idx < data.shape[1]:
-                return data[:, idx].flatten()
         except (ValueError, AttributeError):
-            pass
-        
-        return data.flatten()
+            return None
+        if data.ndim == 1:
+            return data if idx == 0 else None
+        return data[:, idx] if 0 <= idx < data.shape[1] else None
+
+    @staticmethod
+    def _batch_sample_rate(group):
+        return (group.get('proc_meta') or {}).get('fs') or group.get('fs') or 1.0
+
+    @staticmethod
+    def _batch_display_segment(group, data):
+        fs = BatchCompareTab._batch_sample_rate(group)
+        slice_start = (group.get('proc_meta') or {}).get('slice_start', 0.0)
+        start = group.get('display_slice_start', slice_start)
+        end = group.get('display_slice_end', slice_start + len(data) / fs)
+        first = max(0, int(round((start - slice_start) * fs)))
+        stop = min(len(data), int(round((end - slice_start) * fs)))
+        return data[first:max(first, stop)], slice_start + first / fs, fs
+
+    @staticmethod
+    def _batch_power_spectrum(segment, fs):
+        from scipy.signal import welch
+
+        return welch(segment, fs=fs, nperseg=min(len(segment), 65536))
     
     def get_all_channels(self):
         if hasattr(self, '_channels') and self._channels:
@@ -4209,10 +4320,11 @@ class BatchCompareTab(QWidget):
         self.compute_btn.setEnabled(has_data and not computing)
         self.add_report_btn.setEnabled(has_results and not computing)
         self.apply_proc_btn.setEnabled(len(self.groups) > 0 and not computing)
+        self.import_folders_btn.setEnabled(not computing)
 
     def _batch_operation_active(self):
         return any(getattr(self, name, None) is not None for name in
-                   ('_worker', '_preprocess_worker', '_report_worker'))
+                   ('_worker', '_preprocess_worker', '_report_worker', '_import_worker'))
     
     def _show_progress(self, label, maximum):
         """统一样式的模态进度框；调用方负责在循环里 processEvents。"""
@@ -4230,7 +4342,7 @@ class BatchCompareTab(QWidget):
             return
         n_groups = len(self.groups)
         if n_groups < 2:
-            QMessageBox.warning(self, "提示", "至少需要2组数据")
+            task_message(self, "提示", "至少需要2组数据")
             return
         
         calc_type = self.calc_type_combo.currentText()
@@ -4249,7 +4361,7 @@ class BatchCompareTab(QWidget):
             domain = "both"
         
         if not selected_methods:
-            QMessageBox.warning(self, "提示", "请至少选择一种算法")
+            task_message(self, "提示", "请至少选择一种算法")
             return
         
         channels = []
@@ -4260,7 +4372,7 @@ class BatchCompareTab(QWidget):
             channels = [f"CH{i+1}" for i in range(n_ch)]
         
         if not channels:
-            QMessageBox.warning(self, "提示", "未找到通道数据")
+            task_message(self, "提示", "未找到通道数据")
             return
         
         dtw_methods = {'动态时间规整(DTW)', '频谱DTW'} & set(selected_methods)
@@ -4278,7 +4390,7 @@ class BatchCompareTab(QWidget):
                 > max_dtw_points
             ]
             if oversized:
-                QMessageBox.warning(
+                task_message(
                     self, "DTW 输入过长",
                     f"{'、'.join(oversized)} 的精确计算量随输入长度平方增长。"
                     f"请缩短切片，或取消勾选该算法后重试。"
@@ -4293,12 +4405,12 @@ class BatchCompareTab(QWidget):
         per_channel_calls = (n_groups * (n_groups + 1) // 2 * n_sym
                              + n_groups * n_groups * n_dir)
         total_tasks = per_channel_calls * len(channels)
-        if QMessageBox.question(
+        if not task_message(
                 self, "确认计算",
                 f"将计算 {n_groups} 组 × {len(channels)} 通道 × {len(selected_methods)} 种算法"
                 f"（约 {total_tasks} 次算法调用）。\n"
                 f"数据较大时可能需要几十秒，期间界面会显示进度。\n\n是否继续？",
-                QMessageBox.Yes | QMessageBox.No, QMessageBox.Yes) != QMessageBox.Yes:
+                confirm=True):
             return
         
         log(f"[Batch] 开始计算 {n_groups}×{n_groups} 两两相似性 (类型: {calc_type})")
@@ -4331,11 +4443,16 @@ class BatchCompareTab(QWidget):
             progress_lock = threading.Lock()
             last_update = float('-inf')
 
-            def _calculate(ch, method, data_a, data_b, fs, is_time_domain):
+            def _calculate(ch, method, data_a, data_b, fs, is_time_domain, cache, alias_results):
                 nonlocal done, last_update
                 calculate = compute_time_similarity if is_time_domain else compute_freq_similarity
                 try:
-                    return calculate(data_a, data_b, method, fs=fs)
+                    if is_time_domain and method in ('互相关系数', '归一化互相关'):
+                        order = (id(data_a), id(data_b))
+                        if order not in alias_results:
+                            alias_results[order] = calculate(data_a, data_b, method, fs=fs, cache=cache)
+                        return alias_results[order]
+                    return calculate(data_a, data_b, method, fs=fs, cache=cache)
                 finally:
                     with progress_lock:
                         done += 1
@@ -4367,6 +4484,7 @@ class BatchCompareTab(QWidget):
                 ch_heat = {m: np.eye(n_groups) for m in selected_methods}
                 # 每个通道只取一次列数据，避免每个组对都重新 flatten
                 series = [self.get_channel_data(g, ch) for g in groups]
+                cache = SimilarityCache()
                 
                 for i in range(n_groups):
                     data_i = series[i]
@@ -4376,13 +4494,15 @@ class BatchCompareTab(QWidget):
                         data_j = series[j]
                         if data_j is None:
                             continue
+                        alias_results = {}
                         for method in selected_methods:
                             if cancelled.is_set():
                                 return ch, ch_results, ch_heat, errors
                             try:
                                 is_time_domain = method in time_methods
-                                fs = groups[i]['fs']
-                                r = _calculate(ch, method, data_i, data_j, fs, is_time_domain)
+                                fs = self._batch_sample_rate(groups[i])
+                                r = _calculate(ch, method, data_i, data_j, fs, is_time_domain,
+                                               cache, alias_results)
                                 value = r['value']
                                 indicators = r['indicators']
                                 result = {
@@ -4403,7 +4523,8 @@ class BatchCompareTab(QWidget):
                                         # 反向单独算：KL 不对称，互相关的峰值位置会变号
                                         if cancelled.is_set():
                                             return ch, ch_results, ch_heat, errors
-                                        r2 = _calculate(ch, method, data_j, data_i, fs, is_time_domain)
+                                        r2 = _calculate(ch, method, data_j, data_i, fs, is_time_domain,
+                                                        cache, alias_results)
                                         ch_results.append({
                                             'method': method,
                                             'value': r2['value'],
@@ -4552,7 +4673,7 @@ class BatchCompareTab(QWidget):
             finally:
                 dlg.close()
             
-            QMessageBox.information(self, "计算完成", 
+            task_message(self, "计算完成",
                 f"成功完成 {len(all_results)} 项计算\n\n"
                 f"计算类型: {calc_type}\n"
                 f"数据组数: {len(self.groups)}\n"
@@ -4562,12 +4683,12 @@ class BatchCompareTab(QWidget):
             log(f"[Batch] _on_compute_done 异常: {e}")
             import traceback
             log(f"[Batch] 堆栈跟踪:\n{traceback.format_exc()}")
-            QMessageBox.critical(self, "计算错误", f"处理结果时发生错误: {str(e)}")
+            task_message(self, "计算错误", f"处理结果时发生错误: {str(e)}")
     
     def _on_compute_error(self, msg):
         self._close_pair_progress()
         if not self._pair_cancel_event.is_set():
-            QMessageBox.warning(self, "计算错误", f"计算失败: {msg}")
+            task_message(self, "计算错误", f"计算失败: {msg}")
     
     def display_results(self, results):
         try:
@@ -4781,7 +4902,6 @@ class BatchCompareTab(QWidget):
             use_downsample = self.downsample_display_check.isChecked()
             downsample_points = self.downsample_display_spin.value()
             
-            n_groups = len(self.groups)
             channels = self.get_all_channels()
             
             if not channels:
@@ -4802,52 +4922,27 @@ class BatchCompareTab(QWidget):
             for ch_idx, channel_name in enumerate(channels):
                 ax = axes[ch_idx]
                 
-                all_data = []
-                all_time_ranges = []
-                all_groups = []
-                
-                for i, group in enumerate(self.groups):
+                for group in self.groups:
                     data = self.get_channel_data(group, channel_name)
-                    if data is not None:
-                        proc_meta = group.get('proc_meta') or {}
-                        fs = group.get('fs') or proc_meta.get('fs') or 1.0
-                        slice_start = proc_meta.get('slice_start', 0.0)
-                        display_start = group.get('display_slice_start', slice_start)
-                        display_end = group.get('display_slice_end', slice_start + len(data) / fs)
-                        # 显示窗口 -> 预处理切片内的相对索引（第二切片按绝对/相对时间填都能对上）
-                        offset_start = max(0, int(round((display_start - slice_start) * fs)))
-                        offset_end = min(len(data), int(round((display_end - slice_start) * fs)))
-                        if offset_end <= offset_start:
-                            continue
-                        all_groups.append(group)
-                        all_data.append(data[offset_start:offset_end])
-                        all_time_ranges.append((display_start, display_end))
-                
-                if not all_data:
-                    continue
-                
-                for i, (group, data, (display_start, display_end)) in enumerate(zip(all_groups, all_data, all_time_ranges)):
-                    if use_downsample and len(data) > downsample_points:
-                        from scipy import signal
-                        data = signal.resample(data, downsample_points)
-                    
+                    if data is None:
+                        continue
+                    data, start_time, fs = self._batch_display_segment(group, data)
+                    if len(data) < 2:
+                        continue
+
                     if mode == "频域波形":
-                        from scipy import signal
-                        fs = group['fs']
-                        f, Pxx = signal.welch(data, fs=fs, nperseg=min(len(data), 1024))
-                        ax.semilogy(f, Pxx, linewidth=1.0, label=group['label'])
-                        ax.set_xlim(0, fs/2)
+                        frequencies, power = self._batch_power_spectrum(data, fs)
+                        ax.semilogy(frequencies, power, linewidth=1.0, label=group['label'])
+                        ax.set_xlim(left=0)
                     else:
-                        if len(data) > 8000:
-                            # 只为实际绘出的包络点构造时间坐标。
-                            y_disp, idx = _minmax_envelope(data, 4000)
-                            step = (display_end - display_start) / (len(data) - 1)
-                            t_disp = display_start + idx * step
-                        else:
-                            y_disp = data
-                            t_disp = np.linspace(display_start, display_end, len(data))
+                        duration = len(data) / fs
+                        if use_downsample and len(data) > downsample_points:
+                            from scipy import signal
+                            data = signal.resample(data, downsample_points)
+                        y_disp, indices = _minmax_envelope(data, 4000)
+                        t_disp = start_time + indices * (duration / len(data))
                         ax.plot(t_disp, y_disp, linewidth=1.0, label=group['label'])
-                
+
                 ax.set_ylabel(channel_name, rotation=0, labelpad=20, fontsize=10)
                 ax.tick_params(axis='both', labelsize=8)
                 ax.legend(fontsize=8)
@@ -4868,37 +4963,38 @@ class BatchCompareTab(QWidget):
         if self._batch_operation_active():
             return
         if not self.result_data:
-            QMessageBox.warning(self, "提示", "请先计算相似性结果")
+            task_message(self, "提示", "请先计算相似性结果")
             return
         if not self.check_experiment_state_associated():
             return
 
         from experiment_state import ReportBlock, REPORT_MANAGER, STATE_REGISTRY
         from tempfile import TemporaryDirectory
+        from uuid import uuid4
 
         report_dir = REPORT_MANAGER.get_report_dir()
         if not report_dir:
-            QMessageBox.warning(self, "提示", "请先在报告Tab设置报告目录")
+            task_message(self, "提示", "请先在报告Tab设置报告目录")
             return
 
         groups = [group.copy() for group in self.groups]
         labels = [group['label'] for group in groups]
         channels = list(self.get_all_channels())
         if not channels:
-            QMessageBox.warning(self, "提示", "没有可生成报告的通道")
+            task_message(self, "提示", "没有可生成报告的通道")
             return
-        if QMessageBox.question(
+        if not task_message(
                 self, "确认生成报告",
                 f"将为 {len(channels)} 个通道生成报告图（共 {len(groups)} 组数据）。\n"
                 "生成期间可查看进度或取消。\n\n是否继续？",
-                QMessageBox.Yes | QMessageBox.No, QMessageBox.Yes) != QMessageBox.Yes:
+                confirm=True):
             return
 
         try:
             os.makedirs(report_dir, exist_ok=True)
             staging = TemporaryDirectory(prefix='.batch-report-', dir=report_dir)
         except OSError as exc:
-            QMessageBox.critical(self, "错误", f"无法创建报告目录：{exc}")
+            task_message(self, "错误", f"无法创建报告目录：{exc}")
             return
 
         results = list(self.result_data)
@@ -4965,11 +5061,10 @@ class BatchCompareTab(QWidget):
                 if 'result' not in outcome:
                     raise RuntimeError("报告生成未返回结果")
                 content, images = outcome['result']
-                published_images = []
-                for path in images:
-                    destination = os.path.join(report_dir, os.path.basename(path))
-                    os.replace(path, destination)
-                    published_images.append(destination)
+                # Keep each block's asset paths distinct, even for the same channels.
+                image_dir = os.path.join(report_dir, f"batch_block_{uuid4().hex[:12]}")
+                os.replace(staging.name, image_dir)
+                published_images = [os.path.join(image_dir, os.path.basename(path)) for path in images]
                 REPORT_MANAGER.add_block(ReportBlock(
                     source_tab='批量参数对比',
                     title=f"批量对比-{', '.join(labels)}",
@@ -4978,9 +5073,9 @@ class BatchCompareTab(QWidget):
                 ))
             except Exception as exc:
                 log(f"[Batch] add_report_block 异常: {exc}")
-                QMessageBox.critical(self, "错误", f"添加报告BLOCK失败:\n{exc}")
+                task_message(self, "错误", f"添加报告BLOCK失败:\n{exc}")
             else:
-                QMessageBox.information(self, "成功",
+                task_message(self, "成功",
                                         f"报告BLOCK已添加\n共生成 {len(published_images)} 张图片")
             finally:
                 staging.cleanup()
@@ -5024,19 +5119,6 @@ class BatchCompareTab(QWidget):
 
         md_content += "### 通道波形对比\n\n"
 
-        def _display_segment(group, data):
-            """把第二时间切片换算成预处理数据内的索引，返回 (片段, 绝对起点, 绝对终点)。"""
-            proc_meta = group.get('proc_meta') or {}
-            fs = group.get('fs') or proc_meta.get('fs') or 1.0
-            slice_start = proc_meta.get('slice_start', 0.0)
-            display_start = group.get('display_slice_start', slice_start)
-            display_end = group.get('display_slice_end', slice_start + len(data) / fs)
-            i0 = max(0, int(round((display_start - slice_start) * fs)))
-            i1 = min(len(data), int(round((display_end - slice_start) * fs)))
-            if i1 <= i0:
-                return None, display_start, display_end
-            return data[i0:i1], display_start, display_end
-
         pairs = list(itertools.combinations(labels, 2))
         n_pairs = len(pairs)
         results_by_channel = {}
@@ -5055,10 +5137,7 @@ class BatchCompareTab(QWidget):
                 if data is None:
                     display_segments.append(None)
                     continue
-                seg, t0, t1 = _display_segment(group, data)
-                if seg is not None and len(seg) > 1 and use_downsample and len(seg) > downsample_points:
-                    seg = signal.resample(seg, downsample_points)
-                display_segments.append((seg, t0, t1))
+                display_segments.append(BatchCompareTab._batch_display_segment(group, data))
 
             first_result = {}
             for result in results_by_channel.get(channel_name, []):
@@ -5104,14 +5183,13 @@ class BatchCompareTab(QWidget):
             for group, display in zip(groups, display_segments):
                 ax = axes[row_idx]
                 if display is not None:
-                    seg, t0, t1 = display
-                    if seg is not None and len(seg) > 1:
-                        if len(seg) > 8000:
-                            y_disp, idx = _minmax_envelope(seg, 4000)
-                            t_disp = t0 + idx * ((t1 - t0) / (len(seg) - 1))
-                        else:
-                            y_disp = seg
-                            t_disp = np.linspace(t0, t1, len(seg))
+                    seg, t0, fs = display
+                    if len(seg) > 1:
+                        duration = len(seg) / fs
+                        if use_downsample and len(seg) > downsample_points:
+                            seg = signal.resample(seg, downsample_points)
+                        y_disp, indices = _minmax_envelope(seg, 4000)
+                        t_disp = t0 + indices * (duration / len(seg))
                         ax.plot(t_disp, y_disp, linewidth=0.8)
                     else:
                         ax.text(0.5, 0.5, "无显示切片数据", ha='center', va='center',
@@ -5124,11 +5202,10 @@ class BatchCompareTab(QWidget):
             for group, display in zip(groups, display_segments):
                 ax = axes[row_idx]
                 if display is not None:
-                    seg, _, _ = display
-                    if seg is not None and len(seg) > 1:
-                        fs = group['fs']
-                        f, Pxx = signal.welch(seg, fs=fs, nperseg=min(len(seg), 1024))
-                        ax.semilogy(f, Pxx, linewidth=0.8)
+                    seg, _, fs = display
+                    if len(seg) > 1:
+                        f, power = BatchCompareTab._batch_power_spectrum(seg, fs)
+                        ax.semilogy(f, power, linewidth=0.8)
                         ax.set_xlim(0, fs / 2)
                     else:
                         ax.text(0.5, 0.5, "无显示切片数据", ha='center', va='center',
@@ -5833,7 +5910,7 @@ class BackgroundSubtractionTab(QWidget):
             self.shared_bg_combo.addItems(bg_names)
         else:
             for i, group in enumerate(self.exp_groups):
-                row = self.exp_list.row(i)
+                row = i
                 if row >= 0:
                     combo = QComboBox()
                     combo.addItems(bg_names)
@@ -7640,6 +7717,8 @@ class PreprocessTab(QWidget):
                 return None
             # 取最近一条有CH1参数的状态
             for s in reversed(states):
+                if s.get('placeholder'):
+                    continue
                 ch1 = s.get('params', {}).get('CH1')
                 if ch1:
                     return ch1
@@ -8593,6 +8672,7 @@ class ExperimentStateTab(QWidget):
     CH1_OPTIONS = ['12', '16']
     # CH2 选项：探测系统采样频率
     CH2_OPTIONS = ['200K', '300K', '400K']
+    DEFAULT_CH2 = '400K'
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -8613,6 +8693,14 @@ class ExperimentStateTab(QWidget):
         self.gen_btn.setStyleSheet("background-color: #4CAF50; color: white; font-weight: bold; padding: 8px;")
         self.gen_btn.clicked.connect(self.generate_state)
         top_row.addWidget(self.gen_btn)
+        self.batch_count_spin = QSpinBox()
+        self.batch_count_spin.setRange(1, 1000)
+        self.batch_count_spin.setValue(10)
+        top_row.addWidget(QLabel("占位数量:"))
+        top_row.addWidget(self.batch_count_spin)
+        self.gen_placeholder_btn = QPushButton("一键生成占位状态")
+        self.gen_placeholder_btn.clicked.connect(self.generate_placeholder_states)
+        top_row.addWidget(self.gen_placeholder_btn)
         main_layout.addLayout(top_row)
 
         # 主体：左右分栏（TC12 / TC34）
@@ -8817,6 +8905,7 @@ class ExperimentStateTab(QWidget):
         # CH2: 探测系统采样频率
         widgets['CH2'] = QComboBox()
         widgets['CH2'].addItems(self.CH2_OPTIONS)
+        widgets['CH2'].setCurrentText(self.DEFAULT_CH2)
         form.addRow("CH2 (探测系统采样频率):", widgets['CH2'])
 
         scroll.setWidget(inner)
@@ -8877,34 +8966,54 @@ class ExperimentStateTab(QWidget):
         params = self._collect_params(widgets, state_type)
         # 简单校验关键参数
         if not params.get('α或K') or not params.get('r'):
-            QMessageBox.warning(self, "提示", "请至少填写 α或K 和 r 参数")
+            task_message(self, "提示", "请至少填写 α或K 和 r 参数")
             return
         state = STATE_REGISTRY.add_state({
             'type': state_type,
             'params': params,
         })
-        # 更新下拉菜单和表格
-        self._update_state_list()
-        # 自动刷新其他Tab的实验状态下拉菜单
-        mw = self.window()
-        if mw and hasattr(mw, 'tab1'):
-            mw.tab1.refresh_experiment_states()
-            mw.tab2.refresh_experiment_states()
-            mw.tab4.refresh_push_states()
-        # 自动刷新其他Tab的实验状态下拉菜单
-        mw = self.window()
-        if mw:
-            for attr_name in ['tab1', 'tab2', 'tab3', 'tab4', 'tab_batch', 'tab_bg_sub', 'tab_sensitivity']:
-                tab = getattr(mw, attr_name, None)
-                if tab and hasattr(tab, 'refresh_experiment_states'):
-                    try:
-                        tab.refresh_experiment_states()
-                    except Exception:
-                        pass
-        
-        QMessageBox.information(self, "成功",
+        self._refresh_state_views()
+        task_message(self, "成功",
             f"已生成实验状态:\n名称: {state['name']}\n报告BLOCK序号: {state['block_no']}\n\n"
             f"所有业务Tab的实验状态下拉菜单已自动刷新。")
+
+    def generate_placeholder_states(self):
+        from experiment_state import STATE_REGISTRY
+
+        count = self.batch_count_spin.value()
+        state_type = self.type_combo.currentData()
+        params = {
+            'α或K': '120', 'β或L': '30', 'r': '5', 'D': '1.8',
+            '1阶波激励策略': '', '2阶波激励策略': '', '3阶波激励策略': '',
+            '4阶波激励策略': str(count), 'TG1': '',
+            'TG2': self.TG2_OPTIONS[0], 'TG3': self.TG3_OPTIONS[0],
+            'TG4': self.TG4_OPTIONS[0], 'TG5': self.TG5_OPTIONS[0],
+            'CH1': self.CH1_OPTIONS[0], 'CH2': self.DEFAULT_CH2,
+            '状态类型': state_type, '用途': '占位',
+        }
+        if state_type == 'TC34':
+            params['γ'] = '70'
+        states = [
+            STATE_REGISTRY.add_state({'type': state_type, 'params': params.copy(), 'placeholder': True})
+            for _ in range(count)
+        ]
+        self._refresh_state_views()
+        window = self.window()
+        if hasattr(window, 'statusBar'):
+            window.statusBar().showMessage(
+                f"已生成 {count} 个占位状态：{states[0]['name']} 至 {states[-1]['name']}", 6000)
+
+    def _refresh_state_views(self):
+        self._update_state_list()
+        window = self.window()
+        for name in ('tab_time', 'tab_freq', 'tab_batch', 'tab_bg_sub', 'tab_sensitivity'):
+            tab = getattr(window, name, None)
+            if tab is not None:
+                tab.refresh_experiment_states()
+        if hasattr(window, 'tab_preprocess'):
+            window.tab_preprocess.refresh_push_states()
+        if hasattr(window, 'app_configuration'):
+            window.app_configuration.save()
     
     def _update_state_list(self):
         """更新下拉菜单和表格"""
@@ -9004,13 +9113,12 @@ class ExperimentStateTab(QWidget):
                     widgets[f'wave{order}_params'].setText(val)
                 
                 # 设置单位
-                if '(时间单位:ms' in val:
-                    widgets[f'wave{order}_unit'].setCurrentIndex(0)
-                else:
-                    widgets[f'wave{order}_unit'].setCurrentIndex(1)
+                widgets[f'wave{order}_unit'].setCurrentIndex(int('(时间单位:s' in val))
         
         # TG1
         tg1_val = params.get('TG1', '')
+        widgets['TG1'].clear()
+        widgets['TG1_unit'].setCurrentIndex(0)
         if tg1_val:
             parts = tg1_val.split()
             if len(parts) >= 1:
@@ -9036,7 +9144,7 @@ class ExperimentStateTab(QWidget):
                 if idx >= 0:
                     widgets[key].setCurrentIndex(idx)
         
-        QMessageBox.information(self, "成功", f"已加载实验状态: {state['name']}")
+        task_message(self, "成功", f"已加载实验状态: {state['name']}")
     
     def delete_selected_state(self):
         """删除选中的状态"""
@@ -9234,18 +9342,27 @@ class ReportTab(QWidget):
 
     def create_report(self):
         from experiment_state import REPORT_MANAGER
-        md = REPORT_MANAGER.to_full_markdown()
-        self.md_edit.setPlainText(md)
-        self.update_preview()
-        QMessageBox.information(self, "成功", "已创建报告（整合所有BLOCK）")
+        self.refresh_block_list()
+        md = REPORT_MANAGER.to_full_markdown(resolve_images=True)
+        if self.md_edit.toPlainText() == md:
+            self.update_preview()
+        else:
+            self.md_edit.setPlainText(md)
+        window = self.window()
+        if hasattr(window, 'statusBar'):
+            window.statusBar().showMessage("已整合报告 Block 和图片。", 5000)
 
     def choose_save_dir(self):
         d = QFileDialog.getExistingDirectory(self, "选择报告保存位置", self.report_dir)
         if d:
-            self.report_dir = d
-            self.dir_label.setText(f"保存位置: {self.report_dir}")
-            from experiment_state import REPORT_MANAGER
-            REPORT_MANAGER.set_report_dir(d)
+            self.set_report_directory(d)
+
+    def set_report_directory(self, directory):
+        from experiment_state import REPORT_MANAGER
+        self.report_dir = directory
+        self.dir_label.setText(f"保存位置: {directory}")
+        REPORT_MANAGER.set_report_dir(directory)
+        self.update_preview()
 
     def toggle_preview(self):
         checked = self.preview_toggle_btn.isChecked()
@@ -9268,7 +9385,6 @@ class ReportTab(QWidget):
         """简易markdown转HTML（支持表格、标题、引用、图片）"""
         import html as html_mod
         import re
-        from pathlib import Path
         lines = text.split('\n')
         out = []
         in_table = False
@@ -9280,17 +9396,11 @@ class ReportTab(QWidget):
                     out.append("</table>")
                     in_table = False
                 alt, src = m.group(1), m.group(2).strip()
-                path = src
-                if not os.path.isabs(path):
-                    path = os.path.join(self.report_dir, path)
-                path = os.path.abspath(path)
-                if os.path.exists(path):
-                    try:
-                        uri = Path(path).as_uri()
-                    except Exception:
-                        uri = path
+                path = self._report_image_path(src)
+                if path is not None and path.is_file():
+                    uri = path.as_uri()
                     out.append(
-                        f'<p><img src="{uri}" alt="{html_mod.escape(alt)}" '
+                        f'<p><img src="{html_mod.escape(uri, quote=True)}" alt="{html_mod.escape(alt)}" '
                         f'style="max-width:100%;"></p>')
                 else:
                     out.append(f'<p>[图片未找到: {html_mod.escape(src)}]</p>')
@@ -9345,7 +9455,7 @@ class ReportTab(QWidget):
     def save_md_file(self):
         text = self.md_edit.toPlainText()
         if not text.strip():
-            QMessageBox.warning(self, "提示", "报告内容为空")
+            task_message(self, "提示", "报告内容为空")
             return
         os.makedirs(self.report_dir, exist_ok=True)
         from datetime import datetime
@@ -9356,17 +9466,72 @@ class ReportTab(QWidget):
         )
         if filepath:
             try:
+                text, missing = self._package_markdown_images(text, filepath)
                 with open(filepath, 'w', encoding='utf-8') as f:
                     f.write(text)
-                QMessageBox.information(self, "成功", f"报告已保存到:\n{filepath}")
+                message = f"报告已保存到：\n{filepath}"
+                if missing:
+                    message += "\n\n以下图片源文件已不存在，未能打包：\n" + '\n'.join(missing[:5])
+                task_message(self, "报告已保存", message)
             except Exception as e:
-                QMessageBox.critical(self, "保存错误", str(e))
+                task_message(self, "保存错误", str(e))
+
+    def _report_image_path(self, source):
+        from pathlib import Path
+        from urllib.parse import unquote
+
+        source = source.strip().strip('<>')
+        url = QUrl(source)
+        if url.isLocalFile():
+            return Path(url.toLocalFile()).resolve()
+        path = Path(source)
+        if path.is_absolute():
+            return path.resolve()
+        if url.scheme():
+            return None
+        direct = Path(self.report_dir) / source
+        return (direct if direct.is_file() else Path(self.report_dir) / unquote(source)).resolve()
+
+    def _package_markdown_images(self, text, output_path):
+        from pathlib import Path
+        from shutil import copy2
+        from urllib.parse import quote
+        from experiment_state import IMAGE_LINE
+
+        output = Path(output_path)
+        copied = {}
+        missing = []
+
+        def package(match):
+            source = match.group(2)
+            path = self._report_image_path(source)
+            if path is None:
+                return match.group(0)
+            if not path.is_file():
+                missing.append(source)
+                return match.group(0)
+            if path not in copied:
+                if path.parent == output.parent.resolve():
+                    name = path.name
+                else:
+                    name = f'{output.stem}_{len(copied) + 1:03d}_{path.name}'
+                    target = output.parent / name
+                    copy2(path, target)
+                copied[path] = quote(name, safe='')
+            return match.group(1) + copied[path] + match.group(3)
+
+        return IMAGE_LINE.sub(package, text), missing
 
 
 # ============= 主窗口 =============
 
 class SignalProcessorMainWindow(QMainWindow):
-    def __init__(self):
+    CONFIG_PAGES = (
+        'tab_exp_state', 'tab_preprocess', 'tab_matrix', 'tab_time', 'tab_freq',
+        'tab_batch', 'tab_bg_sub', 'tab_sensitivity', 'tab_methods_guide', 'tab_report',
+    )
+
+    def __init__(self, config_path=None):
         super().__init__()
         self.setWindowTitle("极化带效应探测系统_TC12/TC34_基本数据处理与分析")
         
@@ -9385,6 +9550,54 @@ class SignalProcessorMainWindow(QMainWindow):
         self.setup_menu()
         self.setup_toolbar()
         self.setup_statusbar()
+        self.app_configuration = AppConfiguration(self, path=config_path)
+
+    def current_config_page(self):
+        return self.CONFIG_PAGES[self.tab_widget.currentIndex()]
+
+    def clear_current_page_configuration(self):
+        from experiment_state import REPORT_MANAGER, STATE_REGISTRY
+
+        index = self.tab_widget.currentIndex()
+        name = self.CONFIG_PAGES[index]
+        page = getattr(self, name)
+        if any(getattr(part, field, None) is not None and getattr(part, field).isRunning()
+               for part in (page, *page.findChildren(QWidget))
+               for field in ('_worker', '_preprocess_worker', '_report_worker',
+                             '_correlation_worker', '_import_worker')):
+            task_message(self, "请稍候", "请等待本页计算结束后再清除配置。")
+            return
+        title = self.tab_widget.tabText(index)
+        if not task_message(self, "清除本页配置",
+                            f"将重置「{title}」的参数和本页记录。原始数据文件及已导出的报告仍保留。", confirm=True):
+            return
+        config = self.app_configuration
+        config._busy = True
+        try:
+            config.pending_files.pop(name, None)
+            if name == 'tab_exp_state':
+                STATE_REGISTRY.restore({'counter': STATE_REGISTRY.snapshot()['counter'], 'states': []})
+            elif name == 'tab_report':
+                REPORT_MANAGER.clear()
+            replacement = type(page)()
+            for attribute, value in list(vars(self).items()):
+                if value is page:
+                    setattr(self, attribute, replacement)
+            self.tab_widget.removeTab(index)
+            self.tab_widget.insertTab(index, replacement, title)
+            self.tab_widget.setCurrentIndex(index)
+            page.deleteLater()
+            self.tab_preprocess.target_tabs = [self.tab_time, self.tab_freq, self.tab_matrix]
+            if name == 'tab_exp_state':
+                replacement._refresh_state_views()
+            elif name == 'tab_preprocess':
+                replacement.refresh_push_states()
+            elif hasattr(replacement, 'refresh_experiment_states'):
+                replacement.refresh_experiment_states()
+        finally:
+            config._busy = False
+        config.save()
+        self.statusBar().showMessage(f"已清除「{title}」的配置。", 6000)
     
     def setup_ui(self):
         # 中心部件
@@ -9436,6 +9649,7 @@ class SignalProcessorMainWindow(QMainWindow):
         # Tab7: Markdown 报告创建与显示
         self.tab_report = ReportTab()
         self.tab_widget.addTab(self.tab_report, "📝 Markdown报告")
+        self.tab_widget.currentChanged.connect(self._refresh_report_when_opened)
         
         # 注册预处理目标Tab：预处理结果将推送到时域/频域/矩阵Tab
         self.tab_preprocess.register_target_tab(self.tab_time)
@@ -9459,12 +9673,19 @@ class SignalProcessorMainWindow(QMainWindow):
         self.tab_time.refresh_experiment_states()
         self.tab_freq.refresh_experiment_states()
         self.tab_sensitivity.refresh_experiment_states()
+
+    def _refresh_report_when_opened(self, index):
+        if self.tab_widget.widget(index) is self.tab_report:
+            self.tab_report.refresh_block_list()
     
     def closeEvent(self, event):
-        if self.tab_batch._batch_operation_active():
-            self.statusBar().showMessage("批量任务仍在收尾，请等待完成后再退出。", 5000)
+        sensitivity_tabs = (self.tab_sensitivity.subtab_a, self.tab_sensitivity.subtab_b)
+        if self.tab_batch._batch_operation_active() or any(
+                getattr(tab, '_correlation_worker', None) is not None for tab in sensitivity_tabs):
+            self.statusBar().showMessage("计算任务仍在收尾，请等待完成后再退出。", 5000)
             event.ignore()
             return
+        self.app_configuration.save()
         super().closeEvent(event)
 
     def setup_menu(self):
@@ -9509,6 +9730,14 @@ class SignalProcessorMainWindow(QMainWindow):
     def setup_statusbar(self):
         self.statusbar = QStatusBar()
         self.setStatusBar(self.statusbar)
+        self.statusbar.addPermanentWidget(QLabel("配置自动保存"))
+        restore_btn = QPushButton("恢复本页数据文件")
+        restore_btn.clicked.connect(
+            lambda: self.app_configuration.restore_files(self.current_config_page()))
+        self.statusbar.addPermanentWidget(restore_btn)
+        clear_btn = QPushButton("清除本页配置")
+        clear_btn.clicked.connect(self.clear_current_page_configuration)
+        self.statusbar.addPermanentWidget(clear_btn)
         self.statusbar.showMessage("就绪 | 请选择一个Tab开始使用")
     
     def open_file(self):

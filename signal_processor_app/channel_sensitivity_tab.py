@@ -28,7 +28,7 @@ def log(msg):
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from file_reader import load_data, get_file_info
-from shared_widgets import ExperimentStateMapper
+from shared_widgets import ComputeWorker, ExperimentStateMapper, TaskProgressDialog, task_message
 from signal_processing import (
     get_spectrum, compute_time_similarity_batch, compute_freq_similarity_batch,
     TIME_DOMAIN_METHODS, FREQ_DOMAIN_METHODS, BACKGROUND_SUBTRACTION_METHODS,
@@ -88,7 +88,98 @@ def _pick_secondary_peak_freq(avg_spectrum, fs):
     return float(fr[idx])
 
 
-class BasicResponseSensitivityTab(QWidget):
+class _SensitivityCorrelation:
+    def _start_correlation(self, first, second, first_freq, second_freq, prefixes):
+        if getattr(self, '_correlation_worker', None) is not None:
+            return
+        if first is None or second is None or not self.channels or first_freq is None or second_freq is None:
+            task_message(self, "提示", "请先准备相关性分析所需的数据")
+            return
+
+        method = self.corr_method_combo.currentText()
+        max_samples = max(len(first), len(second))
+        if ((method == '动态时间规整(DTW)' and max_samples > 2000)
+                or (method == '频谱DTW' and max_samples // 2 + 1 > 2000)):
+            task_message(self, "DTW 输入过长", "精确 DTW 每路最多处理 2,000 点。请缩短切片，或选择其他相关性算法。")
+            return
+
+        channels = tuple(self.channels)
+        fs = self.fs
+        left, right = prefixes
+        calculate = (compute_time_similarity_batch if method in TIME_DOMAIN_METHODS
+                     else compute_freq_similarity_batch)
+
+        def calculate_channels(progress):
+            results = {}
+            ranking = []
+            for i, channel in enumerate(channels):
+                progress(i, len(channels), f"正在计算 {channel} ({i + 1}/{len(channels)})", None)
+                a = first[:, i] if first.ndim > 1 else first
+                b = second[:, i] if second.ndim > 1 else second
+                result = calculate(a, b, [method], fs=fs)[0]
+                if not result['ok']:
+                    raise RuntimeError(f"{channel} · {method}\n{result['value']}")
+                row = {'Kb': result['value']}
+                if left == 'exp':
+                    peak = np.argmax(first_freq[i])
+                    row['Ka'] = first_freq[i][peak] - second_freq[i][peak]
+                ranking.append(dict(row, channel=channel, index=i))
+                results[channel] = dict(row, **{
+                    f'{left}_data': a, f'{right}_data': b,
+                    f'{left}_freq': first_freq[i], f'{right}_freq': second_freq[i],
+                })
+            ranking.sort(key=lambda row: row['Kb'])
+            return results, ranking
+
+        worker = ComputeWorker(calculate_channels, self)
+        self._correlation_worker = worker
+        self.compute_corr_btn.setEnabled(False)
+        dialog = TaskProgressDialog(self, "正在计算相关性...", len(channels))
+        outcome = {}
+        cancelled = False
+
+        def cancel():
+            nonlocal cancelled
+            cancelled = True
+            worker.cancel()
+
+        def finish():
+            dialog.blockSignals(True)
+            dialog.close()
+            dialog.deleteLater()
+            self._correlation_worker = None
+            worker.deleteLater()
+            self.compute_corr_btn.setEnabled(True)
+            if cancelled:
+                return
+            if 'error' in outcome:
+                log(f"相关性计算失败: {outcome['error']}")
+                task_message(self, "计算错误", outcome['error'])
+            elif 'result' in outcome:
+                self.correlation_results, self.sensitivity_results = outcome['result']
+                self.display_sensitivity_table()
+                self._pending_viz = {0, 1, 2, 3}
+                self.viz_tabs.setCurrentWidget(self.sensitivity_tab)
+
+        worker.progress.connect(dialog.update_progress)
+        worker.finished_ok.connect(lambda result: outcome.update(result=result))
+        worker.error.connect(lambda error: outcome.update(error=error))
+        worker.finished.connect(finish)
+        dialog.rejected.connect(cancel)
+        dialog.show()
+        worker.start()
+
+    def _render_pending_correlation_plot(self, index):
+        pending = getattr(self, '_pending_viz', set())
+        if index not in pending:
+            return
+        pending.remove(index)
+        plotters = (self.visualize_time_domain, self.visualize_freq_domain,
+                    self.visualize_time_correlation, self.visualize_freq_correlation)
+        plotters[index]()
+
+
+class BasicResponseSensitivityTab(QWidget, _SensitivityCorrelation):
     """子Tab_A: 基础响应敏感性分析"""
     
     def __init__(self, parent=None):
@@ -301,6 +392,7 @@ class BasicResponseSensitivityTab(QWidget):
         self.sensitivity_table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
         self.sensitivity_layout.addWidget(self.sensitivity_table)
         self.viz_tabs.addTab(self.sensitivity_tab, "敏感性排序")
+        self.viz_tabs.currentChanged.connect(self._render_pending_correlation_plot)
         
         right_layout.addWidget(self.viz_tabs, stretch=1)
         splitter.addWidget(right_panel)
@@ -314,14 +406,17 @@ class BasicResponseSensitivityTab(QWidget):
             return 1
         return data.shape[1]
     
-    def load_exp_data(self):
-        path, _ = QFileDialog.getOpenFileName(self, "选择实验组数据文件", "", 
-                                              "TDMS Files (*.tdms);;All Files (*)")
+    def load_exp_data(self, *, filepath=None):
+        path = filepath
+        if path is None:
+            path, _ = QFileDialog.getOpenFileName(self, "选择实验组数据文件", "",
+                                                  "TDMS Files (*.tdms);;All Files (*)")
         if path:
             try:
                 data, fs, meta = load_data(path)
                 self.exp_data = data
                 self.exp_meta = meta
+                self.exp_meta['filepath'] = path
                 self.exp_meta['fs'] = fs
                 self.fs = fs
                 self.n_channels = self._get_num_channels(data)
@@ -331,16 +426,21 @@ class BasicResponseSensitivityTab(QWidget):
                 log(f"[Basic] 加载实验组数据: {len(data)} samples, {self.n_channels} channels, fs={self.fs}")
                 self.check_data_ready()
             except Exception as e:
+                if filepath is not None:
+                    raise
                 QMessageBox.warning(self, "错误", f"加载实验组数据失败: {e}")
     
-    def load_bg_data(self):
-        path, _ = QFileDialog.getOpenFileName(self, "选择背景组数据文件", "", 
-                                              "TDMS Files (*.tdms);;All Files (*)")
+    def load_bg_data(self, *, filepath=None):
+        path = filepath
+        if path is None:
+            path, _ = QFileDialog.getOpenFileName(self, "选择背景组数据文件", "",
+                                                  "TDMS Files (*.tdms);;All Files (*)")
         if path:
             try:
                 data, fs, meta = load_data(path)
                 self.bg_data = data
                 self.bg_meta = meta
+                self.bg_meta['filepath'] = path
                 self.bg_meta['fs'] = fs
                 if self.fs == 1.0:
                     self.fs = fs
@@ -352,6 +452,8 @@ class BasicResponseSensitivityTab(QWidget):
                 log(f"[Basic] 加载背景组数据: {len(data)} samples, {self.n_channels} channels, fs={self.fs}")
                 self.check_data_ready()
             except Exception as e:
+                if filepath is not None:
+                    raise
                 QMessageBox.warning(self, "错误", f"加载背景组数据失败: {e}")
     
     def refresh_experiment_states(self):
@@ -403,7 +505,7 @@ class BasicResponseSensitivityTab(QWidget):
         self.compute_corr_btn.setEnabled(True)
         self.gen_report_btn.setEnabled(True)
         
-        QMessageBox.information(self, "完成", "时间切片已应用")
+        task_message(self, "完成", "时间切片已应用")
         self.apply_second_slice_btn.setEnabled(True)
     
     def apply_second_time_slice(self):
@@ -456,58 +558,10 @@ class BasicResponseSensitivityTab(QWidget):
             self.bg_freq.append(get_spectrum(bg_ch_data, self.fs))
     
     def compute_correlation(self):
-        method = self.corr_method_combo.currentText()
-        is_time_domain = method in TIME_DOMAIN_METHODS
-        
-        self.correlation_results = {}
-        self.sensitivity_results = []
-        
-        for i, ch in enumerate(self.channels):
-            if self.n_channels > 1:
-                exp_ch_data = self.exp_sliced[:, i].flatten()
-                bg_ch_data = self.bg_sliced[:, i].flatten()
-            else:
-                exp_ch_data = self.exp_sliced.flatten()
-                bg_ch_data = self.bg_sliced.flatten()
-            
-            try:
-                if is_time_domain:
-                    result = compute_time_similarity_batch(exp_ch_data, bg_ch_data, [method], fs=self.fs)
-                else:
-                    result = compute_freq_similarity_batch(exp_ch_data, bg_ch_data, [method], fs=self.fs)
-                
-                kb = result[0]['value'] if result and result[0].get('ok', False) else 0.0
-                
-                exp_spectrum = self.exp_freq[i]
-                bg_spectrum = self.bg_freq[i]
-                max_idx = np.argmax(exp_spectrum)
-                ka = exp_spectrum[max_idx] - bg_spectrum[max_idx]
-                
-                self.correlation_results[ch] = {
-                    'Ka': ka,
-                    'Kb': kb,
-                    'exp_data': exp_ch_data,
-                    'bg_data': bg_ch_data,
-                    'exp_freq': exp_spectrum,
-                    'bg_freq': bg_spectrum
-                }
-                
-                self.sensitivity_results.append({
-                    'channel': ch,
-                    'Ka': ka,
-                    'Kb': kb,
-                    'index': i
-                })
-                
-            except Exception as e:
-                log(f"[Basic] 通道 {ch} 相关性计算失败: {e}")
-                self.correlation_results[ch] = {'Ka': 0, 'Kb': 0}
-        
-        self.sensitivity_results.sort(key=lambda x: x['Kb'])
-        
-        self.display_sensitivity_table()
-        self.visualize_all()
-    
+        self._start_correlation(
+            self.exp_sliced, self.bg_sliced, self.exp_freq, self.bg_freq, ('exp', 'bg')
+        )
+
     def display_sensitivity_table(self):
         self.sensitivity_table.setRowCount(len(self.sensitivity_results))
         
@@ -542,6 +596,7 @@ class BasicResponseSensitivityTab(QWidget):
         return start_sample, start_sample + win_samples
     
     def visualize_all(self):
+        self._pending_viz = set()
         self.visualize_time_domain()
         self.visualize_freq_domain()
         self.visualize_time_correlation()
@@ -1142,7 +1197,7 @@ class BasicResponseSensitivityTab(QWidget):
             QMessageBox.warning(self, "错误", f"生成报告失败: {e}")
 
 
-class AzimuthDiffSensitivityTab(QWidget):
+class AzimuthDiffSensitivityTab(QWidget, _SensitivityCorrelation):
     """子Tab_B: 方位差异敏感性分析"""
     
     def __init__(self, parent=None):
@@ -1405,6 +1460,7 @@ class AzimuthDiffSensitivityTab(QWidget):
         self.sensitivity_table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
         self.sensitivity_layout.addWidget(self.sensitivity_table)
         self.viz_tabs.addTab(self.sensitivity_tab, "敏感性排序")
+        self.viz_tabs.currentChanged.connect(self._render_pending_correlation_plot)
         
         right_layout.addWidget(self.viz_tabs, stretch=1)
         splitter.addWidget(right_panel)
@@ -1418,13 +1474,16 @@ class AzimuthDiffSensitivityTab(QWidget):
             return 1
         return data.shape[1]
     
-    def load_data(self, data_type):
-        path, _ = QFileDialog.getOpenFileName(self, f"选择{data_type}数据文件", "", 
-                                              "TDMS Files (*.tdms);;All Files (*)")
+    def load_data(self, data_type, *, filepath=None):
+        path = filepath
+        if path is None:
+            path, _ = QFileDialog.getOpenFileName(self, f"选择{data_type}数据文件", "",
+                                                  "TDMS Files (*.tdms);;All Files (*)")
         if path:
             try:
                 data, fs, meta = load_data(path)
                 meta['fs'] = fs
+                meta['filepath'] = path
                 if data_type == 'exp1':
                     self.exp1_data = data
                     self.exp1_meta = meta
@@ -1449,6 +1508,8 @@ class AzimuthDiffSensitivityTab(QWidget):
                 log(f"[Azimuth] 加载{data_type}数据: {len(data)} samples, {self._get_num_channels(data)} channels, fs={fs}")
                 self.check_data_ready()
             except Exception as e:
+                if filepath is not None:
+                    raise
                 QMessageBox.warning(self, "错误", f"加载{data_type}数据失败: {e}")
     
     def refresh_experiment_states(self):
@@ -1609,7 +1670,7 @@ class AzimuthDiffSensitivityTab(QWidget):
         dlg.setValue(dlg.maximum())
         QApplication.processEvents()
         dlg.close()
-        QMessageBox.information(self, "完成", "背景对消已完成")
+        task_message(self, "完成", "背景对消已完成")
     
     def compute_freq_domain(self):
         n_ch = self.n_channels
@@ -1628,71 +1689,10 @@ class AzimuthDiffSensitivityTab(QWidget):
             self.dbg2_freq.append(get_spectrum(dbg2_ch, self.fs))
     
     def compute_correlation(self):
-        method = self.corr_method_combo.currentText()
-        is_time_domain = method in TIME_DOMAIN_METHODS
-        
-        if getattr(self, 'dbg1_data', None) is None:
-            QMessageBox.warning(self, "提示", "请先执行背景对消")
-            return
-        
-        if QMessageBox.question(
-                self, "确认计算相关性",
-                f"将计算 {len(self.channels)} 个通道的“{method}”并刷新 4 张图。\n"
-                f"可能需要几秒，期间会显示进度。\n\n是否继续？",
-                QMessageBox.Yes | QMessageBox.No, QMessageBox.Yes) != QMessageBox.Yes:
-            return
-        
-        dlg = _show_progress(self, "正在计算相关性...", len(self.channels) + 1)
-        self.correlation_results = {}
-        self.sensitivity_results = []
-        
-        for i, ch in enumerate(self.channels):
-            if self.n_channels > 1:
-                dbg1_ch = self.dbg1_data[:, i].flatten()
-                dbg2_ch = self.dbg2_data[:, i].flatten()
-            else:
-                dbg1_ch = self.dbg1_data.flatten()
-                dbg2_ch = self.dbg2_data.flatten()
-            
-            try:
-                if is_time_domain:
-                    result = compute_time_similarity_batch(dbg1_ch, dbg2_ch, [method], fs=self.fs)
-                else:
-                    result = compute_freq_similarity_batch(dbg1_ch, dbg2_ch, [method], fs=self.fs)
-                
-                kb = result[0]['value'] if result and result[0].get('ok', False) else 0.0
-                
-                self.correlation_results[ch] = {
-                    'Kb': kb,
-                    'dbg1_data': dbg1_ch,
-                    'dbg2_data': dbg2_ch,
-                    'dbg1_freq': self.dbg1_freq[i],
-                    'dbg2_freq': self.dbg2_freq[i]
-                }
-                
-                self.sensitivity_results.append({
-                    'channel': ch,
-                    'Kb': kb,
-                    'index': i
-                })
-                dlg.setValue(i + 1)
-                dlg.setLabelText(f"相关性: 通道 {i+1}/{len(self.channels)}")
-                QApplication.processEvents()
-                
-            except Exception as e:
-                log(f"[Azimuth] 通道 {ch} 相关性计算失败: {e}")
-                self.correlation_results[ch] = {'Kb': 0}
-        
-        self.sensitivity_results.sort(key=lambda x: x['Kb'])
-        
-        dlg.setLabelText("正在绘图...")
-        dlg.setValue(dlg.maximum())
-        QApplication.processEvents()
-        self.display_sensitivity_table()
-        self.visualize_all()
-        dlg.close()
-        QMessageBox.information(self, "完成", "相关性计算完成")
-    
+        self._start_correlation(
+            self.dbg1_data, self.dbg2_data, self.dbg1_freq, self.dbg2_freq, ('dbg1', 'dbg2')
+        )
+
     def display_sensitivity_table(self):
         self.sensitivity_table.setRowCount(len(self.sensitivity_results))
         
@@ -1721,6 +1721,7 @@ class AzimuthDiffSensitivityTab(QWidget):
         return start_sample, start_sample + win_samples
     
     def visualize_all(self):
+        self._pending_viz = set()
         self.visualize_time_domain()
         self.visualize_freq_domain()
         self.visualize_time_correlation()

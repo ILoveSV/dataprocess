@@ -6,9 +6,89 @@
 from PyQt5.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QComboBox,
     QLabel, QLineEdit, QListWidget, QAbstractItemView,
-    QSizePolicy
+    QSizePolicy, QDialog, QDialogButtonBox, QProgressBar
 )
-from PyQt5.QtCore import pyqtSignal
+from PyQt5.QtCore import QThread, Qt, pyqtSignal
+
+
+def task_message(parent, title, text, confirm=False):
+    """Use a plain Qt dialog where QMessageBox crashes in the Conda Qt build."""
+    dialog = QDialog(parent)
+    dialog.setWindowTitle(title)
+    layout = QVBoxLayout(dialog)
+    label = QLabel(text)
+    label.setTextFormat(Qt.PlainText)
+    label.setWordWrap(True)
+    label.setMinimumWidth(380)
+    layout.addWidget(label)
+    buttons = QDialogButtonBox()
+    accept = buttons.addButton("继续" if confirm else "确定", QDialogButtonBox.AcceptRole)
+    accept.setDefault(True)
+    if confirm:
+        buttons.addButton("取消", QDialogButtonBox.RejectRole)
+    buttons.accepted.connect(dialog.accept)
+    buttons.rejected.connect(dialog.reject)
+    layout.addWidget(buttons)
+    accepted = dialog.exec_() == QDialog.Accepted
+    dialog.deleteLater()
+    return accepted
+
+
+class ComputeWorker(QThread):
+    """Run a callable with progress and cooperative cancellation."""
+
+    progress = pyqtSignal(int, int, str, object)
+    finished_ok = pyqtSignal(object)
+    error = pyqtSignal(str)
+
+    def __init__(self, fn, parent=None):
+        super().__init__(parent)
+        self._fn = fn
+        self._cancelled = False
+
+    def run(self):
+        try:
+            def cb(done, total, method, value):
+                if self._cancelled:
+                    raise RuntimeError('cancelled')
+                self.progress.emit(done, total, method, value)
+
+            results = self._fn(cb)
+            if not self._cancelled:
+                self.finished_ok.emit(results)
+        except RuntimeError as exc:
+            if str(exc) != 'cancelled':
+                self.error.emit(str(exc))
+        except Exception as exc:
+            self.error.emit(str(exc))
+
+    def cancel(self):
+        self._cancelled = True
+
+
+class TaskProgressDialog(QDialog):
+    """Progress updates do not pump the event loop from inside a slot."""
+
+    def __init__(self, parent, text, total):
+        super().__init__(parent)
+        self.setWindowTitle("请稍候")
+        self.setWindowModality(Qt.WindowModal)
+        layout = QVBoxLayout(self)
+        self.label = QLabel(text)
+        self.label.setMinimumWidth(300)
+        layout.addWidget(self.label)
+        self.bar = QProgressBar()
+        self.bar.setRange(0, total)
+        self.bar.setValue(0)
+        layout.addWidget(self.bar)
+        buttons = QDialogButtonBox()
+        buttons.addButton("取消", QDialogButtonBox.RejectRole)
+        buttons.rejected.connect(self.reject)
+        layout.addWidget(buttons)
+
+    def update_progress(self, done, total, label, value):
+        self.label.setText(label)
+        self.bar.setValue(done)
 
 
 class ExperimentStateMapper(QWidget):

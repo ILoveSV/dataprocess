@@ -3,6 +3,8 @@
 信号处理核心模块
 包含：相似性度量、频域变换、矩阵转换、可视化
 """
+from collections import OrderedDict
+
 import numpy as np
 from scipy import signal, fft, stats
 from scipy.spatial.distance import (euclidean, cityblock, chebyshev, minkowski,
@@ -316,8 +318,39 @@ def kendall_corr(x, y):
     return tau
 
 
-def cross_correlation_peak(x, y):
+def _centered_fft_correlation(x, y, length, normalize=False, cache=None):
+    """Linear correlation using a real FFT and a fast padding length."""
+    size = fft.next_fast_len(2 * length - 1, real=True)
+
+    def transform(data):
+        def compute():
+            values = data[:length]
+            centered = values - np.mean(values)
+            scale = np.std(values if normalize else centered)
+            if normalize:
+                if scale == 0:
+                    return None, scale
+                centered = centered / scale
+            return fft.rfft(centered, n=size), scale
+
+        key = ('centered_fft', length, normalize)
+        return cache.get(data, key, compute) if cache is not None else compute()
+
+    spectrum_x, std_x = transform(x)
+    spectrum_y, std_y = transform(y)
+    if spectrum_x is None or spectrum_y is None:
+        return None, std_x, std_y
+    corr = fft.irfft(spectrum_x * np.conj(spectrum_y), n=size)
+    return corr, std_x, std_y
+
+
+def cross_correlation_peak(x, y, *, cache=None):
     """互相关峰值（FFT加速版）"""
+    if len(x) and len(y) and np.isrealobj(x) and np.isrealobj(y):
+        n = min(len(x), len(y))
+        corr, std_x, std_y = _centered_fft_correlation(x, y, n, cache=cache)
+        return np.max(np.abs(corr)) / (std_x * std_y * n + 1e-10)
+
     x, y = ensure_same_length(x, y)
     x = x - np.mean(x)
     y = y - np.mean(y)
@@ -334,8 +367,13 @@ def cross_correlation_peak(x, y):
     return np.max(np.abs(corr)) / (np.std(x) * np.std(y) * len(x) + 1e-10)
 
 
-def cross_correlation_coeff(x, y):
+def cross_correlation_coeff(x, y, *, cache=None):
     """互相关系数"""
+    if len(x) and len(y) and np.isrealobj(x) and np.isrealobj(y):
+        n = min(len(x), len(y))
+        corr, _, _ = _centered_fft_correlation(x, y, n, normalize=True, cache=cache)
+        return 0.0 if corr is None else np.max(corr) / n
+
     x, y = ensure_same_length(x, y)
     x_mean, y_mean = np.mean(x), np.mean(y)
     x_std, y_std = np.std(x), np.std(y)
@@ -492,12 +530,18 @@ def waveform_overlap(x, y):
     return overlap
 
 
-def spectral_coherence(x, y, fs=1.0):
+def spectral_coherence(x, y, fs=1.0, *, cache=None):
     """谱相干性"""
-    x, y = ensure_same_length(x, y)
-    f, csd = signal.csd(x, y, fs=fs, nperseg=min(256, len(x)//4))
-    pxx = signal.welch(x, fs=fs, nperseg=min(256, len(x)//4))[1]
-    pyy = signal.welch(y, fs=fs, nperseg=min(256, len(x)//4))[1]
+    n = min(len(x), len(y))
+    nperseg = min(256, n // 4)
+    _, csd = signal.csd(x[:n], y[:n], fs=fs, nperseg=nperseg)
+
+    def power(data):
+        def compute():
+            return signal.welch(data[:n], fs=fs, nperseg=nperseg)[1]
+        return cache.get(data, ('welch', n, fs), compute) if cache is not None else compute()
+
+    pxx, pyy = power(x), power(y)
     coh = np.abs(csd)**2 / (pxx * pyy + 1e-10)
     return np.mean(coh)
 
@@ -548,99 +592,89 @@ def get_spectrum(x, fs=1.0):
     return mag
 
 
-def freq_euclidean(x, y, fs=1.0):
-    sx, sy = get_spectrum(x, fs), get_spectrum(y, fs)
+def freq_euclidean(x, y, fs=1.0, *, get_magnitude=get_spectrum):
+    sx, sy = get_magnitude(x, fs), get_magnitude(y, fs)
     return euclidean(sx, sy)
 
 
-def freq_manhattan(x, y, fs=1.0):
-    sx, sy = get_spectrum(x, fs), get_spectrum(y, fs)
+def freq_manhattan(x, y, fs=1.0, *, get_magnitude=get_spectrum):
+    sx, sy = get_magnitude(x, fs), get_magnitude(y, fs)
     return cityblock(sx, sy)
 
 
-def freq_cosine(x, y, fs=1.0):
-    sx, sy = get_spectrum(x, fs), get_spectrum(y, fs)
+def freq_cosine(x, y, fs=1.0, *, get_magnitude=get_spectrum):
+    sx, sy = get_magnitude(x, fs), get_magnitude(y, fs)
     sx = sx.reshape(1, -1)
     sy = sy.reshape(1, -1)
     return float(cosine_similarity(sx, sy)[0, 0])
 
 
-def freq_pearson(x, y, fs=1.0):
-    sx, sy = get_spectrum(x, fs), get_spectrum(y, fs)
+def freq_pearson(x, y, fs=1.0, *, get_magnitude=get_spectrum):
+    sx, sy = get_magnitude(x, fs), get_magnitude(y, fs)
     return pearsonr(sx, sy)[0]
 
 
-def freq_mse(x, y, fs=1.0):
-    sx, sy = get_spectrum(x, fs), get_spectrum(y, fs)
+def freq_mse(x, y, fs=1.0, *, get_magnitude=get_spectrum):
+    sx, sy = get_magnitude(x, fs), get_magnitude(y, fs)
     return mean_squared_error(sx, sy)
 
 
-def freq_rmse(x, y, fs=1.0):
-    return np.sqrt(freq_mse(x, y, fs))
+def freq_rmse(x, y, fs=1.0, *, get_magnitude=get_spectrum):
+    return np.sqrt(freq_mse(x, y, fs, get_magnitude=get_magnitude))
 
 
-def freq_mae(x, y, fs=1.0):
-    sx, sy = get_spectrum(x, fs), get_spectrum(y, fs)
+def freq_mae(x, y, fs=1.0, *, get_magnitude=get_spectrum):
+    sx, sy = get_magnitude(x, fs), get_magnitude(y, fs)
     return mean_absolute_error(sx, sy)
 
 
-def freq_crosscorr(x, y, fs=1.0):
+def freq_crosscorr(x, y, fs=1.0, *, get_magnitude=get_spectrum, cache=None):
     """频域互相关系数（FFT加速版）"""
-    sx, sy = get_spectrum(x, fs), get_spectrum(y, fs)
-    sx = sx - np.mean(sx)
-    sy = sy - np.mean(sy)
-    
-    # FFT加速互相关计算
-    n = max(len(sx), len(sy))
-    fft_size = 1
-    while fft_size < 2 * n - 1:
-        fft_size *= 2
-    Sx = np.fft.fft(sx, fft_size)
-    Sy = np.fft.fft(sy, fft_size)
-    corr = np.fft.ifft(Sx * np.conj(Sy)).real
-    
-    return np.max(np.abs(corr)) / (np.std(sx) * np.std(sy) * len(sx) + 1e-10)
+    sx, sy = get_magnitude(x, fs), get_magnitude(y, fs)
+    corr, std_x, std_y = _centered_fft_correlation(sx, sy, max(len(sx), len(sy)), cache=cache)
+    return np.max(np.abs(corr)) / (std_x * std_y * len(sx) + 1e-10)
 
 
-def freq_dtw(x, y, fs=1.0):
-    sx, sy = get_spectrum(x, fs), get_spectrum(y, fs)
+def freq_dtw(x, y, fs=1.0, *, get_magnitude=get_spectrum):
+    sx, sy = get_magnitude(x, fs), get_magnitude(y, fs)
     return dtw_distance(sx, sy)
 
 
-def freq_ssim(x, y, fs=1.0):
-    sx, sy = get_spectrum(x, fs), get_spectrum(y, fs)
+def freq_ssim(x, y, fs=1.0, *, get_magnitude=get_spectrum):
+    sx, sy = get_magnitude(x, fs), get_magnitude(y, fs)
     return ssim_index(sx, sy)
 
 
-def freq_bhattacharyya(x, y, fs=1.0):
-    sx, sy = get_spectrum(x, fs), get_spectrum(y, fs)
+def freq_bhattacharyya(x, y, fs=1.0, *, get_magnitude=get_spectrum):
+    sx, sy = get_magnitude(x, fs), get_magnitude(y, fs)
     sx = sx / (np.sum(sx) + 1e-10)
     sy = sy / (np.sum(sy) + 1e-10)
     bc = np.sum(np.sqrt(sx * sy))
     return -np.log(bc + 1e-10)
 
 
-def freq_energy_diff(x, y, fs=1.0):
-    sx, sy = get_spectrum(x, fs), get_spectrum(y, fs)
-    return abs(np.sum(sx**2) - np.sum(sy**2)) / (max(np.sum(sx**2), np.sum(sy**2)) + 1e-10)
+def freq_energy_diff(x, y, fs=1.0, *, get_magnitude=get_spectrum):
+    sx, sy = get_magnitude(x, fs), get_magnitude(y, fs)
+    energy_x, energy_y = np.sum(sx**2), np.sum(sy**2)
+    return abs(energy_x - energy_y) / (max(energy_x, energy_y) + 1e-10)
 
 
-def freq_entropy_diff(x, y, fs=1.0):
-    sx, sy = get_spectrum(x, fs), get_spectrum(y, fs)
+def freq_entropy_diff(x, y, fs=1.0, *, get_magnitude=get_spectrum):
+    sx, sy = get_magnitude(x, fs), get_magnitude(y, fs)
     sx = sx / (np.sum(sx) + 1e-10)
     sy = sy / (np.sum(sy) + 1e-10)
     return abs(entropy(sx) - entropy(sy))
 
 
-def freq_kl_divergence(x, y, fs=1.0):
-    sx, sy = get_spectrum(x, fs), get_spectrum(y, fs)
+def freq_kl_divergence(x, y, fs=1.0, *, get_magnitude=get_spectrum):
+    sx, sy = get_magnitude(x, fs), get_magnitude(y, fs)
     sx = sx / (np.sum(sx) + 1e-10)
     sy = sy / (np.sum(sy) + 1e-10)
     return np.sum(sx * np.log((sx + 1e-10) / (sy + 1e-10)))
 
 
-def freq_js_divergence(x, y, fs=1.0):
-    sx, sy = get_spectrum(x, fs), get_spectrum(y, fs)
+def freq_js_divergence(x, y, fs=1.0, *, get_magnitude=get_spectrum):
+    sx, sy = get_magnitude(x, fs), get_magnitude(y, fs)
     sx = sx / (np.sum(sx) + 1e-10)
     sy = sy / (np.sum(sy) + 1e-10)
     m = 0.5 * (sx + sy)
@@ -649,20 +683,20 @@ def freq_js_divergence(x, y, fs=1.0):
     return 0.5 * (kl1 + kl2)
 
 
-def freq_coherence(x, y, fs=1.0):
-    return spectral_coherence(x, y, fs)
+def freq_coherence(x, y, fs=1.0, *, cache=None):
+    return spectral_coherence(x, y, fs, cache=cache)
 
 
-def freq_centroid_diff(x, y, fs=1.0):
-    sx, sy = get_spectrum(x, fs), get_spectrum(y, fs)
+def freq_centroid_diff(x, y, fs=1.0, *, get_magnitude=get_spectrum):
+    sx, sy = get_magnitude(x, fs), get_magnitude(y, fs)
     freqs = np.fft.rfftfreq(len(x), d=1/fs)
     cx = np.sum(freqs * sx) / (np.sum(sx) + 1e-10)
     cy = np.sum(freqs * sy) / (np.sum(sy) + 1e-10)
     return abs(cx - cy)
 
 
-def freq_bandwidth_diff(x, y, fs=1.0):
-    sx, sy = get_spectrum(x, fs), get_spectrum(y, fs)
+def freq_bandwidth_diff(x, y, fs=1.0, *, get_magnitude=get_spectrum):
+    sx, sy = get_magnitude(x, fs), get_magnitude(y, fs)
     freqs = np.fft.rfftfreq(len(x), d=1/fs)
     cx = np.sum(freqs * sx) / (np.sum(sx) + 1e-10)
     cy = np.sum(freqs * sy) / (np.sum(sy) + 1e-10)
@@ -671,15 +705,15 @@ def freq_bandwidth_diff(x, y, fs=1.0):
     return abs(bx - by)
 
 
-def freq_flatness_diff(x, y, fs=1.0):
-    sx, sy = get_spectrum(x, fs), get_spectrum(y, fs)
+def freq_flatness_diff(x, y, fs=1.0, *, get_magnitude=get_spectrum):
+    sx, sy = get_magnitude(x, fs), get_magnitude(y, fs)
     gx = np.exp(np.mean(np.log(sx + 1e-10))) / (np.mean(sx) + 1e-10)
     gy = np.exp(np.mean(np.log(sy + 1e-10))) / (np.mean(sy) + 1e-10)
     return abs(gx - gy)
 
 
-def freq_rolloff_diff(x, y, fs=1.0, roll_percent=0.85):
-    sx, sy = get_spectrum(x, fs), get_spectrum(y, fs)
+def freq_rolloff_diff(x, y, fs=1.0, roll_percent=0.85, *, get_magnitude=get_spectrum):
+    sx, sy = get_magnitude(x, fs), get_magnitude(y, fs)
     freqs = np.fft.rfftfreq(len(x), d=1/fs)
     
     cumsum_x = np.cumsum(sx)
@@ -1134,7 +1168,47 @@ MATRIX_METHOD_MAP = {
 # 计算相似性并返回结果
 # ========================
 
-def compute_time_similarity(data_a, data_b, method_name, fs=1.0):
+class SimilarityCache:
+    """Bounded workspace for immutable input series during one channel's comparisons."""
+
+    def __init__(self, max_bytes=48 * 1024 * 1024):
+        self.max_bytes = max_bytes
+        self.size = 0
+        self.entries = OrderedDict()
+
+    def get(self, data, operation, compute):
+        key = (id(data), operation)
+        if key in self.entries:
+            self.entries.move_to_end(key)
+            return self.entries[key][1]
+        value = compute()
+        parts = value if isinstance(value, tuple) else (value,)
+        size = sum(getattr(part, 'nbytes', 0) for part in parts)
+        if size <= self.max_bytes:
+            while self.size + size > self.max_bytes:
+                _, (_, _, evicted) = self.entries.popitem(last=False)
+                self.size -= evicted
+            # Keep the source alive so its identity cannot be reused while cached.
+            self.entries[key] = (data, value, size)
+            self.size += size
+        return value
+
+    def magnitude(self, data, fs):
+        return self.get(data, 'magnitude', lambda: get_spectrum(data, fs))
+
+
+def _similarity_array(data):
+    array = np.asarray(data)
+    return array if array.ndim == 1 else array.reshape(-1)
+
+
+def _similarity_statistics(data, cache):
+    def compute():
+        return np.mean(data), np.std(data)
+    return cache.get(data, 'statistics', compute) if cache is not None else compute()
+
+
+def compute_time_similarity(data_a, data_b, method_name, fs=1.0, *, cache=None):
     """计算时域相似性，返回多参数指标
     
     返回字典:
@@ -1145,19 +1219,22 @@ def compute_time_similarity(data_a, data_b, method_name, fs=1.0):
         raise ValueError(f"未知的时域相似性方法: {method_name}")
     
     func = TIME_DOMAIN_METHODS[method_name]
-    x = np.asarray(data_a).flatten()
-    y = np.asarray(data_b).flatten()
+    x = _similarity_array(data_a)
+    y = _similarity_array(data_b)
     
     try:
-        result = func(x, y)
+        if func in (cross_correlation_peak, cross_correlation_coeff):
+            result = func(x, y, cache=cache)
+        else:
+            result = func(x, y)
         value = float(result)
         
         # 计算多参数指标
         indicators = {'主值': value}
         
         # 计算数据统计特征（用于后续评估）
-        x_mean, x_std = np.mean(x), np.std(x)
-        y_mean, y_std = np.mean(y), np.std(y)
+        x_mean, x_std = _similarity_statistics(x, cache)
+        y_mean, y_std = _similarity_statistics(y, cache)
         x_len, y_len = len(x), len(y)
         
         # 根据方法类型计算不同的衍生指标
@@ -1172,7 +1249,7 @@ def compute_time_similarity(data_a, data_b, method_name, fs=1.0):
             indicators['归一化值'] = float(value / (x_std * y_std + 1e-10)) if x_std > 0 and y_std > 0 else 0
         
         elif method_name in ['欧氏距离', '曼哈顿距离', '切比雪夫距离']:
-            indicators['归一化距离'] = float(value / max(np.std(x), np.std(y), 1e-10))
+            indicators['归一化距离'] = float(value / max(x_std, y_std, 1e-10))
             indicators['相对距离'] = float(value / max(np.abs(x_mean), np.abs(y_mean), 1e-10))
         
         elif method_name in ['Cos相似度', '余弦相似度']:
@@ -1208,7 +1285,7 @@ def compute_time_similarity(data_a, data_b, method_name, fs=1.0):
         raise RuntimeError(f"计算{method_name}失败: {e}")
 
 
-def compute_freq_similarity(data_a, data_b, method_name, fs=1.0):
+def compute_freq_similarity(data_a, data_b, method_name, fs=1.0, *, cache=None):
     """计算频域相似性，返回多参数指标
     
     返回字典:
@@ -1219,19 +1296,26 @@ def compute_freq_similarity(data_a, data_b, method_name, fs=1.0):
         raise ValueError(f"未知的频域相似性方法: {method_name}")
     
     func = FREQ_DOMAIN_METHODS[method_name]
-    x = np.asarray(data_a).flatten()
-    y = np.asarray(data_b).flatten()
+    x = _similarity_array(data_a)
+    y = _similarity_array(data_b)
     
     try:
-        result = func(x, y, fs)
+        if cache is None:
+            result = func(x, y, fs)
+        elif func is freq_coherence:
+            result = func(x, y, fs, cache=cache)
+        elif func is freq_crosscorr:
+            result = func(x, y, fs, get_magnitude=cache.magnitude, cache=cache)
+        else:
+            result = func(x, y, fs, get_magnitude=cache.magnitude)
         value = float(result)
         
         # 计算多参数指标
         indicators = {'主值': value}
         
         # 计算数据统计特征
-        x_mean, x_std = np.mean(x), np.std(x)
-        y_mean, y_std = np.mean(y), np.std(y)
+        x_mean, x_std = _similarity_statistics(x, cache)
+        y_mean, y_std = _similarity_statistics(y, cache)
         x_len, y_len = len(x), len(y)
         
         # 根据方法类型计算不同的衍生指标
