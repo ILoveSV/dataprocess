@@ -1,0 +1,785 @@
+{
+  "haus1989_ch03": {
+    "doi": "",
+    "pdf": "",
+    "pdf_url": "",
+    "pdf_errors": [
+      [
+        "https://ocw.mit.edu/courses/6-641-electromagnetic-fields-forces-and-motion-spring-2005/fc269de413466ad21161072fb048fc86_03.pdf",
+        "HTTP Error 404: Not Found"
+      ]
+    ],
+    "metadata": {}
+  },
+  "haus1989_ch07": {
+    "doi": "",
+    "pdf": "papers/haus1989_ch07.pdf",
+    "pdf_url": "https://ocw.mit.edu/courses/6-641-electromagnetic-fields-forces-and-motion-spring-2005/f32562b25a0e6f0e8ae8e2fe4e595d56_07.pdf",
+    "pdf_errors": [],
+    "metadata": {}
+  },
+  "bazant2004": {
+    "doi": "10.1103/PhysRevE.70.021506",
+    "pdf": "papers/bazant2004.pdf",
+    "pdf_url": "https://web.mit.edu/bazant/www/papers/pdf/Bazant_2004_Phys_Rev_E_DD1.pdf",
+    "pdf_errors": [],
+    "metadata": {},
+    "metadata_error": "HTTP Error 429: Too Many Requests"
+  },
+  "schaefer2019": {
+    "doi": "10.3390/jmse7020053",
+    "pdf": "papers/schaefer2019.pdf",
+    "pdf_url": "https://www.uni-due.de/imperia/md/content/ate/publications/open/jmse_2019_thiel.pdf",
+    "pdf_errors": [],
+    "metadata": {
+      "title": [
+        "Above Water Electric Potential Signatures of Submerged Naval Vessels"
+      ],
+      "author": [
+        {
+          "given": "David",
+          "family": "Schaefer",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "Laboratory of General and Theoretical Electrical Engineering (ATE), Faculty of Engineering, University of Duisburg-Essen, D-47048 Duisburg, Germany"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Christian",
+          "family": "Thiel",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Laboratory of General and Theoretical Electrical Engineering (ATE), Faculty of Engineering, University of Duisburg-Essen, D-47048 Duisburg, Germany"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Jens",
+          "family": "Doose",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Bundeswehr, Technical Centre for Ships and Naval Weapons, Naval Technology and Research (WTD 71); D-24340 Eckernförde, Germany"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Andreas",
+          "family": "Rennings",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Laboratory of General and Theoretical Electrical Engineering (ATE), Faculty of Engineering, University of Duisburg-Essen, D-47048 Duisburg, Germany"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0002-1467-6373",
+          "authenticated-orcid": false,
+          "given": "Daniel",
+          "family": "Erni",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Laboratory of General and Theoretical Electrical Engineering (ATE), Faculty of Engineering, University of Duisburg-Essen, D-47048 Duisburg, Germany"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "Journal of Marine Science and Engineering"
+      ],
+      "volume": "7",
+      "issue": "2",
+      "page": "53",
+      "published": {
+        "date-parts": [
+          [
+            2019,
+            2,
+            23
+          ]
+        ]
+      },
+      "type": "journal-article",
+      "DOI": "10.3390/jmse7020053",
+      "URL": "https://doi.org/10.3390/jmse7020053"
+    }
+  },
+  "thiel2020": {
+    "doi": "10.3390/jmse8020105",
+    "pdf": "papers/thiel2020.pdf",
+    "pdf_url": "https://www.uni-due.de/imperia/md/content/ate/publications/open/jmse_2020_thiel.pdf",
+    "pdf_errors": [],
+    "metadata": {},
+    "metadata_error": "HTTP Error 429: Too Many Requests"
+  },
+  "wang2024": {
+    "doi": "10.3390/jmse12040544",
+    "pdf": "papers/wang2024.pdf",
+    "pdf_url": "https://mdpi-res.com/d_attachment/jmse/jmse-12-00544/article_deploy/jmse-12-00544.pdf",
+    "pdf_errors": [
+      [
+        "https://mdpi-res.com/d_attachment/jmse/jmse-12-00544/article_deploy/jmse-12-00544-v2.pdf",
+        "HTTP Error 404: Not Found"
+      ],
+      [
+        "https://www.mdpi.com/2077-1312/12/4/544/pdf",
+        "HTTP Error 403: Forbidden"
+      ]
+    ],
+    "metadata": {},
+    "metadata_error": "HTTP Error 429: Too Many Requests"
+  },
+  "multishaft2022": {
+    "doi": "10.3390/electronics11223684",
+    "pdf": "papers/multishaft2022.pdf",
+    "pdf_url": "https://mdpi-res.com/d_attachment/electronics/electronics-11-03684/article_deploy/electronics-11-03684.pdf",
+    "pdf_errors": [],
+    "metadata": {
+      "title": [
+        "Mixed Electric Field of Multi-Shaft Ship Based on Oxygen Mass Transfer Process under Turbulent Conditions"
+      ],
+      "author": [
+        {
+          "given": "Xiangjun",
+          "family": "Wang",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "College of Electrical Engineering, Naval University of Engineering, Wuhan 430033, China"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Shichuan",
+          "family": "Wang",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "College of Electrical Engineering, Naval University of Engineering, Wuhan 430033, China"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Yucheng",
+          "family": "Hu",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "College of Electrical Engineering, Naval University of Engineering, Wuhan 430033, China"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Yude",
+          "family": "Tong",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "College of Electrical Engineering, Naval University of Engineering, Wuhan 430033, China"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "Electronics"
+      ],
+      "volume": "11",
+      "issue": "22",
+      "page": "3684",
+      "published": {
+        "date-parts": [
+          [
+            2022,
+            11,
+            10
+          ]
+        ]
+      },
+      "type": "journal-article",
+      "DOI": "10.3390/electronics11223684",
+      "URL": "https://doi.org/10.3390/electronics11223684"
+    }
+  },
+  "xu2018": {
+    "doi": "10.1038/s41598-018-32789-1",
+    "pdf": "papers/xu2018.pdf",
+    "pdf_url": "https://www.vliz.be/imisdocs/publications/319636.pdf",
+    "pdf_errors": [],
+    "metadata": {
+      "title": [
+        "Electromagnetic Fields Due to the Wake of a Moving Slender Body in a Finite-Depth Ocean with Density Stratification"
+      ],
+      "author": [
+        {
+          "given": "Zhi-Hua",
+          "family": "Xu",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Chang-Ping",
+          "family": "Du",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0001-9512-9410",
+          "authenticated-orcid": false,
+          "given": "Ming-Yao",
+          "family": "Xia",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "Scientific Reports"
+      ],
+      "volume": "8",
+      "issue": "1",
+      "article-number": "14647",
+      "published": {
+        "date-parts": [
+          [
+            2018,
+            10,
+            2
+          ]
+        ]
+      },
+      "type": "journal-article",
+      "DOI": "10.1038/s41598-018-32789-1",
+      "URL": "https://doi.org/10.1038/s41598-018-32789-1"
+    }
+  },
+  "chen2024": {
+    "doi": "10.1016/j.oceaneng.2024.118292",
+    "pdf": "",
+    "pdf_url": "",
+    "pdf_errors": [],
+    "metadata": {},
+    "metadata_error": "HTTP Error 429: Too Many Requests"
+  },
+  "jiang2024": {
+    "doi": "10.1063/5.0171389",
+    "pdf": "",
+    "pdf_url": "",
+    "pdf_errors": [
+      [
+        "https://pubs.aip.org/aip/rsi/article-pdf/doi/10.1063/5.0171389/18299301/014703_1_5.0171389.pdf",
+        "HTTP Error 403: Forbidden"
+      ]
+    ],
+    "metadata": {
+      "title": [
+        "Low-noise multi-channel underwater electric field measurement and analysis system for a ship model"
+      ],
+      "author": [
+        {
+          "ORCID": "https://orcid.org/0009-0003-7205-4374",
+          "authenticated-orcid": false,
+          "given": "Kai",
+          "family": "Jiang",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "School of Geophysics and Information Technology, China University of Geosciences (Beijing) 1 , Beijing 100083, China"
+            },
+            {
+              "name": "Key Laboratory of Intraplate Volcanoes and Earthquakes, China University of Geosciences (Beijing), Ministry of Education 2 , Beijing 100083, China"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0009-0008-6328-4780",
+          "authenticated-orcid": false,
+          "given": "Panfeng",
+          "family": "Zheng",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Hubei Key Laboratory of Marine Electromagnetic Detection and Control 3 , Wuhan 430064, China"
+            },
+            {
+              "name": "Wuhan Second Ship Design and Research Institute 4 , Wuhan, Hubei 430064, China"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Minghui",
+          "family": "Chen",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "School of Geophysics and Information Technology, China University of Geosciences (Beijing) 1 , Beijing 100083, China"
+            },
+            {
+              "name": "Key Laboratory of Intraplate Volcanoes and Earthquakes, China University of Geosciences (Beijing), Ministry of Education 2 , Beijing 100083, China"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Bin",
+          "family": "Xiao",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "School of Geophysics and Information Technology, China University of Geosciences (Beijing) 1 , Beijing 100083, China"
+            },
+            {
+              "name": "Key Laboratory of Intraplate Volcanoes and Earthquakes, China University of Geosciences (Beijing), Ministry of Education 2 , Beijing 100083, China"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Chi",
+          "family": "Zhang",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "School of Geophysics and Information Technology, China University of Geosciences (Beijing) 1 , Beijing 100083, China"
+            },
+            {
+              "name": "Key Laboratory of Intraplate Volcanoes and Earthquakes, China University of Geosciences (Beijing), Ministry of Education 2 , Beijing 100083, China"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0002-4085-2297",
+          "authenticated-orcid": false,
+          "given": "Kai",
+          "family": "Chen",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "School of Geophysics and Information Technology, China University of Geosciences (Beijing) 1 , Beijing 100083, China"
+            },
+            {
+              "name": "Key Laboratory of Intraplate Volcanoes and Earthquakes, China University of Geosciences (Beijing), Ministry of Education 2 , Beijing 100083, China"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "Review of Scientific Instruments"
+      ],
+      "volume": "95",
+      "issue": "1",
+      "article-number": "014703",
+      "published": {
+        "date-parts": [
+          [
+            2024,
+            1,
+            1
+          ]
+        ]
+      },
+      "type": "journal-article",
+      "DOI": "10.1063/5.0171389",
+      "URL": "https://doi.org/10.1063/5.0171389"
+    }
+  },
+  "geselowitz1967": {
+    "doi": "10.1016/S0006-3495(67)86571-8",
+    "pdf": "",
+    "pdf_url": "",
+    "pdf_errors": [
+      [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC1368053/pdf/biophysj00736-0011.pdf",
+        "response is not PDF"
+      ]
+    ],
+    "metadata": {},
+    "metadata_error": "HTTP Error 429: Too Many Requests"
+  },
+  "geselowitz1971": {
+    "doi": "10.1109/TBME.1971.4502787",
+    "pdf": "",
+    "pdf_url": "",
+    "pdf_errors": [],
+    "metadata": {
+      "title": [
+        "An Application of Electrocardiographic Lead Theory to Impedance Plethysmography"
+      ],
+      "author": [
+        {
+          "given": "David B.",
+          "family": "Geselowitz",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "IEEE Transactions on Biomedical Engineering"
+      ],
+      "volume": "BME-18",
+      "issue": "1",
+      "page": "38-41",
+      "published": {
+        "date-parts": [
+          [
+            1971,
+            1
+          ]
+        ]
+      },
+      "type": "journal-article",
+      "DOI": "10.1109/tbme.1971.4502787",
+      "URL": "https://doi.org/10.1109/tbme.1971.4502787"
+    }
+  },
+  "shockley1938": {
+    "doi": "10.1063/1.1710367",
+    "pdf": "",
+    "pdf_url": "",
+    "pdf_errors": [],
+    "metadata": {
+      "title": [
+        "Currents to Conductors Induced by a Moving Point Charge"
+      ],
+      "author": [
+        {
+          "given": "W.",
+          "family": "Shockley",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "Bell Telephone Laboratories, Inc., New York, N. Y."
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "Journal of Applied Physics"
+      ],
+      "volume": "9",
+      "issue": "10",
+      "page": "635-636",
+      "published": {
+        "date-parts": [
+          [
+            1938,
+            10,
+            1
+          ]
+        ]
+      },
+      "type": "journal-article",
+      "DOI": "10.1063/1.1710367",
+      "URL": "https://doi.org/10.1063/1.1710367"
+    }
+  },
+  "ramo1939": {
+    "doi": "10.1109/JRPROC.1939.228757",
+    "pdf": "",
+    "pdf_url": "",
+    "pdf_errors": [],
+    "metadata": {
+      "title": [
+        "Currents Induced by Electron Motion"
+      ],
+      "author": [
+        {
+          "given": "S.",
+          "family": "Ramo",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "Proceedings of the IRE"
+      ],
+      "volume": "27",
+      "issue": "9",
+      "page": "584-585",
+      "published": {
+        "date-parts": [
+          [
+            1939,
+            9
+          ]
+        ]
+      },
+      "type": "journal-article",
+      "DOI": "10.1109/jrproc.1939.228757",
+      "URL": "https://doi.org/10.1109/jrproc.1939.228757"
+    }
+  },
+  "riegler2004": {
+    "doi": "10.1016/j.nima.2004.07.129",
+    "pdf": "papers/riegler2004.pdf",
+    "pdf_url": "https://www.nevis.columbia.edu/~ju/Paper/Paper-detector/science12.pdf",
+    "pdf_errors": [],
+    "metadata": {
+      "title": [
+        "Extended theorems for signal induction in particle detectors VCI 2004"
+      ],
+      "author": [
+        {
+          "given": "W",
+          "family": "RIEGLER",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "Nuclear Instruments and Methods in Physics Research Section A: Accelerators, Spectrometers, Detectors and Associated Equipment"
+      ],
+      "volume": "535",
+      "issue": "1-2",
+      "page": "287-293",
+      "published": {
+        "date-parts": [
+          [
+            2004,
+            12,
+            11
+          ]
+        ]
+      },
+      "type": "journal-article",
+      "DOI": "10.1016/s0168-9002(04)01656-0",
+      "URL": "https://doi.org/10.1016/s0168-9002(04)01656-0"
+    }
+  },
+  "riegler2019": {
+    "doi": "10.1016/j.nima.2019.06.056",
+    "pdf": "papers/riegler2019.pdf",
+    "pdf_url": "https://arxiv.org/pdf/1812.07570",
+    "pdf_errors": [],
+    "metadata": {
+      "title": [
+        "An application of extensions of the Ramo–Shockley theorem to signals in silicon sensors"
+      ],
+      "author": [
+        {
+          "given": "W.",
+          "family": "Riegler",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "Nuclear Instruments and Methods in Physics Research Section A: Accelerators, Spectrometers, Detectors and Associated Equipment"
+      ],
+      "volume": "940",
+      "page": "453-461",
+      "published": {
+        "date-parts": [
+          [
+            2019,
+            10
+          ]
+        ]
+      },
+      "type": "journal-article",
+      "DOI": "10.1016/j.nima.2019.06.056",
+      "URL": "https://doi.org/10.1016/j.nima.2019.06.056"
+    }
+  },
+  "riegler2020": {
+    "doi": "10.1016/j.nima.2020.164471",
+    "pdf": "papers/riegler2020.pdf",
+    "pdf_url": "https://arxiv.org/pdf/2001.10592",
+    "pdf_errors": [],
+    "metadata": {
+      "title": [
+        "Signals induced on electrodes by moving charges, a general theorem for Maxwell’s equations based on Lorentz-reciprocity"
+      ],
+      "author": [
+        {
+          "given": "W.",
+          "family": "Riegler",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "P.",
+          "family": "Windischhofer",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "Nuclear Instruments and Methods in Physics Research Section A: Accelerators, Spectrometers, Detectors and Associated Equipment"
+      ],
+      "volume": "980",
+      "page": "164471",
+      "article-number": "164471",
+      "published": {
+        "date-parts": [
+          [
+            2020,
+            11
+          ]
+        ]
+      },
+      "type": "journal-article",
+      "DOI": "10.1016/j.nima.2020.164471",
+      "URL": "https://doi.org/10.1016/j.nima.2020.164471"
+    }
+  },
+  "ding2024": {
+    "doi": "10.15878/j.instr.202400195",
+    "pdf": "papers/ding2024.pdf",
+    "pdf_url": "https://instrumentationjournal.com/index.php/instr/article/download/195/151/607",
+    "pdf_errors": [],
+    "metadata": {},
+    "metadata_error": "HTTP Error 404: Not Found"
+  }
+}
