@@ -2,7 +2,7 @@
 
 更新：2026-09-29（研究内容截至9月28日，本轮为目录整理与Git同步）。
 
-2026-11-12目录更新：COMSOL 已移至 [research/simulation](research/simulation/README.md)，与 [理论计算](research/theory/README.md) 同属研究目录；实测数据分析继续在 [analysis](analysis/README.md)。当前论文从 [thesis](thesis/README.md) 进入，旧稿仅作历史参考。下文研究进度与迁移统计仍是 9 月记录。
+2026-11-12目录更新：COMSOL 已移至 [research/simulation](research/simulation/README.md)，与 [理论计算](research/theory/README.md) 同属研究目录；实测数据分析继续在 [analysis](analysis/README.md)。当前正文与大纲见[论文终稿](thesis/论文终稿)。下文研究进度与迁移统计仍是 9 月记录。
 
 ## 当前专项优先级
 
@@ -27,7 +27,7 @@
 ## 本轮交付
 
 - 全局判断与六章方向已重新落档。
-- 第一章按新主线写初稿，沿用[当时的论文工程](thesis/history/thesis_latex/README.md)，附文献依据和待确认项。
+- 第一章按新主线写初稿，沿用当时的 LaTeX 论文工程，附文献依据和待确认项。
 - 6份过时全局规划从活动目录删除，原件与被修改材料在[核验快照](archive/snapshots/thesis_planning_20260926/README.md)。
 - 数据、PPT、COMSOL模型、分析程序及历史Word稿不做清理；旧第二至五章与整篇PDF尚未按新结构更新。
 

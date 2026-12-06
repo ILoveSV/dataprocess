@@ -1,0 +1,33 @@
+{
+  "description": "Keep the thesis outline and manuscript in their existing paths.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(Bash|apply_patch)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$(git rev-parse --show-toplevel)/.codex/hooks/thesis_structure.py\"",
+            "commandWindows": "python -X utf8 (Join-Path (git rev-parse --show-toplevel) '.codex/hooks/thesis_structure.py')",
+            "timeout": 5,
+            "statusMessage": "Checking thesis file operations"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^(Bash|apply_patch)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$(git rev-parse --show-toplevel)/.codex/hooks/thesis_structure.py\"",
+            "commandWindows": "python -X utf8 (Join-Path (git rev-parse --show-toplevel) '.codex/hooks/thesis_structure.py')",
+            "timeout": 5,
+            "statusMessage": "Checking thesis source layout"
+          }
+        ]
+      }
+    ]
+  }
+}

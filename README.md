@@ -17,7 +17,7 @@
 | 单元测试和轻量验证 | [tests](tests) | 不替代真实实验有效性验证 |
 | COMSOL 建模与轻量结果 | [research/simulation](research/simulation/README.md) | Java 源程序、说明、导出表；MPH 留本地 |
 | 文献及阅读笔记 | [research/literature](research/literature/README.md) | 来源材料与本文结论分开 |
-| 论文工程 | [thesis](thesis/README.md) | 当前写作在 `论文终稿/`，旧工程与章节稿在 `history/` |
+| 论文工程 | [论文终稿](thesis/论文终稿) | [正文 PDF](thesis/论文终稿/build/main.pdf) · [大纲 PDF](thesis/论文终稿/build/outline.pdf) |
 | 历史分析汇总 | [analysis/legacy_pipeline](analysis/legacy_pipeline/README.md) | 小型报告与表；不上传全量特征矩阵 |
 | 汇报与交付文件 | [deliverables](deliverables/README.md) | Office 原稿和渲染产物默认仅保留本地 |
 | 冻结历史与快照 | [archive](archive/README.md) | 追溯用，不作为当前结论入口 |
