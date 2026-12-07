@@ -1,0 +1,137 @@
+[
+  {
+    "group": "battery_weak",
+    "tag": "20261120151736",
+    "file": "D:\\Lab\\raw\\水塔实验\\海试样件_电池标定\\2026-11-20_正面侧面\\阵列\\TC2\\403放电2m\\放电20s\\20261120151736.704323-1.tdms",
+    "background": "D:\\Lab\\raw\\水塔实验\\海试样件_电池标定\\2026-11-20_正面侧面\\阵列\\TC2\\403背景2m\\20261120150823.999045-1.tdms",
+    "prefix": null,
+    "pump": false,
+    "until": null
+  },
+  {
+    "group": "battery_weak",
+    "tag": "20261120154226",
+    "file": "D:\\Lab\\raw\\水塔实验\\海试样件_电池标定\\2026-11-20_正面侧面\\阵列\\TC2\\403放电2m\\侧面放电20s\\20261120154226.186804-1.tdms",
+    "background": "D:\\Lab\\raw\\水塔实验\\海试样件_电池标定\\2026-11-20_正面侧面\\阵列\\TC2\\403背景2m\\20261120150823.999045-1.tdms",
+    "prefix": null,
+    "pump": false,
+    "until": null
+  },
+  {
+    "group": "independent_blank",
+    "tag": "20261120150341",
+    "file": "D:\\Lab\\raw\\水塔实验\\海试样件_电池标定\\2026-11-20_正面侧面\\阵列\\TC2\\403背景2m\\20261120150341.193643-1.tdms",
+    "background": "D:\\Lab\\raw\\水塔实验\\海试样件_电池标定\\2026-11-20_正面侧面\\阵列\\TC2\\403背景2m\\20261120150823.999045-1.tdms",
+    "prefix": null,
+    "pump": false,
+    "until": null
+  },
+  {
+    "group": "sea_high",
+    "tag": "20261125142357",
+    "file": "D:\\Lab\\raw\\水塔实验\\海试样件_电池标定\\2026-11-25_角度距离对照\\阵列\\TC2_右前方\\16V\\1.6m\\β-0\\20261125142357.181684-1.tdms",
+    "background": null,
+    "prefix": 2.5,
+    "pump": false,
+    "until": null
+  },
+  {
+    "group": "sea_high",
+    "tag": "20261125143423",
+    "file": "D:\\Lab\\raw\\水塔实验\\海试样件_电池标定\\2026-11-25_角度距离对照\\阵列\\TC2_右前方\\16V\\1.6m\\β-45°\\20261125143423.437533-1.tdms",
+    "background": null,
+    "prefix": 2.5,
+    "pump": false,
+    "until": null
+  },
+  {
+    "group": "sea_angle",
+    "tag": "20261130160647",
+    "file": "D:\\Lab\\raw\\水塔实验\\海试样件_电池标定\\2026-11-30_全角度扫描\\阵列\\TC2_右上角\\1.6m-不同β角度\\β-45°\\20261130160647.328747-1.tdms",
+    "background": "D:\\Lab\\raw\\水塔实验\\海试样件_电池标定\\2026-11-30_全角度扫描\\阵列\\TC2_右上角\\1.6m-不同β角度\\β-45°\\空白背景\\20261130160954.344324-1.tdms",
+    "prefix": null,
+    "pump": false,
+    "until": null
+  },
+  {
+    "group": "independent_blank",
+    "tag": "20261130161013",
+    "file": "D:\\Lab\\raw\\水塔实验\\海试样件_电池标定\\2026-11-30_全角度扫描\\阵列\\TC2_右上角\\1.6m-不同β角度\\β-45°\\空白背景\\20261130161013.711837-1.tdms",
+    "background": "D:\\Lab\\raw\\水塔实验\\海试样件_电池标定\\2026-11-30_全角度扫描\\阵列\\TC2_右上角\\1.6m-不同β角度\\β-45°\\空白背景\\20261130160954.344324-1.tdms",
+    "prefix": null,
+    "pump": false,
+    "until": null
+  },
+  {
+    "group": "cathodic",
+    "tag": "20260811203210",
+    "file": "E:\\Lab\\raw\\8.11.2\\cp3000near\\20260811203210.252604-1.tdms",
+    "background": "E:\\Lab\\raw\\8.11.2\\bkg\\20260811201213.087736-1.tdms",
+    "prefix": null,
+    "pump": false,
+    "until": 45
+  },
+  {
+    "group": "independent_blank",
+    "tag": "20260811204107",
+    "file": "E:\\Lab\\raw\\8.11.2\\bkg2\\20260811204107.081765-1.tdms",
+    "background": "E:\\Lab\\raw\\8.11.2\\bkg\\20260811201213.087736-1.tdms",
+    "prefix": null,
+    "pump": false,
+    "until": 45
+  },
+  {
+    "group": "pump_switch",
+    "tag": "20261112221636",
+    "file": "E:\\Lab\\raw\\11.12\\4m1\\20261112221636.655241-1.tdms",
+    "background": null,
+    "prefix": 15,
+    "pump": true,
+    "until": 75
+  },
+  {
+    "group": "pump_powered_stop",
+    "tag": "20261112221116",
+    "file": "E:\\Lab\\raw\\11.12\\back4\\20261112221116.485990-1.tdms",
+    "background": null,
+    "prefix": 15,
+    "pump": true,
+    "until": 60
+  },
+  {
+    "group": "tank_15kv",
+    "tag": "20261117155138",
+    "file": "D:\\Lab\\raw\\水塔实验\\透明器件_水桶测试\\阵列\\2026-11-17\\TC1\\水桶正北方\\盐水+信号源\\1.6m\\15kv\\20261117155138.598625-1.tdms",
+    "background": null,
+    "prefix": 2,
+    "pump": false,
+    "until": null
+  },
+  {
+    "group": "tank_15kv",
+    "tag": "20261117155804",
+    "file": "D:\\Lab\\raw\\水塔实验\\透明器件_水桶测试\\阵列\\2026-11-17\\TC1\\水桶正北方\\盐水+信号源\\1.6m\\15kv\\20261117155804.733606-1.tdms",
+    "background": null,
+    "prefix": 2,
+    "pump": false,
+    "until": null
+  },
+  {
+    "group": "tank_10kv",
+    "tag": "20261117152843",
+    "file": "D:\\Lab\\raw\\水塔实验\\透明器件_水桶测试\\阵列\\2026-11-17\\TC1\\水桶正北方\\盐水+信号源\\1.6m\\10kv\\20261117152843.133324-1.tdms",
+    "background": null,
+    "prefix": 2,
+    "pump": false,
+    "until": null
+  },
+  {
+    "group": "tank_10kv",
+    "tag": "20261117153402",
+    "file": "D:\\Lab\\raw\\水塔实验\\透明器件_水桶测试\\阵列\\2026-11-17\\TC1\\水桶正北方\\盐水+信号源\\1.6m\\10kv\\20261117153402.601284-1.tdms",
+    "background": null,
+    "prefix": 2,
+    "pump": false,
+    "until": null
+  }
+]

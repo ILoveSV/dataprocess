@@ -1,0 +1,123 @@
+{
+  "study_date": "2026-11-24",
+  "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]",
+  "stages": [
+    {
+      "stage": "smu_feature_study",
+      "seconds": 15.699,
+      "script_sha256": "991565520c04dc95766e57b4ab50a36fe69e7cb3247a5bca8348c1dc13c788ff",
+      "command": [
+        "D:\\Anaconda\\python.exe",
+        "-X",
+        "utf8",
+        "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\scripts\\smu_feature_study.py",
+        "--no-gallery"
+      ]
+    },
+    {
+      "stage": "smu_response_validation",
+      "seconds": 12.286,
+      "script_sha256": "3258c58389df1477333339368dd15e839365e4a2a9b655e00d47a561fc69c1e1",
+      "command": [
+        "D:\\Anaconda\\python.exe",
+        "-X",
+        "utf8",
+        "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\scripts\\smu_response_validation.py"
+      ]
+    },
+    {
+      "stage": "smu_local_projection",
+      "seconds": 11.682,
+      "script_sha256": "9783d0bbe74c941ef84027389e00ff3468272cc992a8a93e663bcabdc8db4dae",
+      "command": [
+        "D:\\Anaconda\\python.exe",
+        "-X",
+        "utf8",
+        "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\scripts\\smu_local_projection.py"
+      ]
+    },
+    {
+      "stage": "smu_injection_validation",
+      "seconds": 3.245,
+      "script_sha256": "d2ee55922385c6e31e71ffa683d45eec9754b7cffa5ce5393a1cc3261d249cf2",
+      "command": [
+        "D:\\Anaconda\\python.exe",
+        "-X",
+        "utf8",
+        "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\scripts\\smu_injection_validation.py"
+      ]
+    },
+    {
+      "stage": "smu_causal_replay",
+      "seconds": 2.692,
+      "script_sha256": "d0e5ef4a7fb8689db4e080ee16dafca6da4912dc1f3972cc4d230accf504da16",
+      "command": [
+        "D:\\Anaconda\\python.exe",
+        "-X",
+        "utf8",
+        "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\scripts\\smu_causal_replay.py"
+      ]
+    },
+    {
+      "stage": "smu_final_checks",
+      "seconds": 4.389,
+      "script_sha256": "30867f3cf4dfd3be11c142772de15831679ce116e75cce615c089a5dd3aa1340",
+      "command": [
+        "D:\\Anaconda\\python.exe",
+        "-X",
+        "utf8",
+        "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\scripts\\smu_final_checks.py"
+      ]
+    },
+    {
+      "stage": "haishi_20261124",
+      "seconds": 2.139,
+      "script_sha256": "5f0614c653279ed22e3428cdfbe49aae35d97f12eeb292f0271cecca063e081b",
+      "command": [
+        "D:\\Anaconda\\python.exe",
+        "-X",
+        "utf8",
+        "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\scripts\\haishi_20261124.py"
+      ]
+    },
+    {
+      "stage": "build_smu_study_index",
+      "seconds": 1.566,
+      "script_sha256": "94e4a75666b3e00f73a93dd694a114f8a25b752846334eaadb4003cba18a7283",
+      "command": [
+        "D:\\Anaconda\\python.exe",
+        "-X",
+        "utf8",
+        "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\scripts\\build_smu_study_index.py"
+      ]
+    }
+  ],
+  "packages": {
+    "numpy": "2.1.3",
+    "scipy": "1.15.3",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "matplotlib": "3.10.0",
+    "npTDMS": "1.10.0"
+  },
+  "tests": {
+    "command": [
+      "D:\\Anaconda\\python.exe",
+      "-m",
+      "pytest",
+      "tests/test_smu_feature_study.py",
+      "tests/test_shape_preprocess.py",
+      "-q"
+    ],
+    "status": "passed"
+  },
+  "code_review_note": "Raw sources read only; new outputs only. Historical multichannel conclusions referenced, not all raw historical TDMS reread.",
+  "methodological_changes": [
+    "50 Hz diagnostic motivated by raw-time spectral scan; not physical-source attribution",
+    "preserve Repeat block gaps rather than checking global Point increments",
+    "local 0.1 s harmonic projection checked against whole-record fit and raw metrics",
+    "pulse timing uses nominal10s to allow missed calibration cycles; no end-of-record partial scoring",
+    "plateau descriptions use matched8/9/10s horizons and log piecewise SSE",
+    "no formal post-selection significance claimed"
+  ]
+}

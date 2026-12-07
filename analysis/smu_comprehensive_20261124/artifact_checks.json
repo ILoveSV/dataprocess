@@ -1,0 +1,15 @@
+{
+  "single_channel_records": 161,
+  "new_tdms_records": 26,
+  "single_sixplots": 161,
+  "array_sixplots": 78,
+  "main_figures": [
+    "battery_causal_replay.png",
+    "battery_long_prediction.png",
+    "battery_short_mean_rms.png",
+    "background_periodic_structure.png",
+    "voltage_response_and_background.png",
+    "injection_curves.png"
+  ],
+  "read_errors": 0
+}

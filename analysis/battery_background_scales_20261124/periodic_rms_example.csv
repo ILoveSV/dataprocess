@@ -1,0 +1,2 @@
+﻿tag,channel,frequency_hz,train_start_s,test_start_s,window_s,phase_bins,test_total_rms_mv,test_residual_rms_mv,test_fraction_explained
+20261124163436.706280-1,1,5644.721022713946,5.0,5.1,0.1,128,3.676190069551246,1.9945260333495014,0.7056368081687334

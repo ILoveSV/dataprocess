@@ -1,0 +1,18 @@
+{
+  "same_file_early_rms_uv": 5.361364820722153,
+  "same_file_80_115_rms_uv": 23.39209896987877,
+  "same_file_last20_rms_uv": 6.12306268780641,
+  "blank_rms_uv": 5.116441473194737,
+  "blank_max_rms_uv": 5.995454244880354,
+  "wide_41900_42500_rms_uv_early_middle_late_blank": [
+    29.000108278391966,
+    29.120884361357273,
+    29.283548284223603,
+    16.35864881252786
+  ],
+  "ridge_median_hz_early_middle_late": [
+    42040.0,
+    42236.0,
+    42324.5
+  ]
+}

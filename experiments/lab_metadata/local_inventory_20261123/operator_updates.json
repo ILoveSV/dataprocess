@@ -1,0 +1,47 @@
+{
+  "source": "待补信息.csv and operator message with photographs",
+  "TC2_array": {
+    "scope": "TC2 only; photograph configuration, not assigned to historical dates",
+    "board_interfaces_documented": {"A": "2x8", "B1": "2x20", "B2": "2x4", "C": "2x8"},
+    "terminal_groups_with_visible_wires": ["A/B-labelled end", "B/C-labelled end"],
+    "exact_used_interface_pins": null,
+    "pad_to_acquisition_channel": null,
+    "evidence": ["evidence/tc2_connector_numbering.jpg", "evidence/tc2_hole_to_pad_reference.jpg", "evidence/tc2_jumper_board.jpg", "evidence/tc2_terminal_board.jpg"]
+  },
+  "shared_acquisition_hardware": {
+    "operator_label": "DAC",
+    "applies_to": ["TC1", "TC2"],
+    "chassis_model": "NI cDAQ-9188",
+    "input_module": "NI 9222 with BNC",
+    "nameplate": {"nominal_input_range_v": [-10, 10], "bits": 16, "channels_per_module": 4, "simultaneous_analog_input": true},
+    "historical_actual_input_range_v": null,
+    "coupling": null,
+    "external_gain": null,
+    "grounding": null,
+    "evidence": ["evidence/shared_ni9222_label.jpg", "evidence/shared_daq_overview.jpg", "evidence/shared_daq_wiring.jpg"]
+  },
+  "operator_confirmations": {
+    "Q01": {"physical_channel_map": null},
+    "Q02": {"scope": "November TC2 CH8", "operator_reports_disconnection": false, "channel_role": "ordinary", "waveform_quality_reassessed": false},
+    "Q04": {"batches": ["26.5.12", "0617"], "distance_meaning_unchanged": true, "array_layout_unchanged": true, "additional_layout_labels_required": false},
+    "Q07": {"acquisition_timestamp_identifies_record": true, "duplicate_files_not_independent": true, "split_volumes_not_independent_repeats": true, "multiday_design_confirmed": null},
+    "Q09": {
+      "display_label": "单通道",
+      "evidence": "operator relaying supervisor explanation",
+      "model_from_existing_report": "Keysight B2911A",
+      "sensor_system": "TC1",
+      "readout": "One SMU current trace from selected array sensing elements connected to a shared electrical readout.",
+      "input_equivalent_to_ni_tdms_ch1": false,
+      "exact_element_count": null,
+      "element_ids_and_wiring": null,
+      "actual_bias_by_run": null,
+      "integration_time_and_range": null
+    }
+  },
+  "Q06_distance_confirmed": [
+    {"path": "D:/Lab/raw/raw/11.11/4-2/20261111231418.937784-1.tdms", "distance_nominal_m": 4, "distance_m": 4, "distance_status": "confirmed", "test_number_at_distance": 2, "source": "operator confirmation"},
+    {"path": "D:/Lab/raw/raw/11.11/3-2/20261111231719.019080-1.tdms", "distance_nominal_m": 3, "distance_m": 3, "distance_status": "confirmed", "source": "operator confirmation"},
+    {"path": "D:/Lab/raw/raw/11.11/2-2/20261111232455.979167-1.tdms", "distance_nominal_m": 2, "distance_m": 2, "distance_status": "confirmed", "source": "operator confirmation"}
+  ],
+  "Q06_distance_pending": []
+}

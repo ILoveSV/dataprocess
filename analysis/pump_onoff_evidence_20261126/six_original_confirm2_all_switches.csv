@@ -1,0 +1,6 @@
+﻿case,time_s,state,matched
+2m1,25,RUN,True
+3m1,30,RUN,True
+4m1,25,RUN,True
+4m1,65,STOP,True
+4m1,80,RUN,True

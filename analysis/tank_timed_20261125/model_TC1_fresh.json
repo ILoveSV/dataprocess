@@ -1,0 +1,79 @@
+{
+  "features": [
+    {
+      "detector": "TC1",
+      "medium": "fresh",
+      "rank": 1,
+      "ch": 8,
+      "center_hz": 154100,
+      "bins": 101,
+      "index": 1541,
+      "width_index": 1,
+      "direction": 1.0,
+      "threshold_db": 0.216156,
+      "discovery_score": 6.201415538787842
+    },
+    {
+      "detector": "TC1",
+      "medium": "fresh",
+      "rank": 2,
+      "ch": 4,
+      "center_hz": 154100,
+      "bins": 101,
+      "index": 1541,
+      "width_index": 1,
+      "direction": 1.0,
+      "threshold_db": 0.34731293,
+      "discovery_score": 5.067504405975342
+    },
+    {
+      "detector": "TC1",
+      "medium": "fresh",
+      "rank": 3,
+      "ch": 10,
+      "center_hz": 153700,
+      "bins": 101,
+      "index": 1537,
+      "width_index": 1,
+      "direction": 1.0,
+      "threshold_db": 0.29226685,
+      "discovery_score": 4.916022777557373
+    },
+    {
+      "detector": "TC1",
+      "medium": "fresh",
+      "rank": 4,
+      "ch": 6,
+      "center_hz": 154300,
+      "bins": 101,
+      "index": 1543,
+      "width_index": 1,
+      "direction": 1.0,
+      "threshold_db": 0.33486176,
+      "discovery_score": 4.786892414093018
+    }
+  ],
+  "scale": [
+    0.5145460965567624,
+    0.703237353495082,
+    0.49752661791766,
+    0.5999231922141384
+  ],
+  "mean": [
+    0.0684411895409059,
+    0.10064544677734374,
+    0.04094733763276861,
+    0.09205786029944259
+  ],
+  "coefficients": [
+    [
+      -0.3723486856378536,
+      0.988666221158802,
+      0.7832737959476684,
+      0.9235936158985388
+    ]
+  ],
+  "intercept": [
+    -0.5706760042139786
+  ]
+}

@@ -1,0 +1,408 @@
+[
+  {
+    "key": "20261111_2",
+    "source": "D:\\Lab\\raw\\raw\\11.11\\2\\20261111225746.551020-1.tdms",
+    "duration_s": 119.934745,
+    "excluded_from_ordinary": [
+      8,
+      11
+    ],
+    "intervals": [
+      [
+        0,
+        20,
+        "STOP"
+      ],
+      [
+        30,
+        50,
+        "RUN50"
+      ],
+      [
+        60,
+        80,
+        "RUN30"
+      ],
+      [
+        90,
+        120,
+        "STOP"
+      ]
+    ],
+    "label_source": "operator_nominal_with_2s_guard"
+  },
+  {
+    "key": "20261111_2-2",
+    "source": "D:\\Lab\\raw\\raw\\11.11\\2-2\\20261111232455.979167-1.tdms",
+    "duration_s": 119.6050175,
+    "excluded_from_ordinary": [
+      8,
+      11
+    ],
+    "intervals": [
+      [
+        0,
+        20,
+        "STOP"
+      ],
+      [
+        30,
+        50,
+        "RUN50"
+      ],
+      [
+        60,
+        80,
+        "STOP"
+      ],
+      [
+        90,
+        120,
+        "RUN50"
+      ]
+    ],
+    "label_source": "operator_nominal_with_2s_guard"
+  },
+  {
+    "key": "20261111_3",
+    "source": "D:\\Lab\\raw\\raw\\11.11\\3\\20261111230202.359528-1.tdms",
+    "duration_s": 119.7260475,
+    "excluded_from_ordinary": [
+      8,
+      11
+    ],
+    "intervals": [
+      [
+        0,
+        20,
+        "STOP"
+      ],
+      [
+        30,
+        50,
+        "RUN50"
+      ],
+      [
+        60,
+        80,
+        "RUN30"
+      ],
+      [
+        90,
+        120,
+        "STOP"
+      ]
+    ],
+    "label_source": "operator_nominal_with_2s_guard"
+  },
+  {
+    "key": "20261111_3-2_early",
+    "source": "D:\\Lab\\raw\\raw\\11.11\\3-2\\20261111231719.019080-1.tdms",
+    "duration_s": 120.06852,
+    "excluded_from_ordinary": [
+      8,
+      11
+    ],
+    "intervals": [
+      [
+        0,
+        20,
+        "STOP"
+      ],
+      [
+        30,
+        50,
+        "RUN50"
+      ],
+      [
+        60,
+        80,
+        "STOP"
+      ],
+      [
+        90,
+        120,
+        "RUN50"
+      ]
+    ],
+    "label_source": "operator_nominal_with_2s_guard"
+  },
+  {
+    "key": "20261111_3-2_late",
+    "source": "D:\\Lab\\raw\\raw\\11.11\\3-2\\20261111231950.978456-1.tdms",
+    "duration_s": 117.6095975,
+    "excluded_from_ordinary": [
+      8,
+      11
+    ],
+    "intervals": [
+      [
+        0,
+        20,
+        "STOP"
+      ],
+      [
+        30,
+        50,
+        "RUN50"
+      ],
+      [
+        60,
+        80,
+        "STOP"
+      ],
+      [
+        90,
+        120,
+        "RUN50"
+      ]
+    ],
+    "label_source": "operator_nominal_with_2s_guard"
+  },
+  {
+    "key": "20261111_4",
+    "source": "D:\\Lab\\raw\\raw\\11.11\\4\\20261111230554.121203-1.tdms",
+    "duration_s": 134.7661625,
+    "excluded_from_ordinary": [
+      8,
+      11
+    ],
+    "intervals": [
+      [
+        0,
+        20,
+        "STOP"
+      ],
+      [
+        30,
+        50,
+        "RUN50"
+      ],
+      [
+        60,
+        80,
+        "RUN30"
+      ],
+      [
+        90,
+        120,
+        "STOP"
+      ]
+    ],
+    "label_source": "operator_nominal_with_2s_guard"
+  },
+  {
+    "key": "20261111_4-2",
+    "source": "D:\\Lab\\raw\\raw\\11.11\\4-2\\20261111231418.937784-1.tdms",
+    "duration_s": 120.0503075,
+    "excluded_from_ordinary": [
+      8,
+      11
+    ],
+    "intervals": [
+      [
+        0,
+        20,
+        "STOP"
+      ],
+      [
+        30,
+        50,
+        "RUN50"
+      ],
+      [
+        60,
+        80,
+        "STOP"
+      ],
+      [
+        90,
+        120,
+        "RUN50"
+      ]
+    ],
+    "label_source": "operator_nominal_with_2s_guard"
+  },
+  {
+    "key": "20261112_2m1",
+    "source": "D:\\Lab\\raw\\raw\\11.12\\2m1\\20261112222709.198418-1.tdms",
+    "duration_s": 130.3916525,
+    "excluded_from_ordinary": [
+      8,
+      11
+    ],
+    "intervals": [
+      [
+        0,
+        15,
+        "STOP"
+      ],
+      [
+        25,
+        30,
+        "RUN50"
+      ],
+      [
+        40,
+        45,
+        "RUN30"
+      ],
+      [
+        55,
+        55,
+        "RUN50"
+      ],
+      [
+        65,
+        70,
+        "RUN30"
+      ],
+      [
+        80,
+        82,
+        "RUN50"
+      ],
+      [
+        92,
+        100,
+        "RUN30"
+      ],
+      [
+        110,
+        110,
+        "RUN50"
+      ],
+      [
+        120,
+        130,
+        "RUN30"
+      ]
+    ],
+    "label_source": "operator_nominal_with_2s_guard"
+  },
+  {
+    "key": "20261112_3m1",
+    "source": "D:\\Lab\\raw\\raw\\11.12\\3m1\\20261112222044.502692-1.tdms",
+    "duration_s": 121.6875975,
+    "excluded_from_ordinary": [
+      8,
+      11
+    ],
+    "intervals": [
+      [
+        0,
+        25,
+        "STOP"
+      ],
+      [
+        35,
+        50,
+        "RUN50"
+      ],
+      [
+        60,
+        90,
+        "RUN30"
+      ],
+      [
+        100,
+        121.6875975,
+        "RUN50"
+      ]
+    ],
+    "label_source": "operator_nominal_with_2s_guard"
+  },
+  {
+    "key": "20261112_4m1",
+    "source": "D:\\Lab\\raw\\raw\\11.12\\4m1\\20261112221636.655241-1.tdms",
+    "duration_s": 125.7334475,
+    "excluded_from_ordinary": [
+      8,
+      11
+    ],
+    "intervals": [
+      [
+        0,
+        15,
+        "STOP"
+      ],
+      [
+        25,
+        45,
+        "RUN50"
+      ],
+      [
+        55,
+        70,
+        "STOP"
+      ],
+      [
+        80,
+        90,
+        "RUN50"
+      ],
+      [
+        100,
+        115,
+        "RUN30"
+      ],
+      [
+        125,
+        125,
+        "STOP"
+      ]
+    ],
+    "label_source": "operator_nominal_with_2s_guard"
+  },
+  {
+    "key": "20261112_back2",
+    "source": "D:\\Lab\\raw\\raw\\11.12\\back2\\20261112220349.118017-1.tdms",
+    "duration_s": 137.37307,
+    "excluded_from_ordinary": [
+      8,
+      11
+    ],
+    "intervals": [
+      [
+        0,
+        137.37307,
+        "STOP"
+      ]
+    ],
+    "label_source": "operator_nominal_with_2s_guard"
+  },
+  {
+    "key": "20261112_back3",
+    "source": "D:\\Lab\\raw\\raw\\11.12\\back3\\20261112220828.559891-1.tdms",
+    "duration_s": 111.73235,
+    "excluded_from_ordinary": [
+      8,
+      11
+    ],
+    "intervals": [
+      [
+        0,
+        111.73235,
+        "STOP"
+      ]
+    ],
+    "label_source": "operator_nominal_with_2s_guard"
+  },
+  {
+    "key": "20261112_back4",
+    "source": "D:\\Lab\\raw\\raw\\11.12\\back4\\20261112221116.485990-1.tdms",
+    "duration_s": 161.603185,
+    "excluded_from_ordinary": [
+      8,
+      11
+    ],
+    "intervals": [
+      [
+        0,
+        161.603185,
+        "STOP"
+      ]
+    ],
+    "label_source": "operator_nominal_with_2s_guard"
+  }
+]

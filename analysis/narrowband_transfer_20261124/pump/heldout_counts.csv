@@ -1,0 +1,7 @@
+﻿model,binary,windows,correct,recall
+CH8_diagnostic,RUN,28,28,1.0
+CH8_diagnostic,STOP,77,75,0.974025974025974
+all,RUN,28,27,0.9642857142857143
+all,STOP,77,77,1.0
+ordinary,RUN,28,1,0.03571428571428571
+ordinary,STOP,77,54,0.7012987012987013

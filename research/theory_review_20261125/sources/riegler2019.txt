@@ -1,0 +1,830 @@
+
+--- PAGE 1 ---
+An application of extensions of the Ramo-Shockley theorem to signals in
+silicon sensors
+W. Rieglera
+aCERN, Geneva, Switzerland
+Abstract
+We discuss an extension of the Ramo-Shockley theorem that allows the calculation of signals in
+detectors that contain non-linear materials of arbitrary permittivity and ﬁnite conductivity (volume
+resistivity) as well as a static space-charge. The readout-electrodes can be connected by an arbitrary
+impedance network. This formulation is useful for the treatment of semiconductor sensors where the
+ﬁnite volume resistivity in the sensitive detector volume cannot be neglected. The signals are calculated
+by means of time dependent weighting ﬁelds and weighting vectors. These are calculated by adding
+voltage or current signals to the electrodes in question, which has a very practical application when
+using semiconductor device simulation programs. An analytic example for an un-depleted silicon sensor
+is given.
+1. Introduction
+The currents induced on grounded electrodes by moving charges can be calculated with static weight-
+ing ﬁelds using the Ramo-Shockley theorem [1][2]. The extension of the theorem for the presence of a
+static space-charge in silicon sensors is treated in [3]. In case the electrodes are not grounded but con-
+nected with linear impedance elements, the voltages and currents can be calculated by time dependent
+weighting ﬁelds as shown in [4] or by application of an equivalent circuit diagram as shown in [5]. The
+presence of dielectric and nonlinear media in the detector is treated in [6][7]. The case where the volume
+between the electrodes contains conductive material is treated in [8][9]. In this report we write the theo-
+rems presented in [9] in a form that is very useful when calculating signals in a partially depleted silicon
+sensor with TCAD device simulation programs, as outlined in the following.
+The theorems in [9] were ﬁrst applied to Resistive Plate Chambers (RPCs) [8], where the eﬀect of
+the ﬁnite resistivity of the plates on the signals was investigated. The volume resistivity of materials
+used for RPCs ranges from 10 10− 1012 Ωcm and it is independent of the applied voltage. In silicon
+sensors the volume resistivity does however depend on the applied voltage, which is why we refer to it
+as a ’non-linear’ material. Using a TCAD device simulation program we can deﬁne a sensor geometry
+with a given doping proﬁle and apply the bias voltages to ﬁnd the static electric ﬁeld and the density of
+electrons ne(⃗ x) and holes nh(⃗ x) in the sensor volume. The conductivity σ(⃗ x), which is the inverse of the
+volume resistivity, is then
+σ(⃗ x) =q[µene(⃗ x) +µhnh(⃗ x)] (1)
+where q is the elementary charge, µe is the electron mobility and µh is the hole mobility. In order to
+be consistent with [9] we will use the conductivity σ instead of the volume resistivity in the following.
+In case the sensor is fully depleted we have ne = nh = 0 and therefore σ = 0 and the standard Ramo-
+Shockley theorem using static weighting ﬁelds can be applied. In case a silicon sensor is only partially
+depleted, the ﬁnite conductivity σ(⃗ x) of the detector volume will inﬂuence the induced signal and the
+time dependent weighting ﬁelds and weighting vectors have to be used. To calculate them according to
+Preprint submitted to Elsevier June 26, 2019
+arXiv:1812.07570v2  [physics.ins-det]  25 Jun 2019
+
+--- PAGE 2 ---
+[9] one has to ground all electrodes and apply a delta current or delta voltage to the electrode in question.
+Performing this calculation with a TCAD device simulation program will however not yield the correct
+result, since for this electrostatic arrangement the detector is completely unbiased and does not have the
+correct distribution of conductivity. There are two ways to perform the calculation:
+• One takes the simulated distribution of conductivity σ(⃗ x) into a separate calculation and applies
+the theorems as outlined in [9].
+• One adds a small voltage or current pulse to the electrode in question for the correctly biased sensor
+and takes the diﬀerence of the resulting time dependent ﬁeld and the static ﬁeld.
+Both of these recipes will yield the same result as shown for the case of static weighting ﬁelds in [7] and
+as will be outlined for the time dependent weighting ﬁelds in the next section.
+The method of weighting ﬁelds is only applicable if the electric ﬁeld due to the charge deposited in
+the silicon sensor has negligible impact on the electron and hole density in the sensor. In that case the
+weighting ﬁeld can be imagined as the ’linearization’ of the problem around the bias points. For very
+large charge deposits where this condition is not satisﬁed, the problem becomes nonlinear and the signal
+can only be calculated by iterating the full ﬁeld calculation in the sensor, which is rather time consuming.
+The big advantage of the weighting ﬁeld method is the computational eﬃciency for Monte Carlo simula-
+tions. Once the time dependent weighting ﬁeld is calculated with TCAD, the charge deposit, transport of
+charges and calculation of the induced signal can then be performed with programs like Garﬁeld [10][11]
+by convoluting the velocity vectors of the moving charges with the time dependent weighting ﬁelds. An-
+other advantage is that such a calculation takes the nature of the electrons and holes as being point
+charges into account. In some TCAD simulations the charge deposit has to be formulated as a contin-
+uous functional distribution and therefore also single electrons and holes will ’diﬀuse’, which is unphysical.
+In the following we ﬁrst discuss the weighting ﬁeld theorems as outlined above and then we discuss
+a simple example of an un-depleted silicon sensor that can be used as a benchmark example for a TCAD
+simulation.
+2. Theorems
+V1 V2
+V3
+ED(x) 
+z11(s)
+ z22(s)
+z12(s)
+z33(s)
+z23(s)
+z13 (s) ⍴0(x)
+ε(x,s)
+σ(x,s) 
+Figure 1: The electric ﬁeld ⃗ED(⃗ x) in the detector volume that is responsible for the movement of the charge. The Laplace
+parameter s =iω represents the frequency dependence of the material properties and the impedance elements.
+2
+
+--- PAGE 3 ---
+In Fig. 1 we see a system of electrodes at static voltages Vn embedded in a medium with permittivity
+ε(⃗ x), conductivity σ(⃗ x) and space-charge ρ0(⃗ x). In case σ = 0 the medium represents an insulator and
+the static potential φD(⃗ x) is given by
+φD(⃗ x) =
+N∑
+n=1
+Vn
+V0
+ψn(⃗ x) +φ0(⃗ x) (2)
+where ψn(⃗ x) are the static weighting potentials of the electrodes and φ0(⃗ x) is the potential due to ρ0(⃗ x)
+in case all electrodes are grounded. This solution satisﬁed the boundary conditions by construction, since
+the weighting potentialψn(⃗ x) is equal to V0 on the surface of electrode n and zero on all other electrodes
+and therefore φD(⃗ x)|⃗ x=⃗An =Vn is guaranteed. Since a solution for a given boundary condition is unique,this is the correct solution. Now, adding the voltage V0 to V1 results in the potential
+φD1(⃗ x) =ψ1(⃗ x) +
+N∑
+n=1
+Vn
+V0
+ψn(⃗ x) +φ0(⃗ x) (3)
+so we have
+ψ1(⃗ x) =φD1(⃗ x)−φD(⃗ x) (4)
+The weighting ﬁeld of an electrode can therefore also be calculated by leaving all electrodes at the bias
+voltages and adding the voltageV0 to the electrode in question and then taking the diﬀerence of the ﬁelds
+[7]. Since this argument holds for solutions of the Poisson equation it also applies to the time dependent
+ﬁelds when using the quasi-static approximation. From these considerations the theorems presented in
+[9], speciﬁcally Eqs. (3)(7)(14)(18), will be formulated in a more general way in the following. We will
+make frequent use of the Heaviside step function Θ( t) which is zero for t< 0 and unity for t≥ 0.
+3
+
+--- PAGE 4 ---
+2.1. Induced voltage
+a)
+⍴0(x)
+ε(x,s)
+σ(x,s) 
+V1+V1ind(t) V2+V2ind(t)
+V3+V3ind(t) 
+x1(t)
+x2(t)
+q
+-q
+z11(s) z22(s)
+z12(s)
+z33(s)
+z23(s)
+z13 (s) b)
+V2
+V3
+Q0ϴ(t)
+V1
+KD1(x, t) 
+⍴0(x)
+ε(x,s)
+σ(x,s) 
+z11(s) z22(s)
+z12(s)
+z33(s)
+z23(s)
+z13 (s) 
+Figure 2: a) Two point charges q, −q placed in the detector at t = 0. Their movement induces voltages Vn(t) on the
+electrodes. b) The electric ﬁeld ⃗KD1(⃗ x,t) due to placing a charge Q(t) = Q0Θ(t) on electrode 1. This is equivalent to
+placing a current I(t) =Q0δ(t) on the electrode.
+Theorem 1
+A pair of charges q,−q is created in the detector at t=0 and these charges are moving in the electric ﬁeld
+⃗ED(⃗ x) along trajectories ⃗ x1(t) and ⃗ x2(t). The voltage Vindn (t) induced on electrode n (Fig. 2a) can be
+calculated by
+Vindn (t) = − qQ0
+∫ t
+0
+⃗Kn [⃗ x1(t′),t−t′]⃗˙x1(t′)dt′ (5)
++ qQ0
+∫ t
+0
+⃗Kn [⃗ x2(t′),t−t′]⃗˙x2(t′)dt′
+where the weighting ﬁeld ⃗Kn(⃗ x,t) is deﬁned the following way (Fig. 2b): the charges q,−q are removed,
+an ’inﬁnitesimal’ charge Q(t) = Q0Θ(t) is added to electrode n, which results in a ﬁeld ⃗KDn(⃗ x,t), from
+which the weighting ﬁeld ⃗Kn(⃗ x,t) is derived as
+⃗Kn(⃗ x,t) = ⃗KDn(⃗ x,t)− ⃗ED(⃗ x) (6)
+Since I(t) =d(Q0Θ(t))/dt =Q0δ(t), the weighting ﬁeld can be understood as being the result of a delta
+current pulse on the electrode in question. (In [9] this was written as I0δ(t) to indicate the delta current,
+which is however misleading since δ(t) has units of s−1 and therefore only Q0δ(t) has the correct units of
+Ampere.)
+4
+
+--- PAGE 5 ---
+2.2. Induced charge on grounded electrode
+a)
+V2+V2ind(t) 
+V3+V3ind(t) 
+x1(t)
+x2(t) 
+q
+-q
+Q1ind(t)
+⍴0(x)
+ε(x,s)
+σ(x,s) 
+z22(s)
+z12(s)
+z33(s)
+z23(s)
+z13 (s) b)
+V2
+V3
++V0ϴ(t)
+V1
+HD1(x, t) 
+⍴0(x)
+ε(x,s)
+σ(x,s) 
+z22(s)
+z12(s)
+z33(s)
+z23(s)
+z13 (s) 
+Figure 3: a) Two point charges q, −q placed in the detector at t = 0. Their movement induces a charge Qn(t) on a
+grounded electrode. b) The electric ﬁeld ⃗HD1(⃗ x,t) due to adding a voltage V (t) =V0Θ(t) on electrode 1.
+In case an electrode is grounded or kept at a ﬁxed potential, as shown in Fig. 3a), the voltage on the
+electrode stays unchanged and there is no ’induced voltage’. Still, the movement of the charges q,−q
+induces a charge on this electrode, which we calculate in the following. Let us assume that electrode 1 is
+connected to ground through a very large capacitor C such that the impedance z11 = 1/sC is negligible
+with respect to all other impedances in the circuit. The charge on this capacitor, speciﬁcally the charge
+on the capacitor plate on the ’ground side’, is then Qind1 (t) =−CV ind(t). The charge Q(t) = Q0Θ(t)
+that deﬁnes the weighting ﬁeld will on the other hand result in a voltage V (t) = Q0/CΘ(t) = V0Θ(t)
+on the electrode. Identifying Q0/C with V0 and taking the limit of C→∞ we then have the following
+theorem:
+Theorem 2
+A pair of charges q,−q is created in the detector at t=0 and these charges are moving in the electric
+ﬁeld ⃗ED(⃗ x) along trajectories ⃗ x1(t) and ⃗ x2(t). The charge Qindn (t) induced on the grounded electrode n
+(Fig. 3a) can be calculated by
+Qindn (t) = qV0
+∫ t
+0
+⃗Hn [⃗ x1(t′),t−t′]⃗˙x1(t′)dt′ (7)
+− qV0
+∫ t
+0
+⃗Hn [⃗ x2(t′),t−t′]⃗˙x2(t′)dt′
+where the weighting ﬁeld ⃗Hn(⃗ x,t) is deﬁned the following way (Fig. 3b): the charges q,−q are removed,
+an ’inﬁnitesimal’ voltage V (t) = V0Θ(t) is added to electrode n, which results in a ﬁeld ⃗HDn(⃗ x,t), from
+which the weighting ﬁeld ⃗Hn(⃗ x,t) is derived as
+⃗Hn(⃗ x,t) = ⃗HDn(⃗ x,t)− ⃗ED(⃗ x) (8)
+Since we assume for all calculations the quasi-static approximation of Maxwell’s equations, we do not
+consider propagation times of electric ﬁelds, so the application of the step voltage V0Θ(t) will result in
+an electric ﬁeld Θ(t)⃗Hn(⃗ x,t) with a step at t = 0 from where the ﬁeld then evolves smoothly. In case all
+electrodes are grounded and the medium does not have any conductivity, the ﬁeld ⃗Hn(⃗ x,t) does not have
+5
+
+--- PAGE 6 ---
+any time dependence beyond t = 0. In that case we have
+Qindn (t) = qV0
+∫ t
+0
+⃗Hn [⃗ x1(t′), 0]⃗˙x1(t′)dt′− qV0
+∫ t
+0
+⃗Hn [⃗ x2(t′), 0]⃗˙x2(t′)dt′ (9)
+= − qV0ψn[⃗ x1(t)] + qV0ψn[⃗ x2(t)] ⃗Hn(⃗ x,0) =−⃗∇ψn(⃗ x)
+The potential ψn(⃗ x) is the weighting potential of electrode n discussed earlier.
+6
+
+--- PAGE 7 ---
+2.3. Induced current on grounded electrode
+a)
+V2+V2ind(t) 
+V3+V3ind(t) 
+x1(t)
+x2(t) 
+q
+-q
+I1ind(t)
+⍴0(x)
+ε(x,s)
+σ(x,s) 
+z22(s)
+z12(s)
+z33(s)
+z23(s)
+z13 (s) b)
+V2
+V3
++V0[ϴ(t)-ϴ(t-Δt)]
+V1
+ED1(x, t, Δt)
+⍴0(x)
+ε(x,s)
+σ(x,s) 
+z22(s)
+z12(s)
+z33(s)
+z23(s)
+z13 (s) 
+Figure 4: a) Two point charges q, −q placed in the detector at t = 0. Their movement induces a current In(t) on grounded
+electrodes b) The electric ﬁeld ⃗HD1(⃗ x,t,∆t) due to putting a ’square voltage pulse’ V0[Θ(t) − Θ(t − ∆t)] on electrode 1.
+The current induced on a grounded electrode is simply deﬁned as the derivative of the induced charge,
+which gives
+Iindn (t) = −dQindn (t)dt (10)
+= − qV0
+[
+⃗Hn [⃗ x1(t), 0]⃗˙x1(t) +
+∫ t
+0
+⃗H(t)n [⃗ x1(t′),t−t′]⃗˙x1(t′)dt′
+]
++ qV0
+[
+⃗Hn [⃗ x2(t), 0]⃗˙x2(t) +
+∫ t
+0
+⃗H(t)n [⃗ x2(t′),t−t′]⃗˙x2(t′)dt′
+]
+with ⃗H(t)n (⃗ x,t) = ∂⃗Hn(⃗ x,t)/∂t. Again, if all the electrodes are grounded and the medium has zero
+conductivity, the ﬁeld ⃗Hn has no time dependence and the relation becomes
+Iindn (t) =− qV0 ⃗Hn [⃗ x1(t), 0]⃗˙x1(t) + qV0 ⃗Hn [⃗ x2(t), 0]⃗˙x2(t) (11)
+which recuperates the Ramo-Shockley theorem with ⃗Hn(⃗ x) = −⃗∇ψn(⃗ x). So we see that the reaction
+of the medium and the impedance network is all encoded in the time dependent term of the expression
+above. Using the relation
+d
+dt
+∫ t
+0
+⃗Hn [⃗ x(t′),t−t′]⃗˙x(t′)dt′ (12)
+=
+∫ ∞
+0
+d
+dt
+(
+Θ(t−t′)⃗Hn [⃗ x(t′),t−t′])⃗˙x(t′)dt′
+=
+∫ t
+0
+⃗Wn[⃗ x(t′),t−t′]⃗˙x(t′)dt′
+we have deﬁned the weighting vector ⃗Wn(⃗ x,t) as
+⃗Wn(⃗ x,t) = ∂∂t[Θ(t)⃗Hn(⃗ x,t)] =δ(t)⃗Hn(⃗ x,t) + Θ(t)∂∂t ⃗Hn(⃗ x,t) (13)
+7
+
+--- PAGE 8 ---
+so we see that this weighting vector has a ’prompt’ and a ’delayed’ component. Because it holds that
+⃗Wn(⃗ x,t) = ∂∂t[Θ(t)⃗Hn(⃗ x,t)] (14)
+= lim
+∆t→0
+1
+∆t
+[
+Θ(t)⃗Hn(⃗ x,t)− Θ(t− ∆t)⃗Hn(⃗ x,t− ∆t)
+]
+we see that the ﬁeld ⃗Wn(⃗ x,t) is the result of a square voltage pulse of amplitude V0 and duration ∆t, so
+we can state:
+Theorem 3
+A pair of charges q,−q is created in the detector at t=0 and these charges are moving in the electric ﬁeld
+⃗ED(⃗ x) along trajectories ⃗ x1(t) and ⃗ x2(t). The current Iindn (t) induced on a grounded electrode (Fig. 3a)
+can be calculated by
+Iindn (t) = − qV0
+∫ t
+0
+⃗Wn [⃗ x1(t′),t−t′]⃗˙x1(t′)dt′ (15)
++ qV0
+∫ t
+0
+⃗Wn [⃗ x2(t′),t−t′]⃗˙x2(t′)dt′
+where the weighting vector ⃗Wn(⃗ x,t) is deﬁned the following way (Fig. 4b): the charges q,−q are removed,
+an ’inﬁnitesimal’ voltage pulse V (t) = V0[Θ(t)− Θ(t− ∆t)] is added to electrode n, which results in a
+ﬁeld ⃗EDn(⃗ x,t,∆t), from which the weighting vector ⃗Wn(⃗ x,t) is derived as
+⃗Wn(⃗ x,t) = lim∆t→0 1∆t[⃗EDn(⃗ x,t,∆t)− ⃗ED(⃗ x)] (16)
+In contrast to ⃗K(⃗ x,t) and ⃗H(⃗ x,t), the vector ⃗W (⃗ x,t) does not represent an electric ﬁeld but a vector
+with units V/(cm s). For the case where ED(⃗ x) = 0 the weighting vector Wn(⃗ x,t) then becomes the
+response to a delta pulse V0δ(t) on the electrode n.
+8
+
+--- PAGE 9 ---
+2.4. Application of the theorems
+When applying these theorems to silicon sensors, the pulses V0δ(t), Q0[Θ(t)− Θ(t− ∆t)] and Q0δ(t)
+have to be ’inﬁnitesimal’ or in practice chosen such that they do not alter the distribution of volume
+resistivity (conductivity) in the sensor. The theorem for calculation of the induced voltage Vindn (t)
+applies to the case where the impedance of the readout electronics and the biasing network cannot be
+neglected. Since the detector ’sees’ only the input impedance of an ampliﬁer and not all internal details
+of the ampliﬁer circuit, it is most practical to connect an element representing this input impedance to
+the electrode, then calculate the induced voltage and use this induced voltage as a source term for the
+detailed readout circuit simulation in a dedicated analog circuit simulation program.
+The theorems for the induced charge Qindn (t) and the induced current Iindn (t) apply in case the input
+impedance (resistance) of the readout electronics is negligible with respect to the electrode impedances
+and the impedance of the biasing network.
+For practical application, when using e.g. TCAD simulations, one calculates the ﬁeld ⃗EDn(⃗ x,t) by adding
+a ’short’ voltage pulse V (t) of arbitrary functional form and duration T to the electrode in question,
+subtracts the static ﬁeld ⃗ED(⃗ x) and then divides the resulting electric ﬁeld by ∫T0 V (t)dt to ﬁnd the
+equivalent of ⃗Wn(⃗ x,t)/V0. The length T of the pulse has to be chosen to be smaller than the reaction
+time τ of the medium. For a homogenous medium with dielectric permittivity εrε0 and conductivity σ
+this time corresponds to τ =εrε0/σ.
+To avoid numerical complications with the ’prompt’ initial part of the weighting ﬁeld it is useful to split
+the weighting ﬁeld into the ’prompt’ component and the ’delayed’ component and use expression 10 to
+calculate the signals. When adding the ’short’ voltage pulse V0(t) to the electrode in a TCAD simulation,
+the electric ﬁeld will be strictly proportional to the applied voltage for t<T and then show the reaction
+of the medium for t>T . The expressions of Eq. 10 then have to be replaced by
+⃗Hn(⃗ x,0)
+V0
+→ 1V0(t)[⃗EDn(⃗ x,t)− ⃗ED(⃗ x)] t<T (17)
+⃗H(t)n (⃗ x,t)
+V0
+→ 1∫T
+0 V0(t)dt
+[
+⃗EDn(⃗ x,t)− ⃗ED(⃗ x)
+]
+t>T (18)
+The second expression has to then be extrapolated back to zero from t>T . If we use the simple example
+of a triangular pulse of duration T with a peak of V0 at t =T/2, this corresponds to
+⃗Hn(⃗ x,0)
+V0
+→ 1V0[⃗EDn(⃗ x,T/2)− ⃗ED(⃗ x)] ⃗H(t)n (⃗ x,t)V0 → 2TV 0[⃗EDn(⃗ x,t)− ⃗ED(⃗ x)] (19)
+In case one wants to avoid dealing with the ’prompt’ and ’delayed’ part of the weighting vector ⃗Wn(⃗ x,t)
+one can use the weighting ﬁeld ⃗Hn(⃗ x,t) by applying in TCAD a voltage step function with a rise-time
+smaller than T , calculate the induced charge on the electrode and then perform the time derivative to
+ﬁnd the induced current.
+9
+
+--- PAGE 10 ---
+3. Examples
+To illustrate the above theorems we discuss a silicon sensor described in Example 5.3 from [14] at an
+applied voltage V that is smaller than the depletion voltage Vdep (Fig. 5). An n-type bulk material with
+doping concentration ND is equipped with a layer of highly doped p-type material. This p + layer is
+connected to the bias voltage −V via a loading resistor RL and the signal is read out from this layer by
+an ampliﬁer with input resistance Ramp through a decoupling capacitor C3. The other face of the sensor
+consists of a highly doped n+ layer that is connected to ground. The depletion voltage Vdep for the sensor
+z=d0
+z
+ε1
+ε1
+⍴0
+n+
+n-
+p+
+-V
+C3 RL
+Ramp
+σ
+Vind1(t)
+vh
+ve ED(z)
+z=d
+z=z0
+Iamp(t)
+z=0
+Figure 5: A partially depleted silicon sensor assuming the movement of a single e-h pair and the movement of a continuous
+charge deposit, read out through capacitive coupling with an ampliﬁer of input resistance Ramp.
+and the thickness d0 of the depleted layer for an applied voltage of −V are given by
+Vdep = qNDd22ε1 d0 =d√ VVdep for 0 <V<Vdep (20)
+where q is the elementary charge and ε1 =εrε0 is the dielectric permittivity of silicon. The static space
+charge density ρ0 of the depleted layer and the conductivity σ (the inverse of the volume resistivity) of
+the un-depleted bulk layer are given by
+ρ0 =qND = 2Vdepε1d2 σ =qµeND (21)
+where µe is the electron mobility.
+3.1. Movement of the charges
+For the following calculation we assume the n + and p+ layers to have inﬁnite conductivity and assume
+the boundary between the depleted and un-depleted layer at z = d0 to be ’abrupt’. The drift ﬁeld is
+deﬁned by the potential−V at z = 0, a constant space-charge ρ0 in 0 <z <d 0 as well as zero potential
+at z =d0, which gives
+ED(z) =−2Vd0
+(
+1− zd0
+)
+0<z<d0 (22)
+10
+
+--- PAGE 11 ---
+The magnitude of the electric ﬁeld decreases linearly from the value ED =−2V/d0 at z = 0 to zero on
+the interface to the un-depleted layer at z =d0. For low ﬁelds, the velocity of the electrons and holes is
+proportional to the electric ﬁeld according to v =µE, so the movement of a single electron and a single
+hole deposited at z =z0 is deﬁned by the following diﬀerential equations
+dze(t)
+dt =−µeED(ze(t)) dzh(t)dt =µhED(zh(t)) ze(0) =zh(0) =z0 (23)
+with the solution
+ze(t) = d0− (d0−z0)e−t/τe τe = d22µeVdep 0<t< ∞ (24)
+zh(t) = d0− (d0−z0)et/τh τh = d22µhVdep 0<t<t h (25)
+The holes take the time th(z0) =−τh ln
+(
+1− z0d0
+)
+to arrive at z = 0, while the electrons take an inﬁnite
+amount of time to arrive at z =d0 since the electric ﬁeld is zero at this position. The related velocities
+are:
+ve(t) = dze(t)dt = d0−z0τe e−t/τe (26)
+vh(t) = dzh(t)dt = −d0−z0τh et/τh Θ(th−t) (27)
+3.2. Induced currents on the grounded electrode (Theorem 3)
+To calculate the induced current for the case where the bottom electrode is grounded i.e. connected to
+ground through a very low impedance circuit, we have to apply a voltage pulseV0δ(t) to the biased circuit
+in a TCAD simulation program and ﬁnd the diﬀerence between this dynamic ﬁeld and the static ﬁeld as
+outlined in Theorem 3. For this analytic calculation we can derive the dynamic weighting ﬁeld directly
+from a static solution together with the quasi-static approximation of Maxwell’s equations. Fig. 6 shows
+a geometry with two layers of diﬀerent permittivity and a static potential V0 applied to the electrode at
+z = 0. With the conditions εaEa =εbEb and Ead0 +Eb(d−d0) =V0 the ﬁelds can be calculated as
+z=d0
+z
+εb
+z=d
+V0
+Ea εa
+Eb
+z=0
+Figure 6: Static electric ﬁelds in a parallel plate geometry with two layers of constant permittivity.
+Ea = εbV0εa(d−d0) +εbd0 Eb = εaV0εa(d−d0) +εbd0 (28)
+11
+
+--- PAGE 12 ---
+The time dependent weighting vector for an application of a voltage pulseV0δ(t) as shown in Fig. 7 is then
+given by replacing εa with ε1, replacing εb by ε1 +σ/s and keeping V0(s) constant in these expressions
+and performing the inverse Laplace transform [8][9], which results in the desired weighting vector
+Wa(t) = V0d (δ(t) +d−d0d0 1τe−t/τ) Wb(t) = V0d (δ(t)− 1τe−t/τ) τ = ε1dd0σ (29)
+The time dependence signiﬁes the reaction of the conductive medium. The electric ﬁelds from the
+primary charges will cause currents to ﬂow in the conductive material, and this charge ﬂow together with
+the primary charges are ’seen’ by the metal electrodes, where signals are induced from both components.
+The delta function refers to the signals from the primary charge movement and the exponential part refers
+to the signals due to charge ﬂow in the medium. In the limit of inﬁnite conductivity for the un-depleted
+layer we haveτ = 0 and therefore
+lim
+τ→0
+Wa(t) = V0d0δ(t) lim τ→0Wb(t) = 0 (30)
+which is the correct static weighting ﬁeld for the case of a parallel plate geometry with distance d0. In
+case the layer has zero conductivity we have τ→∞ and therefore
+lim
+τ→∞
+Wa = limτ→∞Wb = V0d δ(t) (31)
+which is the correct static weighting for a parallel plate geometry with distance d. The current induced
+z=d0
+z
+εa(s) = ε1
+n+
+n-
+p+
+εb(s) = ε1 +σ/s
+z=d
+V0δ(t)
+Wa(t)
+Wb(t)
+z=0
+Figure 7: Deﬁnition of the weighting ﬁeld for calculation of the current induced on the grounded electrode.
+by the single electron and the single hole starting from z =z0 is then
+ie(t) = qV0
+∫ t
+0
+Wa(t−t′)ve(t′)dt′
+ih(t) = − qV0
+∫ t
+0
+Wa(t−t′)vh(t′)dt′ 0<t<t h (32)
+= − qV0
+∫ th
+0
+Wa(t−t′)vh(t′)dt′ t>t h
+12
+
+--- PAGE 13 ---
+which evaluates to
+ie(t,z 0) = qd0−z0d [ d−d0d0(τ−τe) (e−t/τ−e−t/τe) + 1τee−t/τe] (33)
+ih(t,z 0) = qd0−z0d [ d−d0d0(τ +τh)(et/τh−e−t/τ) + 1τhet/τh] t<t h (34)
+= q (d−d0)(d0−z0)d0d(τ +τh) (eth(z0)/τ+th(z0)/τh− 1)e−t/τ t>t h (35)
+The charge induced by the electrons and the holes is given by
+Qe =
+∫ ∞
+0
+ie(t)dt =q
+(
+1− z0
+d0
+)
+Qh =
+∫ ∞
+0
+ih(t)dt =qz0d0 (36)
+so the total induced charge is Qtot = Qe +Qh = q, as expected. In the limit of very small values of τ,
+where the un-depleted layer acts like a perfect conductor, or very large values ofτ, where the un-depleted
+layer acts like a perfect insulator, the expressions for the induced currents are
+lim
+τ→0
+ie(t) =q (d0−z0)d0τe e−t/τe = qd0ve(t) lim τ→0ih(t) =q (d0−z0)d0τh et/τhΘ(th−t) = qd0vh(t) (37)
+lim
+τ→∞
+ie(t) =q (d0−z0)dτe e−t/τe = qdve(t) lim τ→∞ih(t) =q (d0−z0)dτh et/τhΘ(th−t) = qd0vh(t) (38)
+so the expressions with the usual static weighting ﬁelds are recovered. As an example we discuss a sensor
+withd = 300µm,ND = 8.3×1011 cm−3 at a voltage of 25.2 V and a single e-h pair placed atz0 = 150µm.
+With the silicon parameters ε1 = 11.8ε0, µh = 500 cm2/Vs, µe = 1500 cm2/Vs we have 1/σ = 5 kΩcm,
+Vdep = 56.8 V,d0 = 200µm. The time constants evaluate to τ = 7.9 ns,τe = 5.3 ns,τh = 15.8 ns and
+the signals are shown in Fig. 8. The electron is moving along the decreasing electric ﬁeld towards the
+boundary at z =d0 where the ﬁeld is zero, so the decreasing velocity of the electron is responsible for the
+tail of the electron signal. The hole moves along the increasing electric ﬁeld and the signal has an edge
+when the hole arrives at z = 0 and stops moving. The tail of the signal is due to the charge movement
+in the un-depleted layer and the shape and magnitude depends on the volume resistivity.
+Next we consider a continuous charge deposit approximating the ionization of a charged particle crossing
+the silicon sensor. We assume a linear charge density of λ [C/cm], so we have to replace q bydq =λdz0
+and integrate over 0 <z 0 <d 0
+Ie(t) =
+∫ d0
+0
+λ
+qie(t,z 0)dz0 = d0λ2d(τ−τe)[(d−d0)e−t/τ + (d0τ−dτe) 1τee−t/τe)] (39)
+Ih(t) =
+∫ d0
+0
+λ
+qih(t,z 0)dz0 = d0λ2d(τ−τh)[(d−d0)e−t/τ + (d0τ−dτh) 1τhe−t/τh)] (40)
+The total induced charge is then
+Qindtot =
+∫ ∞
+0
+[Ie(t) +Ih(t)]dt = λd02 + λd02 =λd0 (41)
+as required. Here we have assumed that the charge deposited by the primary particle in the un-depleted
+layer has not diﬀused into the depletion region but has fully recombined. In the limit of very small values
+of τ or very large values of τ the expressions for the induced currents become
+lim
+τ→0
+Ie(t) = d0λ2τe e−t/τe limτ→0Ih(t) = d0λ2τh e−t/τh (42)
+13
+
+--- PAGE 14 ---
+a)
+10 20 30 40 50
+t(ns)
+2
+4
+6
+8
+I(pA) b)
+10 20 30 40 50
+t(ns)
+2
+4
+6
+8
+10
+I(pA)
+c)
+10 20 30 40 50
+t(ns)
+2
+4
+6
+8
+10
+I(pA)
+Figure 8: Induced currents from a) a single electron b) a single hole c) an single electron+hole pair, for a sensor of
+300µm thickness with a depletion voltage of 56.8 V. The applied voltage is V = −25.2 V resulting in a depleted region of
+d0 = 200µm thickness. The e-h pair is deposited at z0 = 150µm at t = 0. The dotted line assumes zero volume resistivity
+of the un-depleted layer and the dashed line assumes inﬁnite volume resistivity.
+lim
+τ→∞
+Ie(t) = d20λ2dτe e−t/τe limτ→∞Ih(t) = d20λ2dτh e−t/τh (43)
+As an example we use a most probable number of 14200 e-h pairs in 200 µm of silicon i.e. λ =
+14200q/200µm, and the results are shown in Fig. 9.
+The entire calculation from above can actually also be performed in the Laplace domain. The con-
+volutions in Eq. 32 are simple products when working with the Laplace transforms of Wa(t),ve(t),vh(t),
+so we have
+Ea(s) =V0
+(d +sd0τ)
+d0d(1 +sτ) ve(s) = d0−z01 +sτe vh(s) = d0−z01−sτh (1−e(1/τh−s)th) (44)
+ie(s,z 0) = qV0Wa(s)ve(s) = q (d +sd0τ)d0d(1 +sτ)d0−z01 +sτe (45)
+ih(s,z 0) = − qV0Wa(s)vh(s) =−q (d +sd0τ)d0d(1 +sτ)d0−z01−sτh (1−e(1/τh−s)th(z0)) (46)
+14
+
+--- PAGE 15 ---
+a)
+10 20 30 40 50
+t(ns)
+50
+100
+150
+200
+I(nA) b)
+10 20 30 40 50
+t(ns)
+10
+20
+30
+40
+50
+60
+70
+I(nA)
+c)
+10 20 30 40 50
+t(ns)
+50
+100
+150
+200
+250
+300
+I(nA)
+Figure 9: Induced currents from a) a uniform distribution of electrons b) a uniform distribution of holes c) a uniform
+distribution of electrons and holes, for a sensor of 300 µm thickness with a depletion voltage of 56.8 V. The applied voltage
+is V = −25.2 V resulting in a depleted region of d0 = 200µm thickness. The dotted line assumes zero volume resistivity of
+the un-depleted layer and the dashed line assumes inﬁnite volume resistivity.
+Integrating overz0 for the continuous charge deposit we have
+Ie(s) =
+∫ d0
+0
+λ
+qie(s,z 0)dz0 = d0λ(d +sd0τ)2d(1 +sτ)(1 +sτe) (47)
+Ih(s) =
+∫ d0
+0
+λ
+qih(s,z 0)dz0 = d0λ(d +sd0τ)2d(1 +sτ)(1 +sτh) (48)
+The expression ie(s,z 0),ih(s,z 0),Ie(s),Ih(s) are the correct Laplace transforms of Eqs. 33, 34, 35, 39,
+40.
+3.3. Induced voltage on the electrode connected by impedance elements (Theorem 1)
+To illustrate Theorem 1 we calculate the induced voltage on the electrode when connected to the readout
+circuit and biasing network. To ﬁnd the weighting ﬁeld K1(z,t ) we have to place a chargeQ(t) =Q0Θ(t)
+or equivalently a current I(t) = Q0δ(t) on the electrode, as indicated in Fig. 10a. As shown in [9] the
+medium can be represented by an equivalent circuit. According to Eqs. 5 and 6 of [9] the impedance
+’matrix’ z11 of the electrode is given by
+1/z11(s) = sV0ε1Wa(s)A = ε1s(1 +ε1s/σ)d0 +dε1s/σ A (49)
+where A is the surface area of the detector. The equivalent circuit of the detector is therefore equal to a
+capacitorC1 representing the depleted layer and a capacitor C2 in parallel with a resistor R representing
+15
+
+--- PAGE 16 ---
+a)
+z=d0
+z
+0
+ε1
+ε1
+⍴0
+n+
+n-
+p+
+-V
+C3 RL
+Ramp
+σ
+KD1(z, t)
+z=d
+I(t)=Q0 δ(t)
+ b)
+C2 R
+C3 RL
+Ramp
+C1
+I(t)
+z11(s)
+Z2(s)
+K1(s)=ΔV(s)/d0
+I(t)=Q0 δ(t)
+ V(t)
+ V(t)
+Detector
+Figure 10: a) Deﬁnition of the ﬁeld KD1(z,t ) b) Equivalent circuit for calculation of the weighting ﬁeld K1(t).
+the un-depleted layer (Fig. 10b):
+C1 =ε1
+A
+d0
+C2 =ε1
+A
+d−d0
+R = 1σd−d0A z11(s) = 1sC1 + R/(sC2)R + 1/(sC2) (50)
+Connecting this equivalent circuit to the discrete readout elements, as shown in Fig. 10, we can calculate
+the weighting ﬁeld K1(t) by placing a current pulse I(t) = Q0δ(t) i.e. I(s) = Q0 on the electrode. The
+impedance Z2 of the network connected to the electrode is (Fig. 10b)
+Z2(s) = RL(1 +sC3Ramp)1 +sC3(RL +Ramp) (51)
+The potential V (s) of the electrode and the electric ﬁeld K1(s) = ∆V/d0 inside the capacitor i.e in the
+depleted region, are then
+V (s) =Q0
+z11(s)Z2(s)
+z11(s) +Z2(s) K1(s) = Q0d0 1sC1 Z2(s)z11(s) +Z2(s) (52)
+This is the required weighting ﬁeld K1(s), and the voltages induced by the electrons and holes for the
+setup in Fig. 5 are ﬁnally given by
+ue(s,z 0) = qQ0K1(s)ve(s,z 0) uh(s,z 0) =− qQ0K1(s)vh(s,z 0) (53)
+From [9] we know that this voltage can also be calculated by placing the currents ie(s) and ih(s) on the
+equivalent circuit, giving
+ue(s,z 0) = Z2(s)z11(s) +Z2(s)z11(s)ie(s,z 0) uh(s,z 0) = Z2(s)z11(s) +Z2(s)z11(s)ih(s,z 0) (54)
+Inserting the expressions from Eq. 45 and 46 shows that this is equivalent to the above expressions. The
+induced voltage for the uniform charge deposit is then
+V (s) = z11(s)Z2(s)z11(s) +Z2(s) [Ie(s) +Ih(s)] (55)
+Assuming RL to be chosen large enough to be negligible the current into the ampliﬁer is
+Iamp(s)≈ z11(s)z11(s) +Z2(s) [Ie(s) +Ih(s)] (56)
+16
+
+--- PAGE 17 ---
+As an example we use a sensor area of A =1 cm2, which gives R = 50 Ω,C 1 = 52 pF,C2 = 105 pF. The
+applied voltage is V =−25.2 V resulting in a depleted region of d0 = 200µm thickness. For an ampliﬁer
+input resistanceRamp = 50 Ω and a coupling capacitor ofC3 = 100 pF we get the result shown in Fig. 11.
+Ie+Ih Iamp
+10 20 30 40 50
+t(ns)
+50
+100
+150
+200
+I(nA)
+Figure 11: The solid line shows the induced current from Fig. 9c for the grounded electrode, while the dashed line shows
+the current in case the electrode is connected to an ampliﬁer of ﬁnite input impedance (Eq. 56). The parameters are
+R = 50 Ω,C 1 = 52 pF, C2 = 105 pF, Ramp = 50 Ω and C3 = 100 pF for the geometry of Fig. 5. The applied voltage is
+V = −25.2 V resulting in a depleted region of d0 = 200µm thickness.
+4. Summary
+A formulation of extensions of the Ramo-Shockley theorem was presented. It allows the calculation of
+signals in detectors that contain non-linear materials of arbitrary permittivity and ﬁnite conductivity (vol-
+ume resistivity), static space-charge as well as readout-electrodes connected by an arbitrary impedance
+network.
+The induced voltages and currents can be calculated by convolution of the velocity vectors of the moving
+charges with time dependent weighting ﬁelds or weighting vectors. These are deﬁned by removing these
+charges and adding an inﬁnitesimal voltage or current pulse to the electrode in question, while leaving all
+other applied potentials and impedance elements in place. The diﬀerence of these time dependent ﬁelds
+and the static drift ﬁeld deﬁne the weighting ﬁelds or weighting vectors.
+These theorems are very well suited for calculation of signals with TCAD device simulation programs,
+speciﬁcally for silicon sensors with un-depleted or partially depleted regions. One can connect the biasing
+networks and impedances of the readout circuits and ﬁnd the time dependent weighting ﬁeld with nu-
+meric simulation programs. The statistics of primary ionization and the drift and diﬀusion of the charges
+can then be calculated with a separate dedicated program and the movements of these charges are then
+simply convoluted with these weighting ﬁelds.
+An analytic example for a simple silicon sensor was given. This example assumes uniform charge deposit
+along the track, it assumes an abrupt transition between depleted and un-depleted region and neglects
+charge carries moving from the un-depleted into the depleted region by diﬀusion. It can therefore only
+be used for benchmarking of TCAD simulations but not for direct comparison with measurements.
+Acknowledgements
+I would like to thank Jan Hasenbichler, Heinrich Schindler and Ann Wang for important discussions.
+5. Bibliography
+References
+[1] S. Ramo, Currents induced in electron motion, PROC. IRE 27, 584 (1939)
+17
+
+--- PAGE 18 ---
+[2] W. Shockley, Currents to Conductors Induced by a Moving Point Charge, Journal of Applied Physics.
+9 (10): 635 (1938)
+[3] G. Cavalleri, E. Gatti et al., Extension of Ramo’s theorem as applied to induced charge in semicon-
+ductor detectors, NIM 92 (1971), 137-140
+[4] E. Gatti, G. Padovini and V. Radeka, Signal evaluation in multielectrode radiation detectors by
+means of a time dependent weighting vector, NIM 193 (1982) 651-653
+[5] W. Blum, W. Riegler, L. Rolandi, Particle detection with drift chambers; 2nd ed., Springer (2008)
+[6] L.A. Hamel, M. Julien, Comments on Ramo’s theorem, in: Ralph B. James (Ed.), Hard X-Ray and
+Gamma-Ray Detector Physics III, Proceedings of SPIE vol. 4507 (2001), 255-263
+[7] L. Hamel, M. Julien, Generalized demonstration of Ramo’s theorem with space charge and polariza-
+tion eﬀects, NIMA 597 (2008), 207-211
+[8] W. Riegler, Induced signals in resistive plate chambers, NIMA 491 (2002), 258-217
+[9] W. Riegler, Extended theorems for signal induction in particle detectors, NIMA 535 (2004), 287-293
+[10] H. Schindler, Microscopic Simulation of Particle Detectors, CERN thesis (2012)
+https://cds.cern.ch/record/1500583
+[11] H. Schindler, R. Veenhof et al., Garﬁeld++ simulation of tracking detectors,
+https://garﬁeldpp.web.cern.ch/garﬁeldpp/
+[12] H.A. Haus, J.R. Melcher, Electromagentic Fields and Energy, Prentice-Hall, Englewood Cliﬀs, NJ,
+1989.
+[13] T. Heubrandtner, B. Schnizer, Nucl. Instr. and Meth. A 478 (2002), 444
+[14] G. Lutz, Semiconductor Radiation Detectors, Springer, 1999
+18

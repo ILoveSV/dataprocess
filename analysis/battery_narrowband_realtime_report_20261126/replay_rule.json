@@ -1,0 +1,21 @@
+{
+  "threshold_uv": 6.642954354599299,
+  "centers_included_hz": [
+    42200,
+    42210,
+    42220,
+    42230,
+    42240,
+    42250,
+    42260
+  ],
+  "output_window_s": 0.2,
+  "confirm_windows": [
+    1,
+    2
+  ],
+  "reference_match_s": [
+    -0.25,
+    1.0
+  ]
+}

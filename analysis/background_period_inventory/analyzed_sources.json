@@ -1,0 +1,1883 @@
+[
+  {
+    "key": "20261120150341",
+    "paths": [
+      "D:\\Lab\\raw\\TC2-电池电源标定\\403背景2m\\20261120150341.193643-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "battery_calibration",
+    "label": "BG",
+    "day": "2026-11-20",
+    "seconds": 85.59217499999836,
+    "group": "D:\\Lab\\raw\\TC2-电池电源标定\\403背景2m",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261120150823",
+    "paths": [
+      "D:\\Lab\\raw\\TC2-电池电源标定\\403背景2m\\20261120150823.999045-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "battery_calibration",
+    "label": "BG",
+    "day": "2026-11-20",
+    "seconds": 54.297647499998966,
+    "group": "D:\\Lab\\raw\\TC2-电池电源标定\\403背景2m",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20260617115050",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\0617\\2m_0hz\\20260617115050.002009-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "pump",
+    "label": "STOP",
+    "day": "2026-06-17",
+    "seconds": 9.803007499999811,
+    "group": "D:\\Lab\\raw\\raw\\0617\\2m_0hz",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20260617115615",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\0617\\3m_0hz\\20260617115615.409761-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "pump",
+    "label": "STOP",
+    "day": "2026-06-17",
+    "seconds": 13.425804999999745,
+    "group": "D:\\Lab\\raw\\raw\\0617\\3m_0hz",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20260617115910",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\0617\\4m_0hz\\20260617115910.835530-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "pump",
+    "label": "STOP",
+    "day": "2026-06-17",
+    "seconds": 15.370924999999708,
+    "group": "D:\\Lab\\raw\\raw\\0617\\4m_0hz",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261112220349",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\11.12\\back2\\20261112220349.118017-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "pump",
+    "label": "STOP",
+    "day": "2026-11-12",
+    "seconds": 137.37306999999737,
+    "group": "D:\\Lab\\raw\\raw\\11.12\\back2",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261112220828",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\11.12\\back3\\20261112220828.559891-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "pump",
+    "label": "STOP",
+    "day": "2026-11-12",
+    "seconds": 111.73234999999788,
+    "group": "D:\\Lab\\raw\\raw\\11.12\\back3",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261112221116",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\11.12\\back4\\20261112221116.485990-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "pump",
+    "label": "STOP",
+    "day": "2026-11-12",
+    "seconds": 161.60318499999693,
+    "group": "D:\\Lab\\raw\\raw\\11.12\\back4",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "merged_20260512155011",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155011.975828-1.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155014.677007-2.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155017.375807-3.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155020.073883-4.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155022.778766-5.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155025.477330-6.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155028.176128-7.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155030.876748-8.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155033.577400-9.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155036.276716-10.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155038.977804-11.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155041.677248-12.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155044.379064-13.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155047.077402-14.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155049.778215-15.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155052.478451-16.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155055.176384-17.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155057.880267-18.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155100.577382-19.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155103.276436-20.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155105.978056-21.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155108.680091-22.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155111.380468-23.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155114.077112-24.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155116.781049-25.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155119.481140-26.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155122.181511-27.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155124.879168-28.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155127.582075-29.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155130.282174-30.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155132.979822-31.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155135.682811-32.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155138.382930-33.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155141.081670-34.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155143.781708-35.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155146.479407-36.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155149.181908-37.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155151.881319-38.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155154.584359-39.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz\\20260512155157.283433-40.tdms"
+    ],
+    "detector": "TC2",
+    "family": "pump",
+    "label": "STOP",
+    "day": "2026-05-12",
+    "seconds": 106.89999999999797,
+    "group": "D:\\Lab\\raw\\raw\\26.5.12\\2m0hz",
+    "stop_prefix": false,
+    "trim_source": "continuous_volumes"
+  },
+  {
+    "key": "merged_20260512160116",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160116.474172-1.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160119.172554-2.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160121.871246-3.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160124.571269-4.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160127.272421-5.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160129.973348-6.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160132.673377-7.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160135.371510-8.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160138.073937-9.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160140.773701-10.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160143.475498-11.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160146.176199-12.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160148.873925-13.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160151.574656-14.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160154.273859-15.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160156.975254-16.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160159.673799-17.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160202.373595-18.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160205.075164-19.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160207.773666-20.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160210.473910-21.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160213.175967-22.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160215.877076-23.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160218.575934-24.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160221.278262-25.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160223.976650-26.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160226.676677-27.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160229.375276-28.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160232.076799-29.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160234.775500-30.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160237.476045-31.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160240.176364-32.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160242.878059-33.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160245.578463-34.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160248.278781-35.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160250.978189-36.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160253.676434-37.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160256.378189-38.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160259.077565-39.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz\\20260512160301.777387-40.tdms"
+    ],
+    "detector": "TC2",
+    "family": "pump",
+    "label": "STOP",
+    "day": "2026-05-12",
+    "seconds": 106.19999999999798,
+    "group": "D:\\Lab\\raw\\raw\\26.5.12\\3m0hz",
+    "stop_prefix": false,
+    "trim_source": "continuous_volumes"
+  },
+  {
+    "key": "merged_20260512161610",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161610.361020-1.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161613.061114-2.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161615.760931-3.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161618.462131-4.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161621.161176-5.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161623.860614-6.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161626.561651-7.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161629.262221-8.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161631.960467-9.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161634.661579-10.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161637.360447-11.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161640.062884-12.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161642.763298-13.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161645.461254-14.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161648.165031-15.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161650.863544-16.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161653.564212-17.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161656.262739-18.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161658.962540-19.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161701.665481-20.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161704.365795-21.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161707.065420-22.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161709.764395-23.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161712.466420-24.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161715.164577-25.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161717.865047-26.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161720.565904-27.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161723.262764-28.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161725.966454-29.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161728.666274-30.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161731.365912-31.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161734.066823-32.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161736.766028-33.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161739.464230-34.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161742.166198-35.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161744.866816-36.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161747.566768-37.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161750.265111-38.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161752.968527-39.tdms",
+      "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz\\20260512161755.666604-40.tdms"
+    ],
+    "detector": "TC2",
+    "family": "pump",
+    "label": "STOP",
+    "day": "2026-05-12",
+    "seconds": 106.19999999999798,
+    "group": "D:\\Lab\\raw\\raw\\26.5.12\\5m0hz",
+    "stop_prefix": false,
+    "trim_source": "continuous_volumes"
+  },
+  {
+    "key": "20260731160723",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\26.7.31\\tc1\\VFDbackground\\20260731160723.908995-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "pump",
+    "label": "STOP",
+    "day": "2026-07-31",
+    "seconds": 103.80961999999802,
+    "group": "D:\\Lab\\raw\\raw\\26.7.31\\tc1\\VFDbackground",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20260731160942",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\26.7.31\\tc1\\background\\20260731160942.874832-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "pump",
+    "label": "BG",
+    "day": "2026-07-31",
+    "seconds": 150.05116999999714,
+    "group": "D:\\Lab\\raw\\raw\\26.7.31\\tc1\\background",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20260731104251",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\26.7.31\\tc2\\VFDbackground\\20260731104251.731543-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "pump",
+    "label": "STOP",
+    "day": "2026-07-31",
+    "seconds": 84.38901249999839,
+    "group": "D:\\Lab\\raw\\raw\\26.7.31\\tc2\\VFDbackground",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20260731103544",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\26.7.31\\tc2\\background\\20260731103544.127104-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "pump",
+    "label": "BG",
+    "day": "2026-07-31",
+    "seconds": 101.49054249999809,
+    "group": "D:\\Lab\\raw\\raw\\26.7.31\\tc2\\background",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20260806141922",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\26.8.6\\tc1duo2\\background\\20260806141922.385208-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "pump",
+    "label": "BG",
+    "day": "2026-08-06",
+    "seconds": 81.11233999999845,
+    "group": "D:\\Lab\\raw\\raw\\26.8.6\\tc1duo2\\background",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20260806141620",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\26.8.6\\tc1duo2\\vfd\\20260806141620.841536-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "pump",
+    "label": "STOP",
+    "day": "2026-08-06",
+    "seconds": 82.05627749999843,
+    "group": "D:\\Lab\\raw\\raw\\26.8.6\\tc1duo2\\vfd",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20260806111549",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\26.8.6\\tc1duo\\background\\20260806111549.077951-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "pump",
+    "label": "BG",
+    "day": "2026-08-06",
+    "seconds": 89.1491624999983,
+    "group": "D:\\Lab\\raw\\raw\\26.8.6\\tc1duo\\background",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20260806111807",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\26.8.6\\tc1duo\\vfd\\20260806111807.453769-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "pump",
+    "label": "STOP",
+    "day": "2026-08-06",
+    "seconds": 85.17602499999838,
+    "group": "D:\\Lab\\raw\\raw\\26.8.6\\tc1duo\\vfd",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20260806124932",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\26.8.6\\tc1vfd\\background\\20260806124932.615211-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "pump",
+    "label": "BG",
+    "day": "2026-08-06",
+    "seconds": 81.11593249999845,
+    "group": "D:\\Lab\\raw\\raw\\26.8.6\\tc1vfd\\background",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20260806125211",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\26.8.6\\tc1vfd\\vfd\\20260806125211.407440-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "pump",
+    "label": "STOP",
+    "day": "2026-08-06",
+    "seconds": 88.9162449999983,
+    "group": "D:\\Lab\\raw\\raw\\26.8.6\\tc1vfd\\vfd",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20260806141928",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\26.8.6\\tc2duo2\\background\\20260806141928.787601-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "pump",
+    "label": "BG",
+    "day": "2026-08-06",
+    "seconds": 81.60742749999845,
+    "group": "D:\\Lab\\raw\\raw\\26.8.6\\tc2duo2\\background",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20260806141627",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\26.8.6\\tc2duo2\\vfd\\20260806141627.231319-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "pump",
+    "label": "STOP",
+    "day": "2026-08-06",
+    "seconds": 82.25537749999843,
+    "group": "D:\\Lab\\raw\\raw\\26.8.6\\tc2duo2\\vfd",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20260806111555",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\26.8.6\\tc2duo\\background\\20260806111555.934766-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "pump",
+    "label": "BG",
+    "day": "2026-08-06",
+    "seconds": 89.5869499999983,
+    "group": "D:\\Lab\\raw\\raw\\26.8.6\\tc2duo\\background",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20260806111814",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\26.8.6\\tc2duo\\vfd\\20260806111814.521016-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "pump",
+    "label": "STOP",
+    "day": "2026-08-06",
+    "seconds": 84.99554749999838,
+    "group": "D:\\Lab\\raw\\raw\\26.8.6\\tc2duo\\vfd",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20260806134123",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\26.8.6\\tc2vfd\\background\\20260806134123.587989-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "pump",
+    "label": "BG",
+    "day": "2026-08-06",
+    "seconds": 81.70900999999844,
+    "group": "D:\\Lab\\raw\\raw\\26.8.6\\tc2vfd\\background",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20260806133922",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\26.8.6\\tc2vfd\\vfd\\20260806133922.301807-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "pump",
+    "label": "STOP",
+    "day": "2026-08-06",
+    "seconds": 88.48812249999831,
+    "group": "D:\\Lab\\raw\\raw\\26.8.6\\tc2vfd\\vfd",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111162537",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东北方\\空桶\\20261111162537.045338-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 15.27305999999971,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东北方\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111163004",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东北方\\空桶\\20261111163004.836507-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 15.28090499999971,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东北方\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111163527",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东北方\\空桶\\20261111163527.842745-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 15.6729799999997,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东北方\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111164052",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东北方\\空桶\\20261111164052.934220-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 16.189082499999692,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东北方\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111164529",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东北方\\空桶\\20261111164529.234457-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 15.19298999999971,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东北方\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110154709",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东北方\\空白背景\\20261110154709.203648-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 15.908942499999696,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东北方\\空白背景",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110155256",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东北方\\空白背景\\20261110155256.074907-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 16.24300999999969,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东北方\\空白背景",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110155808",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东北方\\空白背景\\20261110155808.116369-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 15.999347499999695,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东北方\\空白背景",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110160449",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东北方\\空白背景\\20261110160449.324108-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 17.292562499999672,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东北方\\空白背景",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110161004",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东北方\\空白背景\\20261110161004.244178-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 15.468912499999703,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东北方\\空白背景",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111164953",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东南方\\空桶\\20261111164953.022687-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 15.6927649999997,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东南方\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111165506",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东南方\\空桶\\20261111165506.137073-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 17.580354999999663,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东南方\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111170003",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东南方\\空桶\\20261111170003.471983-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 16.044932499999693,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东南方\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111170513",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东南方\\空桶\\20261111170513.632637-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 15.484969999999706,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东南方\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111171001",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东南方\\空桶\\20261111171001.543464-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 15.373602499999707,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东南方\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110161722",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东南方\\空白\\20261110161722.001459-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 16.115987499999694,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东南方\\空白",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110162251",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东南方\\空白\\20261110162251.811477-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 16.004269999999696,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东南方\\空白",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110162804",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东南方\\空白\\20261110162804.347294-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 16.26979499999969,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东南方\\空白",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110163301",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东南方\\空白\\20261110163301.138504-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 15.979867499999695,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东南方\\空白",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110163806",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东南方\\空白\\20261110163806.827174-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 16.389579999999686,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶东南方\\空白",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111160144",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶正北方\\空桶\\20261111160144.144193-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 15.7690424999997,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶正北方\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111160703",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶正北方\\空桶\\20261111160703.615949-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 16.703522499999682,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶正北方\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111161202",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶正北方\\空桶\\20261111161202.856048-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 16.25874999999969,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶正北方\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111161704",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶正北方\\空桶\\20261111161704.861753-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 15.554734999999704,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶正北方\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111162216",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶正北方\\空桶\\20261111162216.717701-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 17.097774999999675,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶正北方\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110142854",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶正北方\\空白背景\\20261110142854.668994-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 15.844982499999698,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶正北方\\空白背景",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110143409",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶正北方\\空白背景\\20261110143409.469096-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 16.25458749999969,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶正北方\\空白背景",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110143909",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶正北方\\空白背景\\20261110143909.910764-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 15.313382499999708,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶正北方\\空白背景",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110144409",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶正北方\\空白背景\\20261110144409.317849-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 15.20574499999971,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶正北方\\空白背景",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110144932",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶正北方\\空白背景\\20261110144932.029506-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 16.29256999999969,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶正北方\\空白背景",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111153931",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶西北方\\空桶\\20261111153931.727880-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 15.20072999999971,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶西北方\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111154405",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶西北方\\空桶\\20261111154405.379024-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 15.635972499999705,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶西北方\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111154905",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶西北方\\空桶\\20261111154905.034391-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 16.68294499999968,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶西北方\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111155403",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶西北方\\空桶\\20261111155403.505810-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 15.413407499999709,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶西北方\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111155901",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶西北方\\空桶\\20261111155901.906702-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 15.912882499999697,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶西北方\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110152004",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶西北方\\空白\\20261110152004.597404-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 16.70686249999968,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶西北方\\空白",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110152512",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶西北方\\空白\\20261110152512.332736-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 15.281434999999709,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶西北方\\空白",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110153019",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶西北方\\空白\\20261110153019.443028-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 15.375319999999707,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶西北方\\空白",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110153529",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶西北方\\空白\\20261110153529.821145-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 15.7959224999997,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶西北方\\空白",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110154008",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶西北方\\空白\\20261110154008.557218-1.tdms"
+    ],
+    "detector": "TC1",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 16.657039999999682,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC1\\水桶西北方\\空白",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261109152013",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109152013.125745-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-09",
+    "seconds": 15.575522499999703,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261109152527",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109152527.118860-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-09",
+    "seconds": 15.991749999999696,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261109153048",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109153048.476946-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-09",
+    "seconds": 16.640557499999684,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261109153502",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109153502.470687-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-09",
+    "seconds": 14.841572499999716,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261109154006",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109154006.101287-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-09",
+    "seconds": 16.511922499999685,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111105723",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东北角-TC2\\空桶\\20261111105723.125678-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 15.7752249999997,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东北角-TC2\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111110308",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东北角-TC2\\空桶\\20261111110308.157953-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 16.844637499999678,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东北角-TC2\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111110813",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东北角-TC2\\空桶\\20261111110813.342978-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 16.85786999999968,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东北角-TC2\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111111306",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东北角-TC2\\空桶\\20261111111306.814760-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 17.687034999999664,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东北角-TC2\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111111725",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东北角-TC2\\空桶\\20261111111725.928067-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 16.877922499999677,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东北角-TC2\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110145529",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东北角-TC2\\空白背景\\20261110145529.039731-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 15.338337499999708,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东北角-TC2\\空白背景",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110150116",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东北角-TC2\\空白背景\\20261110150116.286920-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 15.380069999999709,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东北角-TC2\\空白背景",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110150525",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东北角-TC2\\空白背景\\20261110150525.183001-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 15.497559999999703,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东北角-TC2\\空白背景",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110151021",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东北角-TC2\\空白背景\\20261110151021.374959-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 14.407814999999726,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东北角-TC2\\空白背景",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110151512",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东北角-TC2\\空白背景\\20261110151512.670906-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 15.613329999999705,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东北角-TC2\\空白背景",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111112815",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东南方-TC2\\空桶\\20261111112815.905111-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 15.478932499999704,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东南方-TC2\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111113359",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东南方-TC2\\空桶\\20261111113359.937734-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 21.0593674999996,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东南方-TC2\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111114004",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东南方-TC2\\空桶\\20261111114004.497731-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 17.099149999999675,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东南方-TC2\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111114551",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东南方-TC2\\空桶\\20261111114551.482587-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 17.31750499999967,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东南方-TC2\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111115108",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东南方-TC2\\空桶\\20261111115108.578985-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 15.319134999999708,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东南方-TC2\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110164219",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东南方-TC2\\空白\\20261110164219.942324-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 14.861969999999715,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东南方-TC2\\空白",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110164807",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东南方-TC2\\空白\\20261110164807.741312-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 15.462622499999704,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东南方-TC2\\空白",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110165203",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东南方-TC2\\空白\\20261110165203.421484-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 14.68334749999972,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东南方-TC2\\空白",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110165701",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东南方-TC2\\空白\\20261110165701.100246-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 15.20574999999971,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东南方-TC2\\空白",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110170207",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东南方-TC2\\空白\\20261110170207.693377-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 15.311152499999707,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶东南方-TC2\\空白",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111100844",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶正北方-TC2\\空桶\\20261111100844.455689-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 15.434189999999706,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶正北方-TC2\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111101413",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶正北方-TC2\\空桶\\20261111101413.104173-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 15.287199999999707,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶正北方-TC2\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111101905",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶正北方-TC2\\空桶\\20261111101905.760888-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 20.129467499999617,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶正北方-TC2\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111102402",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶正北方-TC2\\空桶\\20261111102402.081811-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 15.7088749999997,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶正北方-TC2\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111102917",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶正北方-TC2\\空桶\\20261111102917.272743-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 17.122472499999674,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶正北方-TC2\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110143114",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶正北方-TC2\\空白背景\\20261110143114.994554-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 15.891499999999697,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶正北方-TC2\\空白背景",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110143603",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶正北方-TC2\\空白背景\\20261110143603.047651-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 15.545134999999703,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶正北方-TC2\\空白背景",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110144118",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶正北方-TC2\\空白背景\\20261110144118.127727-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 15.26400499999971,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶正北方-TC2\\空白背景",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110144609",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶正北方-TC2\\空白背景\\20261110144609.551028-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 15.442017499999706,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶正北方-TC2\\空白背景",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110145107",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶正北方-TC2\\空白背景\\20261110145107.583979-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 15.508439999999704,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶正北方-TC2\\空白背景",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111103259",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶西北角-TC2\\空桶\\20261111103259.987842-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 15.6986724999997,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶西北角-TC2\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111103702",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶西北角-TC2\\空桶\\20261111103702.018402-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 15.878104999999698,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶西北角-TC2\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111103811",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶西北角-TC2\\空桶\\20261111103811.171081-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 17.32257499999967,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶西北角-TC2\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111104301",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶西北角-TC2\\空桶\\20261111104301.051656-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 16.24142249999969,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶西北角-TC2\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111104838",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶西北角-TC2\\空桶\\20261111104838.916437-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "EMPTY_TANK_LABEL",
+    "day": "2026-11-11",
+    "seconds": 16.575307499999685,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶西北角-TC2\\空桶",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110155612",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶西北角-TC2\\空白背景\\20261110155612.811388-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 15.894312499999698,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶西北角-TC2\\空白背景",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110160129",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶西北角-TC2\\空白背景\\20261110160129.456260-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 15.248639999999709,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶西北角-TC2\\空白背景",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110160605",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶西北角-TC2\\空白背景\\20261110160605.215423-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 15.291147499999708,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶西北角-TC2\\空白背景",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110161137",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶西北角-TC2\\空白背景\\20261110161137.871728-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 15.332419999999708,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶西北角-TC2\\空白背景",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261110161604",
+    "paths": [
+      "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶西北角-TC2\\空白背景\\20261110161604.710313-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "tank_electric",
+    "label": "BLANK_LABEL",
+    "day": "2026-11-10",
+    "seconds": 15.195907499999713,
+    "group": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\水桶西北角-TC2\\空白背景",
+    "stop_prefix": false,
+    "trim_source": "labelled_background"
+  },
+  {
+    "key": "20261111225746_stop10",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\11.11\\2\\20261111225746.551020-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "pump",
+    "label": "STOP_PREFIX",
+    "day": "2026-11-11",
+    "seconds": 10.0,
+    "group": "D:\\Lab\\raw\\raw\\11.11\\2",
+    "stop_prefix": true,
+    "trim_source": "operator_plan"
+  },
+  {
+    "key": "20261111230202_stop10",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\11.11\\3\\20261111230202.359528-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "pump",
+    "label": "STOP_PREFIX",
+    "day": "2026-11-11",
+    "seconds": 10.0,
+    "group": "D:\\Lab\\raw\\raw\\11.11\\3",
+    "stop_prefix": true,
+    "trim_source": "operator_plan"
+  },
+  {
+    "key": "20261111230554_stop10",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\11.11\\4\\20261111230554.121203-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "pump",
+    "label": "STOP_PREFIX",
+    "day": "2026-11-11",
+    "seconds": 10.0,
+    "group": "D:\\Lab\\raw\\raw\\11.11\\4",
+    "stop_prefix": true,
+    "trim_source": "operator_plan"
+  },
+  {
+    "key": "20261111231418_stop10",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\11.11\\4-2\\20261111231418.937784-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "pump",
+    "label": "STOP_PREFIX",
+    "day": "2026-11-11",
+    "seconds": 10.0,
+    "group": "D:\\Lab\\raw\\raw\\11.11\\4-2",
+    "stop_prefix": true,
+    "trim_source": "operator_plan"
+  },
+  {
+    "key": "20261111231719_stop10",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\11.11\\3-2\\20261111231719.019080-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "pump",
+    "label": "STOP_PREFIX",
+    "day": "2026-11-11",
+    "seconds": 10.0,
+    "group": "D:\\Lab\\raw\\raw\\11.11\\3-2",
+    "stop_prefix": true,
+    "trim_source": "operator_plan"
+  },
+  {
+    "key": "20261111231950_stop10",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\11.11\\3-2\\20261111231950.978456-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "pump",
+    "label": "STOP_PREFIX",
+    "day": "2026-11-11",
+    "seconds": 10.0,
+    "group": "D:\\Lab\\raw\\raw\\11.11\\3-2",
+    "stop_prefix": true,
+    "trim_source": "operator_plan"
+  },
+  {
+    "key": "20261111232455_stop10",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\11.11\\2-2\\20261111232455.979167-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "pump",
+    "label": "STOP_PREFIX",
+    "day": "2026-11-11",
+    "seconds": 10.0,
+    "group": "D:\\Lab\\raw\\raw\\11.11\\2-2",
+    "stop_prefix": true,
+    "trim_source": "operator_plan"
+  },
+  {
+    "key": "20261112222709_stop10",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\11.12\\2m1\\20261112222709.198418-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "pump",
+    "label": "STOP_PREFIX",
+    "day": "2026-11-12",
+    "seconds": 10.0,
+    "group": "D:\\Lab\\raw\\raw\\11.12\\2m1",
+    "stop_prefix": true,
+    "trim_source": "operator_plan"
+  },
+  {
+    "key": "20261112222044_stop10",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\11.12\\3m1\\20261112222044.502692-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "pump",
+    "label": "STOP_PREFIX",
+    "day": "2026-11-12",
+    "seconds": 10.0,
+    "group": "D:\\Lab\\raw\\raw\\11.12\\3m1",
+    "stop_prefix": true,
+    "trim_source": "operator_plan"
+  },
+  {
+    "key": "20261112221636_stop10",
+    "paths": [
+      "D:\\Lab\\raw\\raw\\11.12\\4m1\\20261112221636.655241-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "pump",
+    "label": "STOP_PREFIX",
+    "day": "2026-11-12",
+    "seconds": 10.0,
+    "group": "D:\\Lab\\raw\\raw\\11.12\\4m1",
+    "stop_prefix": true,
+    "trim_source": "operator_plan"
+  },
+  {
+    "key": "20260811170632_archive",
+    "paths": [
+      "D:\\Lab\\raw\\8.11\\bkg2\\20260811170632.039798-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "cathodic",
+    "label": "BG_ARCHIVE",
+    "day": "2026-08-11",
+    "seconds": 68.4029474999987,
+    "group": "20260811",
+    "stop_prefix": false,
+    "trim_source": "exact_archive"
+  },
+  {
+    "key": "20260811162553_archive",
+    "paths": [
+      "D:\\Lab\\raw\\8.11\\bkg\\20260811162553.334487-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "cathodic",
+    "label": "BG_ARCHIVE",
+    "day": "2026-08-11",
+    "seconds": 71.81341999999863,
+    "group": "20260811",
+    "stop_prefix": false,
+    "trim_source": "exact_archive"
+  },
+  {
+    "key": "20260811204107_archive",
+    "paths": [
+      "E:\\Lab\\raw\\8.11.2\\bkg2\\20260811204107.081765-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "cathodic",
+    "label": "BG_ARCHIVE",
+    "day": "2026-08-11",
+    "seconds": 47.91087749999909,
+    "group": "20260811_2",
+    "stop_prefix": false,
+    "trim_source": "exact_archive"
+  },
+  {
+    "key": "20260811201213_archive",
+    "paths": [
+      "E:\\Lab\\raw\\8.11.2\\bkg\\20260811201213.087736-1.tdms"
+    ],
+    "detector": "TC2",
+    "family": "cathodic",
+    "label": "BG_ARCHIVE",
+    "day": "2026-08-11",
+    "seconds": 40.90768249999922,
+    "group": "20260811_2",
+    "stop_prefix": false,
+    "trim_source": "exact_archive"
+  }
+]

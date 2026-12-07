@@ -1,0 +1,2 @@
+﻿group,near_z_uV,n_far,n_aux_blank,far_excess_median_uV,matched_only_envelope_uV,empirical_envelope_uV,b_ratio_base,b_ratio_fine,predicted_far_base_uV,predicted_far_fine_uV
+TC2 right 8 V,21.698945360770388,5,1,0.6697624650003934,2.315779483193043,2.315779483193043,24.513009853369372,21.90930352192742,0.8852011846186165,0.9903986833289109

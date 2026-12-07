@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-24",
+  "seed": 241124,
+  "widths_s": [
+    0.1,
+    0.2,
+    0.5,
+    1.0
+  ],
+  "units": "nA",
+  "raw_roots": [
+    "D:\\Lab\\raw\\水下信号探测\\水桶单通道测试数据",
+    "E:\\水下信号探测\\海试样件"
+  ],
+  "known_protocol": {
+    "battery": "5s on / 5s off; phase unspecified"
+  },
+  "assumptions": [
+    "first second is a candidate reference, not synchronized OFF truth",
+    "CSV voltage is readback, not proof of programmed bias settings",
+    "no automatic blank sharing across water, distance, bias or date"
+  ],
+  "note": "Exploratory historical validation, not a blind independent experiment"
+}

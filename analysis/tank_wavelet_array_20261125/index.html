@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>水塔：小波与多通道复核</title>
+<style>body{font-family:system-ui,sans-serif;margin:24px auto;max-width:1500px;padding:0 16px;color:#222}img{width:100%;height:auto}h2{margin-top:40px}p{line-height:1.7}a{color:#176b90}</style>
+<h1>水塔透明器件：小波与多通道复核</h1>
+<p>TC1盐水的共同频带变化清楚，但增强状态、下降边沿与实际关电时刻不能混为一谈。模型使用历史发现/留出划分，不是新盲测。</p>
+<p><a href="README.md">完整方法、数据与限制</a> · <a href="ablation_summary.csv">模型计数</a> · <a href="edge_pairs.csv">全部升降候选</a></p>
+<h2>全部六条TC1盐水留出记录</h2><p>虚线为算法选出的上升/下降，点线仅为约略5/12秒。早期衰减可能被误配为关闭。</p><img src="pair_timing_audit_TC1_salt.png">
+<h2>同口径方法比较：1–3秒基线</h2><img src="ablation.png">
+<h2>基线敏感性：改用0–1秒</h2><p>这一补充是在观察到一条记录早期已升高后进行的探索，不替代上面的结果，也不构成100%真实识别率。</p><img src="baseline_0_1/ablation.png">
+<h2>TC1盐水</h2><img src="wavelet_TC1_salt.png">
+<h2>TC1淡水</h2><img src="wavelet_TC1_fresh.png">
+<h2>TC2盐水</h2><img src="wavelet_TC2_salt.png">
+<h2>TC2淡水</h2><img src="wavelet_TC2_fresh.png">
+</html>

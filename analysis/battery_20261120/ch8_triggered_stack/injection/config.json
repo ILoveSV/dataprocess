@@ -1,0 +1,37 @@
+{
+  "seed": 20261124,
+  "background_tags": [
+    "150341",
+    "150823",
+    "151237",
+    "154256"
+  ],
+  "start_grid_s": [
+    [
+      5.05,
+      54.25
+    ],
+    [
+      5.05,
+      22.95
+    ],
+    [
+      5.05,
+      17.65
+    ],
+    [
+      45.05,
+      48.25
+    ]
+  ],
+  "n_trials": 400,
+  "permutations": 20000,
+  "alpha": 0.05,
+  "metric_families": 4,
+  "noiseless_offset_fraction_matching_aligned": {
+    "CH6_edge": 0.009983361064891847,
+    "CH10_cycle": 0.42
+  },
+  "period_s": 10.1,
+  "down_to_up_s": 5.2
+}

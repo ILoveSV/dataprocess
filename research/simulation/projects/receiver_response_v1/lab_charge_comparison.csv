@@ -1,0 +1,7 @@
+﻿scene,excitation,distance_m,height_m,b_unit,b_norm
+Pump,"30 Hz cable differential, V13, 131.6 V RMS phase",2.0,0.5,C RMS,2.8019218807790663e-18
+Electrochemical,"Rectangular tank, balanced 20 V nominal, near-static",2.0,0.5,C,1.947031628855518e-19
+Freshwater tower,"Needle-plate, 1 Hz, 1 V prescribed differential",2,0.9,C per V differential,2.14388177865097e-20
+Freshwater tower,"Battery casing, 1 Hz, 1 V hypothetical internal pair",2,0.9,C per V differential,1.838627308477393e-24
+Air calibration,"Battery casing, 1 Hz, 1 V hypothetical internal pair",1.6,0.9,C per V differential,1.0215618393826867e-20
+Air calibration,"Same hypothetical pair, 1 Hz, far point",4,0.9,C per V differential,4.16742719679636e-22

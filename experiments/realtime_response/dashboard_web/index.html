@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阵列信号监测台 · TDMS</title><link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+  <script defer src="/offline.js"></script>
+</head>
+<body>
+<header><div class="brand"><span class="logo"><svg viewBox="0 0 24 24"><path d="M2 12h4l3-7 5 14 3-7h5"/></svg></span><div><span class="eyebrow">ARRAY SIGNAL LAB</span><h1>阵列信号监测台</h1></div></div>
+  <div class="headerRight"><span class="lozenge" id="topStatus">待载入</span><button id="configure" class="primary"><span data-icon="folder"></span> 打开 TDMS</button></div>
+</header>
+<main>
+  <div id="monitorView">
+  <section class="transport" aria-label="回放控制">
+    <div class="file"><span data-icon="file"></span><div><strong id="fileName">未选择记录</strong><small id="fileMeta">本地 TDMS 回放</small></div></div>
+    <div class="controls"><button id="play" title="开始或暂停" aria-label="开始或暂停" data-icon="play"></button><button id="step" title="步进 0.1 秒" aria-label="步进 0.1 秒" data-icon="step"></button><button id="stop" title="停止" aria-label="停止" data-icon="stop"></button>
+    <label class="speed"><span class="sr">速率</span><select id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option><option value="16">16×</option></select></label></div>
+    <div class="progress"><div><span id="clock">0.0 s</span><small id="duration">/ —</small></div><progress max="1" value="0" id="progress"></progress></div>
+  </section>
+  <p id="error" role="alert" hidden></p>
+  <section class="readouts" aria-label="当前判决">
+    <article><span><i class="dot" id="bgDot"></i>背景质检</span><strong id="bgState">未标定</strong><small id="refInfo">无已知背景参考</small><button id="showBackground" type="button" class="backgroundLink">偏移明细</button></article>
+    <article><span><i class="dot" id="responseDot"></i>响应形态</span><strong id="response">未评估</strong><small id="responseInfo">暂无评估窗口</small></article>
+    <article><span><i class="dot" id="validDot"></i>数据质量</span><strong id="valid">—</strong><small id="validInfo">0.1 s 完整窗口</small></article>
+    <article><span><i class="dot" id="rateDot"></i><span id="rateTitle">处理余量</span></span><strong id="rate">—</strong><small id="rateInfo">信号时长 / 计算耗时</small></article>
+  </section>
+  <section class="monitor">
+    <div class="plot panel"><div class="sectionTop"><div><span class="eyebrow accent">01 / TREND</span><h2>通道趋势</h2></div><div class="plotControls"><select id="paneCount" aria-label="图窗数量"></select><select id="span" aria-label="时间范围"><option value="10">10 秒</option><option selected value="20">20 秒</option><option value="30">30 秒</option><option value="40">40 秒</option><option value="50">50 秒</option><option value="60">60 秒</option><option value="70">70 秒</option><option value="80">80 秒</option><option value="90">90 秒</option><option value="120">120 秒</option></select><button id="plotAddons" type="button" title="显示附图" aria-label="显示附图" aria-pressed="false" data-icon="layers" hidden></button><button id="expandMonitor" type="button" title="全屏" aria-label="全屏" data-icon="maximize"></button></div></div>
+    <div class="historyControls"><span id="viewRange">0.0 – 20.0 s</span><input id="viewPosition" type="range" step="0.1" min="0" max="0" value="0" aria-label="查看历史位置" disabled><button id="followView" type="button" disabled>跟随最新</button><button id="restartView" type="button" disabled><span data-icon="play"></span><span id="restartLabel">从查看位置重播</span></button></div>
+    <div class="metricTabs" role="group" aria-label="趋势指标"><button class="selected" data-metric="A_v" aria-pressed="true" title="1 s 非重叠窗口的去均值 RMS（mV）">A <small>总体波动</small></button><button data-metric="band" aria-pressed="false">频带 RMS</button><button data-metric="track" aria-pressed="false">谱线跟踪</button><button data-metric="fast" aria-pressed="false">快工作点</button><button data-metric="levels" aria-pressed="false">电平与原始包络</button><button data-metric="ewma" aria-pressed="false">EWMA 慢漂移</button></div>
+    <div id="trackLegend" class="timeLegend" hidden><span class="fixedKey">固定带 RMS</span><span class="meanKey">追踪 RMS · 峰值约 ±30 Hz</span><small>白线：峰位 · 虚线：固定带界限</small></div>
+    <div id="fastControls" class="bandRateTools" hidden><label for="fastWindow">均值窗长</label><select id="fastWindow"><option value="0" selected>100 ms</option><option value="1">20 ms</option></select><small>步长 10 ms · 窗末时间</small></div>
+    <div id="levelLegend" class="timeLegend" hidden><span class="meanKey">均值</span><span class="secondKey">中位数</span><span class="rangeKey">原始最小–最大</span><small>非重叠 100 ms 窗</small></div>
+    <div id="driftLegend" class="timeLegend" hidden><span class="meanKey">原 1 s 均值</span><span class="secondKey">EWMA</span><span class="refKey">固定背景</span><small>时间常数 3 s</small></div>
+    <div id="bandRateTools" class="bandRateTools" hidden><label for="bandRate">频带 RMS</label><select id="bandRate"><option value="slow" selected>防混叠 · 10 点/s</option><option value="fast">快速 · 40 点/s</option></select><button id="largestBands" type="button" disabled title="切换所有可见图窗 · Shift+B">切换到各通道最大变化带</button><button id="detectedBands" type="button" disabled title="已触发窄带判据的通道优先显示该带，其余通道保留原选择">优先已检出窄带</button><small id="bandRateInfo"></small></div>
+    <div class="chartGrid" id="chartGrid" data-columns="2"></div>
+    <template id="chartTemplate"><div class="chartPane"><div class="chartHead"><select></select><small>—</small></div><div class="chartWrap"><canvas></canvas><span>尚无采样窗口</span></div></div></template>
+    <section id="voltageDetail" class="voltageDetail" hidden aria-label="带通电压细节"><div class="voltageDetailHead"><strong id="voltageDetailTitle">带通电压 · 2 ms</strong><button id="closeVoltageDetail" type="button" aria-label="关闭带通电压细节" data-icon="close"></button></div><canvas id="detailChart" aria-label="带通电压原采样细节"></canvas><small id="voltageDetailNote"></small></section>
+    <section class="timeline" aria-label="响应时间轴">
+      <div class="timelineLegend"><strong>响应时间轴</strong><span><i class="activeKey"></i>触发</span><span><i class="quietKey"></i>未触发</span><span><i class="unseenKey"></i>未评估</span></div>
+      <div class="timelineRow"><span>同步瞬态</span><canvas id="lineTransient" aria-label="同步瞬态时间点"></canvas></div>
+      <div class="timelineRow"><span>脉冲活动</span><canvas id="linePulse" aria-label="脉冲活动区段"></canvas></div>
+      <div class="timelineRow"><span>窄带判据</span><canvas id="lineBand" aria-label="42 kHz 窄带判据区段"></canvas></div>
+      <div class="timelineRow"><span>反复下冲</span><canvas id="lineDip" aria-label="反复下冲区段"></canvas></div>
+      <div class="timelineRow"><span>背景偏离</span><canvas id="lineBg" aria-label="背景偏离区段"></canvas></div>
+      <div class="timelineRow" id="pumpTimeline" hidden><span>水泵状态</span><canvas id="linePump" aria-label="水泵运行区段"></canvas></div>
+      <div class="timelineRow timelineAxis"><span>采集时间</span><canvas id="lineAxis" aria-label="采集时间刻度"></canvas></div>
+    </section>
+    </div>
+  </section>
+  </div>
+  <section id="offlinePanel" class="panel tablePanel" aria-labelledby="offlineTitle">
+    <div class="sectionTop"><div><span class="eyebrow accent">02 / ANALYSIS</span><h2 id="offlineTitle">整文件离线分析</h2></div><span class="micro" id="offlineStatus" role="status">待分析</span></div>
+    <form id="offlineSetup" class="offlineSetup">
+      <label for="offlinePath" class="sr">离线 TDMS 文件</label><input id="offlinePath" placeholder="已保存的 TDMS 文件">
+      <button type="button" data-pick="offlinePath" title="浏览离线文件" aria-label="浏览离线文件" data-icon="folder"></button>
+      <button id="offlineCurrent" type="button">用回放文件</button><button type="submit" class="primary">分析整文件</button>
+      <button id="offlineStop" type="button" hidden>停止分析</button>
+    </form>
+    <progress id="offlineProgress" max="1" value="0" aria-label="离线分析进度" hidden></progress><p id="offlineError" role="alert" hidden></p>
+    <div id="offlineWorkspace" hidden>
+      <div class="offlineRow"><h3>全记录导航</h3><label>通道 <select id="offlineChannel" aria-label="离线分析通道"></select></label><button id="offlineAll" type="button">全时段</button></div>
+      <div class="offlineNav"><canvas id="offlineOverview" aria-label="全时段去均值 RMS 与可拖动时间窗"></canvas></div>
+      <div class="offlineRow timeFields"><label>起点 <input id="offlineFrom" type="number" min="0" step="0.1" inputmode="decimal"> s</label><label>终点 <input id="offlineTo" type="number" min="0" step="0.1" inputmode="decimal"> s</label><button id="offlineShort" type="button">20 s 窗</button><label for="offlinePosition" id="offlineWindowLabel">移动分析窗</label><input id="offlinePosition" type="range" min="0" value="0" step="0.1" aria-labelledby="offlineWindowLabel"></div>
+      <div class="offlineDetails">
+        <section aria-label="频谱浏览">
+          <div class="offlineRow"><h3>频谱浏览 <small id="offlineSpectrumInfo"></small></h3><label>模式 <select id="offlineSpectrumMode"><option value="frame">逐时刻</option><option value="average">选段平均</option></select></label><button id="offlineZoom" type="button">聚焦选带</button></div>
+          <div class="offlineRow" id="offlineCursorTools"><label>频谱时刻 <input id="offlineCursorTime" type="number" min="0.1" step="0.1"> s</label><input id="offlineCursor" type="range" min="0.1" step="0.1" aria-label="移动频谱时刻"></div>
+          <form id="offlineZoomForm" class="offlineRow"><label>显示下限 <input id="offlineZoomLow" type="number" min="0" max="199.99" step="0.01" required> kHz</label><label>显示上限 <input id="offlineZoomHigh" type="number" min="0.01" max="200" step="0.01" required> kHz</label><button type="submit">缩放</button><button id="offlineFullSpectrum" type="button">全频</button></form>
+          <div class="offlinePlot"><canvas id="offlineSpectrum" aria-label="功率谱密度，可拖动选频带"></canvas></div>
+          <form id="offlineBand" class="offlineRow"><label>下限 <input id="offlineLow" type="number" min=".01" max="199.99" step=".01" required> kHz</label><label>上限 <input id="offlineHigh" type="number" min=".02" max="200" step=".01" required> kHz</label><button type="submit">应用频带</button><button id="offlinePin" type="button">固定对比</button></form>
+        </section>
+        <section aria-label="频带 RMS 对比">
+          <div class="offlineRow"><h3>频带 RMS 对比</h3><small id="offlineBin"></small></div>
+          <div class="offlinePlot"><canvas id="offlineRms" aria-label="选段各固定频带的 RMS 曲线"></canvas></div>
+          <div id="offlineLegend" class="offlineLegend" aria-label="对比频带与统计值"></div>
+        </section>
+      </div>
+    </div>
+  </section>
+  <section class="panel tablePanel"><div class="sectionTop"><div><span class="eyebrow accent">03 / CHANNELS</span><h2>阵列通道</h2></div><span class="micro" id="mawTime">M / A · 1 s</span></div>
+    <div class="tableScroll"><table><thead><tr><th>通道</th><th>M <small>V</small></th><th>A <small>mV</small></th><th>42 kHz 参考带 <small>µV RMS</small></th><th>参考带增益 <small>dB</small></th><th>最大稳健偏差</th><th>质检</th></tr></thead><tbody id="channels"></tbody></table></div>
+  </section>
+  <section class="panel tablePanel"><div class="sectionTop"><div><span class="eyebrow accent">04 / EVENTS</span><h2>事件记录 <span class="micro" id="eventCount">0</span></h2></div><div class="plotControls"><select id="filter" aria-label="事件筛选"><option value="rules">响应及质检</option><option value="all">含探索候选</option><option value="qc">仅质检</option></select><button id="export" title="导出当前保留的事件 CSV" aria-label="导出事件 CSV" data-icon="download"></button></div></div>
+    <div class="tableScroll events"><table><thead><tr><th>确认时间</th><th>事件</th><th>通道</th><th>指标</th><th>状态</th></tr></thead><tbody id="events"><tr><td colspan="5">暂无事件</td></tr></tbody></table></div>
+  </section>
+</main>
+<dialog id="setup"><form id="setupForm"><div class="dialogTop"><h2>数据输入</h2><button type="button" id="closeSetup" aria-label="关闭" data-icon="close"></button></div>
+  <label for="sourceMode">输入模式</label><select id="sourceMode"><option value="live" selected>实时跟随 TDMS 写入</option><option value="replay">已保存 TDMS 回放</option></select>
+  <label for="input" id="inputLabel">采集记录（可选）</label><div class="pathRow"><input id="input" placeholder="自动选择正在写入的 TDMS"><button type="button" data-pick="input" title="浏览采集文件" aria-label="浏览采集文件" data-icon="folder"></button></div>
+  <label for="mode">背景参考</label><select id="mode"><option value="none">不标定</option><option value="file">已知独立背景 TDMS</option><option value="prefix">文件开头的已知背景</option></select>
+  <div id="external" hidden><label for="background">背景记录</label><div class="pathRow"><input id="background"><button type="button" data-pick="background" title="浏览背景文件" aria-label="浏览背景文件" data-icon="folder"></button></div><label class="fullReference"><input id="referenceFull" type="checkbox"> 使用整个文件标定</label><label id="referenceDuration">读取前 <input class="num" type="number" id="refSeconds" min="1.5" max="60" step=".1" value="10"> 秒</label></div>
+  <label id="prefixRow" hidden>开头 <input class="num" type="number" id="prefix" min="1.5" max="60" step=".1" value="10"> 秒已确认是背景</label>
+  <div class="checks"><label><input type="checkbox" id="ch6"> CH6 42 kHz 专项</label><label><input type="checkbox" id="pump"> TC2 水泵模型</label></div>
+  <label id="stopRow" hidden>开头 <input class="num" type="number" id="stopSeconds" min="10" max="60" step="5" value="10"> 秒已确认通电停机</label>
+  <div id="demos"></div><p id="setupError" role="alert" hidden></p><div class="dialogFoot"><button class="primary" type="submit"><span data-icon="play"></span> <span id="startLabel">开始实时监测</span></button></div>
+</form></dialog>
+<dialog id="picker"><div class="dialogTop"><h2>选择本机 TDMS</h2><button id="closePicker" aria-label="关闭" data-icon="close"></button></div><div class="pathRow"><button id="roots" title="起始目录" aria-label="起始目录" data-icon="folder"></button><button id="up" title="上级目录" aria-label="上级目录" data-icon="up"></button><input id="folder" aria-label="目录"><button id="go">打开</button></div><div id="folderShortcuts" class="folderShortcuts"><button id="lastFolder" type="button" hidden>上次目录</button><button id="pairedFolder" type="button" hidden></button></div><div id="fileList"></div></dialog>
+<dialog id="backgroundDetails"><div class="dialogTop"><h2>背景偏移明细</h2><button id="closeBackground" type="button" aria-label="关闭背景偏移明细" data-icon="close"></button></div><p id="backgroundWindow"></p><div class="tableScroll"><table><thead><tr><th>通道</th><th>M 工作点</th><th>A 总体波动</th><th>W 波动起伏</th><th>超门槛</th></tr></thead><tbody id="backgroundRows"></tbody></table></div><small id="backgroundThreshold"></small></dialog>
+</body></html>

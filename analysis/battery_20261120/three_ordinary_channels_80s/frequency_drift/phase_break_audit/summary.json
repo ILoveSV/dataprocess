@@ -1,0 +1,63 @@
+[
+  {
+    "tag": "150341",
+    "endpoint": [
+      8254.572838244309,
+      8249.877748553403
+    ],
+    "samples": 34236870,
+    "stamp_block_count": 1,
+    "block_count": 856,
+    "n_phase_events": 8,
+    "max_phase_event_to_boundary_ms": 0.7650000000012369,
+    "sample_level_breaks_at_joins": 8,
+    "ch5_block_hz_min_max": [
+      8251.578847174877,
+      8252.491535096882
+    ],
+    "estimator_hz_min_max": {
+      "raw": [
+        8247.658288546085,
+        8255.7083565721
+      ],
+      "smooth": [
+        8252.040376056231,
+        8252.16037605224
+      ],
+      "phase_break": [
+        8247.650576039265,
+        8255.71923979001
+      ]
+    },
+    "phase_break_vs_raw_tracker_rmse_hz": 0.01815981417253898
+  },
+  {
+    "tag": "151237",
+    "endpoint": [],
+    "samples": 43223334,
+    "stamp_block_count": 1,
+    "block_count": 1081,
+    "n_phase_events": 12,
+    "max_phase_event_to_boundary_ms": 0.8725000000140426,
+    "sample_level_breaks_at_joins": 12,
+    "ch5_block_hz_min_max": [
+      8230.177339783588,
+      8231.997256841421
+    ],
+    "estimator_hz_min_max": {
+      "raw": [
+        8215.94257681944,
+        8231.509623362508
+      ],
+      "smooth": [
+        8230.53166747013,
+        8230.771667462934
+      ],
+      "phase_break": [
+        8215.963237261945,
+        8231.511791914108
+      ]
+    },
+    "phase_break_vs_raw_tracker_rmse_hz": 0.11616341030332879
+  }
+]

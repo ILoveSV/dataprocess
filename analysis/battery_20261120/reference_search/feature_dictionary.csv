@@ -1,0 +1,462 @@
+﻿index,feature,family,ch,unit
+0,ch01_mean,dc,1,uV
+1,ch01_rms200,rms,1,dB re V
+2,ch01_rms1,rms,1,dB re V
+3,ch01_haar2ms,haar,1,uV
+4,ch01_haar10ms,haar,1,uV
+5,ch01_haar100ms,haar,1,uV
+6,ch02_mean,dc,2,uV
+7,ch02_rms200,rms,2,dB re V
+8,ch02_rms1,rms,2,dB re V
+9,ch02_haar2ms,haar,2,uV
+10,ch02_haar10ms,haar,2,uV
+11,ch02_haar100ms,haar,2,uV
+12,ch03_mean,dc,3,uV
+13,ch03_rms200,rms,3,dB re V
+14,ch03_rms1,rms,3,dB re V
+15,ch03_haar2ms,haar,3,uV
+16,ch03_haar10ms,haar,3,uV
+17,ch03_haar100ms,haar,3,uV
+18,ch04_mean,dc,4,uV
+19,ch04_rms200,rms,4,dB re V
+20,ch04_rms1,rms,4,dB re V
+21,ch04_haar2ms,haar,4,uV
+22,ch04_haar10ms,haar,4,uV
+23,ch04_haar100ms,haar,4,uV
+24,ch05_mean,dc,5,uV
+25,ch05_rms200,rms,5,dB re V
+26,ch05_rms1,rms,5,dB re V
+27,ch05_haar2ms,haar,5,uV
+28,ch05_haar10ms,haar,5,uV
+29,ch05_haar100ms,haar,5,uV
+30,ch06_mean,dc,6,uV
+31,ch06_rms200,rms,6,dB re V
+32,ch06_rms1,rms,6,dB re V
+33,ch06_haar2ms,haar,6,uV
+34,ch06_haar10ms,haar,6,uV
+35,ch06_haar100ms,haar,6,uV
+36,ch07_mean,dc,7,uV
+37,ch07_rms200,rms,7,dB re V
+38,ch07_rms1,rms,7,dB re V
+39,ch07_haar2ms,haar,7,uV
+40,ch07_haar10ms,haar,7,uV
+41,ch07_haar100ms,haar,7,uV
+42,ch08_mean,dc,8,uV
+43,ch08_rms200,rms,8,dB re V
+44,ch08_rms1,rms,8,dB re V
+45,ch08_haar2ms,haar,8,uV
+46,ch08_haar10ms,haar,8,uV
+47,ch08_haar100ms,haar,8,uV
+48,ch09_mean,dc,9,uV
+49,ch09_rms200,rms,9,dB re V
+50,ch09_rms1,rms,9,dB re V
+51,ch09_haar2ms,haar,9,uV
+52,ch09_haar10ms,haar,9,uV
+53,ch09_haar100ms,haar,9,uV
+54,ch10_mean,dc,10,uV
+55,ch10_rms200,rms,10,dB re V
+56,ch10_rms1,rms,10,dB re V
+57,ch10_haar2ms,haar,10,uV
+58,ch10_haar10ms,haar,10,uV
+59,ch10_haar100ms,haar,10,uV
+60,ch11_mean,dc,11,uV
+61,ch11_rms200,rms,11,dB re V
+62,ch11_rms1,rms,11,dB re V
+63,ch11_haar2ms,haar,11,uV
+64,ch11_haar10ms,haar,11,uV
+65,ch11_haar100ms,haar,11,uV
+66,ch12_mean,dc,12,uV
+67,ch12_rms200,rms,12,dB re V
+68,ch12_rms1,rms,12,dB re V
+69,ch12_haar2ms,haar,12,uV
+70,ch12_haar10ms,haar,12,uV
+71,ch12_haar100ms,haar,12,uV
+72,ch01_band10_100,bands,1,relative dB
+73,ch01_band100_1000,bands,1,relative dB
+74,ch01_band1000_20000,bands,1,relative dB
+75,ch01_band20000_80000,bands,1,relative dB
+76,ch01_band80000_199900,bands,1,relative dB
+77,ch02_band10_100,bands,2,relative dB
+78,ch02_band100_1000,bands,2,relative dB
+79,ch02_band1000_20000,bands,2,relative dB
+80,ch02_band20000_80000,bands,2,relative dB
+81,ch02_band80000_199900,bands,2,relative dB
+82,ch03_band10_100,bands,3,relative dB
+83,ch03_band100_1000,bands,3,relative dB
+84,ch03_band1000_20000,bands,3,relative dB
+85,ch03_band20000_80000,bands,3,relative dB
+86,ch03_band80000_199900,bands,3,relative dB
+87,ch04_band10_100,bands,4,relative dB
+88,ch04_band100_1000,bands,4,relative dB
+89,ch04_band1000_20000,bands,4,relative dB
+90,ch04_band20000_80000,bands,4,relative dB
+91,ch04_band80000_199900,bands,4,relative dB
+92,ch05_band10_100,bands,5,relative dB
+93,ch05_band100_1000,bands,5,relative dB
+94,ch05_band1000_20000,bands,5,relative dB
+95,ch05_band20000_80000,bands,5,relative dB
+96,ch05_band80000_199900,bands,5,relative dB
+97,ch06_band10_100,bands,6,relative dB
+98,ch06_band100_1000,bands,6,relative dB
+99,ch06_band1000_20000,bands,6,relative dB
+100,ch06_band20000_80000,bands,6,relative dB
+101,ch06_band80000_199900,bands,6,relative dB
+102,ch07_band10_100,bands,7,relative dB
+103,ch07_band100_1000,bands,7,relative dB
+104,ch07_band1000_20000,bands,7,relative dB
+105,ch07_band20000_80000,bands,7,relative dB
+106,ch07_band80000_199900,bands,7,relative dB
+107,ch08_band10_100,bands,8,relative dB
+108,ch08_band100_1000,bands,8,relative dB
+109,ch08_band1000_20000,bands,8,relative dB
+110,ch08_band20000_80000,bands,8,relative dB
+111,ch08_band80000_199900,bands,8,relative dB
+112,ch09_band10_100,bands,9,relative dB
+113,ch09_band100_1000,bands,9,relative dB
+114,ch09_band1000_20000,bands,9,relative dB
+115,ch09_band20000_80000,bands,9,relative dB
+116,ch09_band80000_199900,bands,9,relative dB
+117,ch10_band10_100,bands,10,relative dB
+118,ch10_band100_1000,bands,10,relative dB
+119,ch10_band1000_20000,bands,10,relative dB
+120,ch10_band20000_80000,bands,10,relative dB
+121,ch10_band80000_199900,bands,10,relative dB
+122,ch11_band10_100,bands,11,relative dB
+123,ch11_band100_1000,bands,11,relative dB
+124,ch11_band1000_20000,bands,11,relative dB
+125,ch11_band20000_80000,bands,11,relative dB
+126,ch11_band80000_199900,bands,11,relative dB
+127,ch12_band10_100,bands,12,relative dB
+128,ch12_band100_1000,bands,12,relative dB
+129,ch12_band1000_20000,bands,12,relative dB
+130,ch12_band20000_80000,bands,12,relative dB
+131,ch12_band80000_199900,bands,12,relative dB
+132,ch01_50Hz,reference_bands,1,dB re V
+133,ch01_42k,reference_bands,1,dB re V
+134,ch02_50Hz,reference_bands,2,dB re V
+135,ch02_42k,reference_bands,2,dB re V
+136,ch03_50Hz,reference_bands,3,dB re V
+137,ch03_42k,reference_bands,3,dB re V
+138,ch04_50Hz,reference_bands,4,dB re V
+139,ch04_42k,reference_bands,4,dB re V
+140,ch05_50Hz,reference_bands,5,dB re V
+141,ch05_42k,reference_bands,5,dB re V
+142,ch06_50Hz,reference_bands,6,dB re V
+143,ch06_42k,reference_bands,6,dB re V
+144,ch07_50Hz,reference_bands,7,dB re V
+145,ch07_42k,reference_bands,7,dB re V
+146,ch08_50Hz,reference_bands,8,dB re V
+147,ch08_42k,reference_bands,8,dB re V
+148,ch09_50Hz,reference_bands,9,dB re V
+149,ch09_42k,reference_bands,9,dB re V
+150,ch10_50Hz,reference_bands,10,dB re V
+151,ch10_42k,reference_bands,10,dB re V
+152,ch11_50Hz,reference_bands,11,dB re V
+153,ch11_42k,reference_bands,11,dB re V
+154,ch12_50Hz,reference_bands,12,dB re V
+155,ch12_42k,reference_bands,12,dB re V
+156,ch01_H1_amp,comb_amp,1,dB re V
+157,ch01_H1_freq_equiv,comb_freq,1,Hz
+158,ch01_H3_amp,comb_amp,1,dB re V
+159,ch01_H3_freq_equiv,comb_freq,1,Hz
+160,ch01_H3_real,comb_shape,1,relative
+161,ch01_H3_imag,comb_shape,1,relative
+162,ch01_H5_amp,comb_amp,1,dB re V
+163,ch01_H5_freq_equiv,comb_freq,1,Hz
+164,ch01_H5_real,comb_shape,1,relative
+165,ch01_H5_imag,comb_shape,1,relative
+166,ch01_H7_amp,comb_amp,1,dB re V
+167,ch01_H7_freq_equiv,comb_freq,1,Hz
+168,ch01_H7_real,comb_shape,1,relative
+169,ch01_H7_imag,comb_shape,1,relative
+170,ch01_H9_amp,comb_amp,1,dB re V
+171,ch01_H9_freq_equiv,comb_freq,1,Hz
+172,ch01_H9_real,comb_shape,1,relative
+173,ch01_H9_imag,comb_shape,1,relative
+174,ch01_H10_amp,comb_amp,1,dB re V
+175,ch01_H10_freq_equiv,comb_freq,1,Hz
+176,ch01_H10_real,comb_shape,1,relative
+177,ch01_H10_imag,comb_shape,1,relative
+178,ch01_H11_amp,comb_amp,1,dB re V
+179,ch01_H11_freq_equiv,comb_freq,1,Hz
+180,ch01_H11_real,comb_shape,1,relative
+181,ch01_H11_imag,comb_shape,1,relative
+182,ch02_H1_amp,comb_amp,2,dB re V
+183,ch02_H1_freq_equiv,comb_freq,2,Hz
+184,ch02_H3_amp,comb_amp,2,dB re V
+185,ch02_H3_freq_equiv,comb_freq,2,Hz
+186,ch02_H3_real,comb_shape,2,relative
+187,ch02_H3_imag,comb_shape,2,relative
+188,ch02_H5_amp,comb_amp,2,dB re V
+189,ch02_H5_freq_equiv,comb_freq,2,Hz
+190,ch02_H5_real,comb_shape,2,relative
+191,ch02_H5_imag,comb_shape,2,relative
+192,ch02_H7_amp,comb_amp,2,dB re V
+193,ch02_H7_freq_equiv,comb_freq,2,Hz
+194,ch02_H7_real,comb_shape,2,relative
+195,ch02_H7_imag,comb_shape,2,relative
+196,ch02_H8_amp,comb_amp,2,dB re V
+197,ch02_H8_freq_equiv,comb_freq,2,Hz
+198,ch02_H8_real,comb_shape,2,relative
+199,ch02_H8_imag,comb_shape,2,relative
+200,ch02_H9_amp,comb_amp,2,dB re V
+201,ch02_H9_freq_equiv,comb_freq,2,Hz
+202,ch02_H9_real,comb_shape,2,relative
+203,ch02_H9_imag,comb_shape,2,relative
+204,ch02_H10_amp,comb_amp,2,dB re V
+205,ch02_H10_freq_equiv,comb_freq,2,Hz
+206,ch02_H10_real,comb_shape,2,relative
+207,ch02_H10_imag,comb_shape,2,relative
+208,ch03_H1_amp,comb_amp,3,dB re V
+209,ch03_H1_freq_equiv,comb_freq,3,Hz
+210,ch03_H3_amp,comb_amp,3,dB re V
+211,ch03_H3_freq_equiv,comb_freq,3,Hz
+212,ch03_H3_real,comb_shape,3,relative
+213,ch03_H3_imag,comb_shape,3,relative
+214,ch03_H5_amp,comb_amp,3,dB re V
+215,ch03_H5_freq_equiv,comb_freq,3,Hz
+216,ch03_H5_real,comb_shape,3,relative
+217,ch03_H5_imag,comb_shape,3,relative
+218,ch03_H6_amp,comb_amp,3,dB re V
+219,ch03_H6_freq_equiv,comb_freq,3,Hz
+220,ch03_H6_real,comb_shape,3,relative
+221,ch03_H6_imag,comb_shape,3,relative
+222,ch03_H7_amp,comb_amp,3,dB re V
+223,ch03_H7_freq_equiv,comb_freq,3,Hz
+224,ch03_H7_real,comb_shape,3,relative
+225,ch03_H7_imag,comb_shape,3,relative
+226,ch03_H8_amp,comb_amp,3,dB re V
+227,ch03_H8_freq_equiv,comb_freq,3,Hz
+228,ch03_H8_real,comb_shape,3,relative
+229,ch03_H8_imag,comb_shape,3,relative
+230,ch03_H9_amp,comb_amp,3,dB re V
+231,ch03_H9_freq_equiv,comb_freq,3,Hz
+232,ch03_H9_real,comb_shape,3,relative
+233,ch03_H9_imag,comb_shape,3,relative
+234,ch04_H1_amp,comb_amp,4,dB re V
+235,ch04_H1_freq_equiv,comb_freq,4,Hz
+236,ch04_H3_amp,comb_amp,4,dB re V
+237,ch04_H3_freq_equiv,comb_freq,4,Hz
+238,ch04_H3_real,comb_shape,4,relative
+239,ch04_H3_imag,comb_shape,4,relative
+240,ch04_H5_amp,comb_amp,4,dB re V
+241,ch04_H5_freq_equiv,comb_freq,4,Hz
+242,ch04_H5_real,comb_shape,4,relative
+243,ch04_H5_imag,comb_shape,4,relative
+244,ch04_H7_amp,comb_amp,4,dB re V
+245,ch04_H7_freq_equiv,comb_freq,4,Hz
+246,ch04_H7_real,comb_shape,4,relative
+247,ch04_H7_imag,comb_shape,4,relative
+248,ch04_H9_amp,comb_amp,4,dB re V
+249,ch04_H9_freq_equiv,comb_freq,4,Hz
+250,ch04_H9_real,comb_shape,4,relative
+251,ch04_H9_imag,comb_shape,4,relative
+252,ch04_H11_amp,comb_amp,4,dB re V
+253,ch04_H11_freq_equiv,comb_freq,4,Hz
+254,ch04_H11_real,comb_shape,4,relative
+255,ch04_H11_imag,comb_shape,4,relative
+256,ch04_H13_amp,comb_amp,4,dB re V
+257,ch04_H13_freq_equiv,comb_freq,4,Hz
+258,ch04_H13_real,comb_shape,4,relative
+259,ch04_H13_imag,comb_shape,4,relative
+260,ch05_H1_amp,comb_amp,5,dB re V
+261,ch05_H1_freq_equiv,comb_freq,5,Hz
+262,ch05_H3_amp,comb_amp,5,dB re V
+263,ch05_H3_freq_equiv,comb_freq,5,Hz
+264,ch05_H3_real,comb_shape,5,relative
+265,ch05_H3_imag,comb_shape,5,relative
+266,ch05_H5_amp,comb_amp,5,dB re V
+267,ch05_H5_freq_equiv,comb_freq,5,Hz
+268,ch05_H5_real,comb_shape,5,relative
+269,ch05_H5_imag,comb_shape,5,relative
+270,ch05_H6_amp,comb_amp,5,dB re V
+271,ch05_H6_freq_equiv,comb_freq,5,Hz
+272,ch05_H6_real,comb_shape,5,relative
+273,ch05_H6_imag,comb_shape,5,relative
+274,ch05_H7_amp,comb_amp,5,dB re V
+275,ch05_H7_freq_equiv,comb_freq,5,Hz
+276,ch05_H7_real,comb_shape,5,relative
+277,ch05_H7_imag,comb_shape,5,relative
+278,ch05_H8_amp,comb_amp,5,dB re V
+279,ch05_H8_freq_equiv,comb_freq,5,Hz
+280,ch05_H8_real,comb_shape,5,relative
+281,ch05_H8_imag,comb_shape,5,relative
+282,ch05_H9_amp,comb_amp,5,dB re V
+283,ch05_H9_freq_equiv,comb_freq,5,Hz
+284,ch05_H9_real,comb_shape,5,relative
+285,ch05_H9_imag,comb_shape,5,relative
+286,ch06_H1_amp,comb_amp,6,dB re V
+287,ch06_H1_freq_equiv,comb_freq,6,Hz
+288,ch06_H3_amp,comb_amp,6,dB re V
+289,ch06_H3_freq_equiv,comb_freq,6,Hz
+290,ch06_H3_real,comb_shape,6,relative
+291,ch06_H3_imag,comb_shape,6,relative
+292,ch06_H5_amp,comb_amp,6,dB re V
+293,ch06_H5_freq_equiv,comb_freq,6,Hz
+294,ch06_H5_real,comb_shape,6,relative
+295,ch06_H5_imag,comb_shape,6,relative
+296,ch06_H7_amp,comb_amp,6,dB re V
+297,ch06_H7_freq_equiv,comb_freq,6,Hz
+298,ch06_H7_real,comb_shape,6,relative
+299,ch06_H7_imag,comb_shape,6,relative
+300,ch06_H9_amp,comb_amp,6,dB re V
+301,ch06_H9_freq_equiv,comb_freq,6,Hz
+302,ch06_H9_real,comb_shape,6,relative
+303,ch06_H9_imag,comb_shape,6,relative
+304,ch06_H11_amp,comb_amp,6,dB re V
+305,ch06_H11_freq_equiv,comb_freq,6,Hz
+306,ch06_H11_real,comb_shape,6,relative
+307,ch06_H11_imag,comb_shape,6,relative
+308,ch06_H12_amp,comb_amp,6,dB re V
+309,ch06_H12_freq_equiv,comb_freq,6,Hz
+310,ch06_H12_real,comb_shape,6,relative
+311,ch06_H12_imag,comb_shape,6,relative
+312,ch07_H1_amp,comb_amp,7,dB re V
+313,ch07_H1_freq_equiv,comb_freq,7,Hz
+314,ch07_H3_amp,comb_amp,7,dB re V
+315,ch07_H3_freq_equiv,comb_freq,7,Hz
+316,ch07_H3_real,comb_shape,7,relative
+317,ch07_H3_imag,comb_shape,7,relative
+318,ch07_H5_amp,comb_amp,7,dB re V
+319,ch07_H5_freq_equiv,comb_freq,7,Hz
+320,ch07_H5_real,comb_shape,7,relative
+321,ch07_H5_imag,comb_shape,7,relative
+322,ch07_H7_amp,comb_amp,7,dB re V
+323,ch07_H7_freq_equiv,comb_freq,7,Hz
+324,ch07_H7_real,comb_shape,7,relative
+325,ch07_H7_imag,comb_shape,7,relative
+326,ch07_H8_amp,comb_amp,7,dB re V
+327,ch07_H8_freq_equiv,comb_freq,7,Hz
+328,ch07_H8_real,comb_shape,7,relative
+329,ch07_H8_imag,comb_shape,7,relative
+330,ch07_H9_amp,comb_amp,7,dB re V
+331,ch07_H9_freq_equiv,comb_freq,7,Hz
+332,ch07_H9_real,comb_shape,7,relative
+333,ch07_H9_imag,comb_shape,7,relative
+334,ch07_H11_amp,comb_amp,7,dB re V
+335,ch07_H11_freq_equiv,comb_freq,7,Hz
+336,ch07_H11_real,comb_shape,7,relative
+337,ch07_H11_imag,comb_shape,7,relative
+338,ch09_H1_amp,comb_amp,9,dB re V
+339,ch09_H1_freq_equiv,comb_freq,9,Hz
+340,ch09_H3_amp,comb_amp,9,dB re V
+341,ch09_H3_freq_equiv,comb_freq,9,Hz
+342,ch09_H3_real,comb_shape,9,relative
+343,ch09_H3_imag,comb_shape,9,relative
+344,ch09_H5_amp,comb_amp,9,dB re V
+345,ch09_H5_freq_equiv,comb_freq,9,Hz
+346,ch09_H5_real,comb_shape,9,relative
+347,ch09_H5_imag,comb_shape,9,relative
+348,ch09_H7_amp,comb_amp,9,dB re V
+349,ch09_H7_freq_equiv,comb_freq,9,Hz
+350,ch09_H7_real,comb_shape,9,relative
+351,ch09_H7_imag,comb_shape,9,relative
+352,ch09_H8_amp,comb_amp,9,dB re V
+353,ch09_H8_freq_equiv,comb_freq,9,Hz
+354,ch09_H8_real,comb_shape,9,relative
+355,ch09_H8_imag,comb_shape,9,relative
+356,ch09_H9_amp,comb_amp,9,dB re V
+357,ch09_H9_freq_equiv,comb_freq,9,Hz
+358,ch09_H9_real,comb_shape,9,relative
+359,ch09_H9_imag,comb_shape,9,relative
+360,ch09_H11_amp,comb_amp,9,dB re V
+361,ch09_H11_freq_equiv,comb_freq,9,Hz
+362,ch09_H11_real,comb_shape,9,relative
+363,ch09_H11_imag,comb_shape,9,relative
+364,ch10_H1_amp,comb_amp,10,dB re V
+365,ch10_H1_freq_equiv,comb_freq,10,Hz
+366,ch10_H3_amp,comb_amp,10,dB re V
+367,ch10_H3_freq_equiv,comb_freq,10,Hz
+368,ch10_H3_real,comb_shape,10,relative
+369,ch10_H3_imag,comb_shape,10,relative
+370,ch10_H5_amp,comb_amp,10,dB re V
+371,ch10_H5_freq_equiv,comb_freq,10,Hz
+372,ch10_H5_real,comb_shape,10,relative
+373,ch10_H5_imag,comb_shape,10,relative
+374,ch10_H7_amp,comb_amp,10,dB re V
+375,ch10_H7_freq_equiv,comb_freq,10,Hz
+376,ch10_H7_real,comb_shape,10,relative
+377,ch10_H7_imag,comb_shape,10,relative
+378,ch10_H8_amp,comb_amp,10,dB re V
+379,ch10_H8_freq_equiv,comb_freq,10,Hz
+380,ch10_H8_real,comb_shape,10,relative
+381,ch10_H8_imag,comb_shape,10,relative
+382,ch10_H9_amp,comb_amp,10,dB re V
+383,ch10_H9_freq_equiv,comb_freq,10,Hz
+384,ch10_H9_real,comb_shape,10,relative
+385,ch10_H9_imag,comb_shape,10,relative
+386,ch10_H11_amp,comb_amp,10,dB re V
+387,ch10_H11_freq_equiv,comb_freq,10,Hz
+388,ch10_H11_real,comb_shape,10,relative
+389,ch10_H11_imag,comb_shape,10,relative
+390,ch12_H1_amp,comb_amp,12,dB re V
+391,ch12_H1_freq_equiv,comb_freq,12,Hz
+392,ch12_H3_amp,comb_amp,12,dB re V
+393,ch12_H3_freq_equiv,comb_freq,12,Hz
+394,ch12_H3_real,comb_shape,12,relative
+395,ch12_H3_imag,comb_shape,12,relative
+396,ch12_H5_amp,comb_amp,12,dB re V
+397,ch12_H5_freq_equiv,comb_freq,12,Hz
+398,ch12_H5_real,comb_shape,12,relative
+399,ch12_H5_imag,comb_shape,12,relative
+400,ch12_H7_amp,comb_amp,12,dB re V
+401,ch12_H7_freq_equiv,comb_freq,12,Hz
+402,ch12_H7_real,comb_shape,12,relative
+403,ch12_H7_imag,comb_shape,12,relative
+404,ch12_H8_amp,comb_amp,12,dB re V
+405,ch12_H8_freq_equiv,comb_freq,12,Hz
+406,ch12_H8_real,comb_shape,12,relative
+407,ch12_H8_imag,comb_shape,12,relative
+408,ch12_H9_amp,comb_amp,12,dB re V
+409,ch12_H9_freq_equiv,comb_freq,12,Hz
+410,ch12_H9_real,comb_shape,12,relative
+411,ch12_H9_imag,comb_shape,12,relative
+412,ch12_H11_amp,comb_amp,12,dB re V
+413,ch12_H11_freq_equiv,comb_freq,12,Hz
+414,ch12_H11_real,comb_shape,12,relative
+415,ch12_H11_imag,comb_shape,12,relative
+416,ch00_pair1_2,correlation,0,r
+417,ch00_pair1_3,correlation,0,r
+418,ch00_pair1_4,correlation,0,r
+419,ch00_pair1_5,correlation,0,r
+420,ch00_pair1_6,correlation,0,r
+421,ch00_pair1_7,correlation,0,r
+422,ch00_pair1_9,correlation,0,r
+423,ch00_pair1_10,correlation,0,r
+424,ch00_pair1_12,correlation,0,r
+425,ch00_pair2_3,correlation,0,r
+426,ch00_pair2_4,correlation,0,r
+427,ch00_pair2_5,correlation,0,r
+428,ch00_pair2_6,correlation,0,r
+429,ch00_pair2_7,correlation,0,r
+430,ch00_pair2_9,correlation,0,r
+431,ch00_pair2_10,correlation,0,r
+432,ch00_pair2_12,correlation,0,r
+433,ch00_pair3_4,correlation,0,r
+434,ch00_pair3_5,correlation,0,r
+435,ch00_pair3_6,correlation,0,r
+436,ch00_pair3_7,correlation,0,r
+437,ch00_pair3_9,correlation,0,r
+438,ch00_pair3_10,correlation,0,r
+439,ch00_pair3_12,correlation,0,r
+440,ch00_pair4_5,correlation,0,r
+441,ch00_pair4_6,correlation,0,r
+442,ch00_pair4_7,correlation,0,r
+443,ch00_pair4_9,correlation,0,r
+444,ch00_pair4_10,correlation,0,r
+445,ch00_pair4_12,correlation,0,r
+446,ch00_pair5_6,correlation,0,r
+447,ch00_pair5_7,correlation,0,r
+448,ch00_pair5_9,correlation,0,r
+449,ch00_pair5_10,correlation,0,r
+450,ch00_pair5_12,correlation,0,r
+451,ch00_pair6_7,correlation,0,r
+452,ch00_pair6_9,correlation,0,r
+453,ch00_pair6_10,correlation,0,r
+454,ch00_pair6_12,correlation,0,r
+455,ch00_pair7_9,correlation,0,r
+456,ch00_pair7_10,correlation,0,r
+457,ch00_pair7_12,correlation,0,r
+458,ch00_pair9_10,correlation,0,r
+459,ch00_pair9_12,correlation,0,r
+460,ch00_pair10_12,correlation,0,r

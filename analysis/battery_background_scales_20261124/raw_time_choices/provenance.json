@@ -1,0 +1,52 @@
+{
+  "source": "D:\\Lab\\raw\\海试样件\\403测试-距离1.63m\\TC2\\空白背景\\20261124163436.706280-1.tdms",
+  "source_bytes": 592859872,
+  "start_s": 5,
+  "sample_rate": 400000,
+  "channels": [
+    1,
+    4
+  ],
+  "limits_v": [
+    [
+      4.984308222649999,
+      5.02454027935
+    ],
+    [
+      4.9901882661500006,
+      5.030420322850001
+    ]
+  ],
+  "windows": [
+    {
+      "seconds": 0.0012,
+      "samples_per_channel": 480,
+      "file": "raw_1p2ms.png",
+      "rendering": "polyline through every native sample"
+    },
+    {
+      "seconds": 0.01,
+      "samples_per_channel": 4000,
+      "file": "raw_10ms.png",
+      "rendering": "polyline through every native sample"
+    },
+    {
+      "seconds": 0.1,
+      "samples_per_channel": 40000,
+      "file": "raw_100ms.png",
+      "rendering": "polyline through every native sample"
+    },
+    {
+      "seconds": 1.0,
+      "samples_per_channel": 400000,
+      "file": "raw_1s.png",
+      "rendering": "polyline through every native sample"
+    },
+    {
+      "seconds": 10.0,
+      "samples_per_channel": 4000000,
+      "file": "raw_10s.png",
+      "rendering": "polyline through every native sample"
+    }
+  ]
+}

@@ -94,13 +94,17 @@ def run_preset(preset_name, data_folder=None):
 
 def main():
     """主函数"""
-    if len(sys.argv) < 2:
-        print("请指定要运行的预设名称")
+    if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
         print(f"可用预设: {list(PRESETS.keys())}")
         print("使用方法: python run.py [预设名称] [可选:数据目录路径]")
+        print("数据形态质检与六图: python run.py shape <输入路径> --out <新目录>")
+        print("六图参数: python run.py shape --help")
         return
     
     preset_name = sys.argv[1]
+    if preset_name == "shape":
+        cmd = [sys.executable, "-m", "scripts.shape_preprocess", *sys.argv[2:]]
+        raise SystemExit(subprocess.run(cmd, cwd=project_root).returncode)
     data_folder = sys.argv[2] if len(sys.argv) > 2 else None
     
     run_preset(preset_name, data_folder)

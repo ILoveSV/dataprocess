@@ -1,0 +1,46 @@
+{
+  "source": "D:\\Lab\\raw\\海试样件\\TC2-电池电源标定\\403放电2m\\放电60s\\20261120152806.736137-1.tdms",
+  "channel": "cDAQ9188-1B5105DMod1/ai0",
+  "trigger_channel": "cDAQ9188-1B5105DMod2/ai3",
+  "rate": 400000,
+  "file_tag": "152806",
+  "raw_range_s": [
+    3.7,
+    10.3
+  ],
+  "y_limits_v": [
+    4.985400598065,
+    5.023124454935001
+  ],
+  "edges": [
+    {
+      "direction": -1,
+      "archived_edge_s": 4.532,
+      "plot_center_s": 4.5322075
+    },
+    {
+      "direction": 1,
+      "archived_edge_s": 9.353,
+      "plot_center_s": 9.3497275
+    }
+  ],
+  "scales": [
+    {
+      "seconds": 0.0012,
+      "samples": 480
+    },
+    {
+      "seconds": 0.01,
+      "samples": 4000
+    },
+    {
+      "seconds": 0.1,
+      "samples": 40000
+    },
+    {
+      "seconds": 1.0,
+      "samples": 400000
+    }
+  ],
+  "note": "Short signed-contrast locator only sets the alignment. Raw absolute voltage is plotted without any averaging, filtering, rescaling, or subsampling. No independent electrical switching time."
+}

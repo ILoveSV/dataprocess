@@ -1,0 +1,21 @@
+{
+  "roots": [
+    "D:\\Lab",
+    "D:\\USB_Backups",
+    "D:\\Detector_Handoff"
+  ],
+  "files": 39627,
+  "records": 772,
+  "record_kinds": {
+    "tdms_acquisition": 615,
+    "smu_csv_acquisition": 156,
+    "scope_csv_acquisition": 1
+  },
+  "channel_rows": 7380,
+  "groups": 134,
+  "errors": [],
+  "historical_missing": 26,
+  "archive_members": 54,
+  "candidate_duplicate_paths": 58,
+  "scan_scope_note": "Known local experiment directories only; E drive unavailable. No TDMS waveform read; no full-content deduplication."
+}

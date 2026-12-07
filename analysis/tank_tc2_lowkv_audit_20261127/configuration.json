@@ -1,0 +1,19 @@
+{
+  "source_manifest": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\analysis\\tank_narrowband_20261125\\split_manifest.csv",
+  "ch8_reference": "existing down/up rule",
+  "widths_bins": [
+    7,
+    31,
+    101
+  ],
+  "df_hz": 10,
+  "psd_time_s": 0.5,
+  "moments_time_s": 0.1,
+  "output": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\analysis\\tank_tc2_lowkv_audit_20261127",
+  "status": "exploratory; historical validation already viewed",
+  "target_count": 22,
+  "regular_count": 20,
+  "control_count": 45,
+  "no_breakdown_primary_kv": 5,
+  "kv10_breakdown_status": "not established per record"
+}

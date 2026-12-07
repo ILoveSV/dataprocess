@@ -1,0 +1,17 @@
+﻿model,state,sum,size
+1011Hz_enhance,RUN,21,28
+1011Hz_enhance,STOP,11,77
+1011Hz_signed,RUN,6,28
+1011Hz_signed,STOP,58,77
+3001Hz_enhance,RUN,0,28
+3001Hz_enhance,STOP,66,77
+3001Hz_signed,RUN,7,28
+3001Hz_signed,STOP,63,77
+311Hz_enhance,RUN,14,28
+311Hz_enhance,STOP,37,77
+311Hz_signed,RUN,28,28
+311Hz_signed,STOP,27,77
+71Hz_enhance,RUN,5,28
+71Hz_enhance,STOP,49,77
+71Hz_signed,RUN,20,28
+71Hz_signed,STOP,17,77

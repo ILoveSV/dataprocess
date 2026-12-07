@@ -1,0 +1,4 @@
+﻿panel,recording,data_source,anchor,anchor_s,secondary,secondary_s
+A/B,20261113145305.730760-1.tdms,D:\Lab\raw\透明器件\水桶多通道测试数据\TC2\水桶西北角-TC2\注水+信号源\黑色电源-正电压\5kV\20261113145305.730760-1.tdms,CH8 falling edge,4.800000000000001,CH8 rising recovery,12.3
+C,5kV-5.csv,D:\Lab\raw\水下信号探测\水桶单通道测试数据\盐水+信号源\1.7m\5kV\5kV-5.csv,SMU negative peak after local 50 Hz fit,3.85,"Later positive peak, not switch truth",13.250000000000002
+D,20261117145000.492232-1.tdms,D:\Lab\raw\透明器件\水桶多通道测试数据\TC1\水桶正北方\盐水+信号源\1.6m\5kv\20261117145000.492232-1.tdms,Common 98 kHz band envelope rise (1 s Haar),3.5,"Band envelope fall candidate, not switch truth",14.0

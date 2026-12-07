@@ -1,0 +1,7 @@
+﻿case,nominal_s,target,observed_through_s,matched,confirmation_s
+2m1,15,RUN,130,True,20.0
+3m1,25,RUN,120,False,
+4m1,15,RUN,125,True,20.0
+4m1,45,STOP,125,True,60.0
+4m1,70,RUN,125,True,75.0
+4m1,115,STOP,125,True,125.0

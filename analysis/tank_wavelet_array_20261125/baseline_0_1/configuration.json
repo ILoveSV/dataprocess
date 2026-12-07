@@ -1,0 +1,16 @@
+{
+  "baseline_s": [
+    0.0,
+    1.0
+  ],
+  "eval_start_s": 4,
+  "dt_s": 0.5,
+  "haar_half_width_s": [
+    0.5,
+    1,
+    2
+  ],
+  "pywt_version": "1.8.0",
+  "feature_source": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\analysis\\tank_timed_20261125\\candidates.csv",
+  "split_source": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\analysis\\tank_narrowband_20261125\\split_manifest.csv"
+}

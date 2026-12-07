@@ -1,0 +1,10 @@
+﻿group,files,replay_seconds,pulse,dip,narrow,co_gain,drift,drift_and_energy,unknown,pump
+battery_weak,2,39.4,0/2,0/2,2/2,0/2,1/2,1/2,2/2,not_assessed
+independent_blank,3,145.8,0/3,0/3,2/3,0/3,2/3,0/3,2/3,not_assessed
+sea_high,2,25.6,2/2,2/2,1/2,2/2,1/2,1/2,1/2,not_assessed
+sea_angle,1,14.8,1/1,0/1,0/1,1/1,1/1,1/1,1/1,not_assessed
+cathodic,1,45.0,0/1,0/1,1/1,0/1,0/1,0/1,1/1,not_assessed
+pump_switch,1,60.0,0/1,0/1,1/1,0/1,1/1,1/1,0/1,1/1
+pump_powered_stop,1,45.0,0/1,0/1,1/1,0/1,1/1,0/1,0/1,0/1
+tank_15kv,2,26.5,2/2,0/2,1/2,0/2,0/2,0/2,0/2,not_assessed
+tank_10kv,2,26.5,0/2,0/2,2/2,0/2,2/2,0/2,0/2,not_assessed

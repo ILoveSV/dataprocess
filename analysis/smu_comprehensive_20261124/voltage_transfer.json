@@ -1,0 +1,152 @@
+[
+  {
+    "train_m": 0.85,
+    "test_m": 1.7,
+    "family": "baseline_only",
+    "n": 45,
+    "correct": 15,
+    "BA": 0.3333333333333333,
+    "confusion": [
+      [
+        0,
+        0,
+        15
+      ],
+      [
+        0,
+        0,
+        15
+      ],
+      [
+        0,
+        0,
+        15
+      ]
+    ]
+  },
+  {
+    "train_m": 0.85,
+    "test_m": 1.7,
+    "family": "peak_normalized",
+    "n": 45,
+    "correct": 32,
+    "BA": 0.7111111111111111,
+    "confusion": [
+      [
+        15,
+        0,
+        0
+      ],
+      [
+        5,
+        10,
+        0
+      ],
+      [
+        0,
+        8,
+        7
+      ]
+    ]
+  },
+  {
+    "train_m": 0.85,
+    "test_m": 1.7,
+    "family": "multiscale_normalized",
+    "n": 45,
+    "correct": 35,
+    "BA": 0.7777777777777778,
+    "confusion": [
+      [
+        15,
+        0,
+        0
+      ],
+      [
+        1,
+        14,
+        0
+      ],
+      [
+        0,
+        9,
+        6
+      ]
+    ]
+  },
+  {
+    "train_m": 1.7,
+    "test_m": 0.85,
+    "family": "baseline_only",
+    "n": 45,
+    "correct": 15,
+    "BA": 0.3333333333333333,
+    "confusion": [
+      [
+        0,
+        0,
+        15
+      ],
+      [
+        0,
+        0,
+        15
+      ],
+      [
+        0,
+        0,
+        15
+      ]
+    ]
+  },
+  {
+    "train_m": 1.7,
+    "test_m": 0.85,
+    "family": "peak_normalized",
+    "n": 45,
+    "correct": 37,
+    "BA": 0.8222222222222223,
+    "confusion": [
+      [
+        15,
+        0,
+        0
+      ],
+      [
+        0,
+        7,
+        8
+      ],
+      [
+        0,
+        0,
+        15
+      ]
+    ]
+  },
+  {
+    "train_m": 1.7,
+    "test_m": 0.85,
+    "family": "multiscale_normalized",
+    "n": 45,
+    "correct": 36,
+    "BA": 0.7999999999999999,
+    "confusion": [
+      [
+        15,
+        0,
+        0
+      ],
+      [
+        1,
+        6,
+        8
+      ],
+      [
+        0,
+        0,
+        15
+      ]
+    ]
+  }
+]

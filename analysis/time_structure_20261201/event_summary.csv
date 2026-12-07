@@ -1,0 +1,7 @@
+﻿case,state,sign,count,files,median_width_us,max_width_us,median_iei_ms
+Pump CH4,RUN,-1,16742,5,125.0,1950.0,0.24250000000000002
+Pump CH4,post,-1,1167,1,10.0,2867.5,0.017499999999999998
+Pump CH4,pre,-1,3789,2,5.0,3035.0,0.017499999999999998
+Sea TC1 CH12,mid,-1,22669,5,12.5,45835.0,0.0275
+Sea TC2 CH9,mid,-1,593,5,2.5,7.5,8.290000000000001
+Tank 15 kV CH2,event,-1,8,8,27.5,27.5,

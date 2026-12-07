@@ -1,0 +1,524 @@
+[
+  {
+    "key": "20260512_2m0hz",
+    "day": "20260512",
+    "detector": "TC2",
+    "session": "2m",
+    "condition": "vfd_stop",
+    "duration": 106.9,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\analysis\\narrowband_transfer_20261124\\legacy\\cache\\20260512_2m0hz.npz"
+  },
+  {
+    "key": "20260512_2m30hz",
+    "day": "20260512",
+    "detector": "TC2",
+    "session": "2m",
+    "condition": "30hz",
+    "duration": 106.0,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\analysis\\narrowband_transfer_20261124\\legacy\\cache\\20260512_2m30hz.npz"
+  },
+  {
+    "key": "20260512_2m50hz",
+    "day": "20260512",
+    "detector": "TC2",
+    "session": "2m",
+    "condition": "50hz",
+    "duration": 106.4,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\analysis\\narrowband_transfer_20261124\\legacy\\cache\\20260512_2m50hz.npz"
+  },
+  {
+    "key": "20260512_3m0hz",
+    "day": "20260512",
+    "detector": "TC2",
+    "session": "3m",
+    "condition": "vfd_stop",
+    "duration": 106.2,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\analysis\\narrowband_transfer_20261124\\legacy\\cache\\20260512_3m0hz.npz"
+  },
+  {
+    "key": "20260512_3m30hz",
+    "day": "20260512",
+    "detector": "TC2",
+    "session": "3m",
+    "condition": "30hz",
+    "duration": 106.4,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\analysis\\narrowband_transfer_20261124\\legacy\\cache\\20260512_3m30hz.npz"
+  },
+  {
+    "key": "20260512_3m50hz",
+    "day": "20260512",
+    "detector": "TC2",
+    "session": "3m",
+    "condition": "50hz",
+    "duration": 106.0,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\analysis\\narrowband_transfer_20261124\\legacy\\cache\\20260512_3m50hz.npz"
+  },
+  {
+    "key": "20260512_5m0hz",
+    "day": "20260512",
+    "detector": "TC2",
+    "session": "5m",
+    "condition": "vfd_stop",
+    "duration": 106.2,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\analysis\\narrowband_transfer_20261124\\legacy\\cache\\20260512_5m0hz.npz"
+  },
+  {
+    "key": "20260512_5m30hz",
+    "day": "20260512",
+    "detector": "TC2",
+    "session": "5m",
+    "condition": "30hz",
+    "duration": 107.9,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\analysis\\narrowband_transfer_20261124\\legacy\\cache\\20260512_5m30hz.npz"
+  },
+  {
+    "key": "20260512_5m50hz",
+    "day": "20260512",
+    "detector": "TC2",
+    "session": "5m",
+    "condition": "50hz",
+    "duration": 106.6,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\analysis\\narrowband_transfer_20261124\\legacy\\cache\\20260512_5m50hz.npz"
+  },
+  {
+    "key": "20260617_2m_0hz__20260617115050.002009-1",
+    "day": "20260617",
+    "detector": "TC1",
+    "session": "2m",
+    "condition": "vfd_stop",
+    "duration": 9.803007499999813,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260617\\exact_archive\\2m_0hz__20260617115050.002009-1"
+  },
+  {
+    "key": "20260617_2m_30hz__20260617115314.869949-1",
+    "day": "20260617",
+    "detector": "TC1",
+    "session": "2m",
+    "condition": "30hz",
+    "duration": 13.525852499999742,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260617\\exact_archive\\2m_30hz__20260617115314.869949-1"
+  },
+  {
+    "key": "20260617_2m_50hz__20260617115435.772266-1",
+    "day": "20260617",
+    "detector": "TC1",
+    "session": "2m",
+    "condition": "50hz",
+    "duration": 14.63676749999972,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260617\\exact_archive\\2m_50hz__20260617115435.772266-1"
+  },
+  {
+    "key": "20260617_3m_0hz__20260617115615.409761-1",
+    "day": "20260617",
+    "detector": "TC1",
+    "session": "3m",
+    "condition": "vfd_stop",
+    "duration": 13.425804999999745,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260617\\exact_archive\\3m_0hz__20260617115615.409761-1"
+  },
+  {
+    "key": "20260617_3m_30hz__20260617115722.376769-1",
+    "day": "20260617",
+    "detector": "TC1",
+    "session": "3m",
+    "condition": "30hz",
+    "duration": 14.763242499999718,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260617\\exact_archive\\3m_30hz__20260617115722.376769-1"
+  },
+  {
+    "key": "20260617_3m_50hz__20260617115807.225478-1",
+    "day": "20260617",
+    "detector": "TC1",
+    "session": "3m",
+    "condition": "50hz",
+    "duration": 15.607632499999703,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260617\\exact_archive\\3m_50hz__20260617115807.225478-1"
+  },
+  {
+    "key": "20260617_4m_0hz__20260617115910.835530-1",
+    "day": "20260617",
+    "detector": "TC1",
+    "session": "4m",
+    "condition": "vfd_stop",
+    "duration": 15.370924999999707,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260617\\exact_archive\\4m_0hz__20260617115910.835530-1"
+  },
+  {
+    "key": "20260617_4m_30hz__20260617120037.469501-1",
+    "day": "20260617",
+    "detector": "TC1",
+    "session": "4m",
+    "condition": "30hz",
+    "duration": 16.23425999999969,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260617\\exact_archive\\4m_30hz__20260617120037.469501-1"
+  },
+  {
+    "key": "20260617_4m_50hz__20260617120125.377123-1",
+    "day": "20260617",
+    "detector": "TC1",
+    "session": "4m",
+    "condition": "50hz",
+    "duration": 15.264422499999709,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260617\\exact_archive\\4m_50hz__20260617120125.377123-1"
+  },
+  {
+    "key": "20260731_afternoon_30hz",
+    "day": "20260731",
+    "detector": "TC1",
+    "session": "afternoon",
+    "condition": "30hz",
+    "duration": 83.26841249999842,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260731\\tdms\\exact_archive\\afternoon_30hz"
+  },
+  {
+    "key": "20260731_afternoon_50hz",
+    "day": "20260731",
+    "detector": "TC1",
+    "session": "afternoon",
+    "condition": "50hz",
+    "duration": 89.3216224999983,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260731\\tdms\\exact_archive\\afternoon_50hz"
+  },
+  {
+    "key": "20260731_afternoon_background",
+    "day": "20260731",
+    "detector": "TC1",
+    "session": "afternoon",
+    "condition": "background",
+    "duration": 150.05116999999714,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260731\\tdms\\exact_archive\\afternoon_background"
+  },
+  {
+    "key": "20260731_afternoon_vfd_stop",
+    "day": "20260731",
+    "detector": "TC1",
+    "session": "afternoon",
+    "condition": "vfd_stop",
+    "duration": 103.80961999999802,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260731\\tdms\\exact_archive\\afternoon_vfd_stop"
+  },
+  {
+    "key": "20260731_morning_30hz",
+    "day": "20260731",
+    "detector": "TC2",
+    "session": "morning",
+    "condition": "30hz",
+    "duration": 77.54847499999852,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260731\\tdms\\exact_archive\\morning_30hz"
+  },
+  {
+    "key": "20260731_morning_50hz",
+    "day": "20260731",
+    "detector": "TC2",
+    "session": "morning",
+    "condition": "50hz",
+    "duration": 70.74955499999865,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260731\\tdms\\exact_archive\\morning_50hz"
+  },
+  {
+    "key": "20260731_morning_background",
+    "day": "20260731",
+    "detector": "TC2",
+    "session": "morning",
+    "condition": "background",
+    "duration": 101.49054249999807,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260731\\tdms\\exact_archive\\morning_background"
+  },
+  {
+    "key": "20260731_morning_vfd_stop",
+    "day": "20260731",
+    "detector": "TC2",
+    "session": "morning",
+    "condition": "vfd_stop",
+    "duration": 84.38901249999839,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260731\\tdms\\exact_archive\\morning_vfd_stop"
+  },
+  {
+    "key": "20260806_duo1_tc1_30hz",
+    "day": "20260806",
+    "detector": "TC1",
+    "session": "duo1",
+    "condition": "30hz",
+    "duration": 82.97314999999841,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260806\\exact_archive\\duo1_tc1_30hz"
+  },
+  {
+    "key": "20260806_duo1_tc1_50hz",
+    "day": "20260806",
+    "detector": "TC1",
+    "session": "duo1",
+    "condition": "50hz",
+    "duration": 85.77137249999836,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260806\\exact_archive\\duo1_tc1_50hz"
+  },
+  {
+    "key": "20260806_duo1_tc1_background",
+    "day": "20260806",
+    "detector": "TC1",
+    "session": "duo1",
+    "condition": "background",
+    "duration": 89.1491624999983,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260806\\exact_archive\\duo1_tc1_background"
+  },
+  {
+    "key": "20260806_duo1_tc1_vfd_stop",
+    "day": "20260806",
+    "detector": "TC1",
+    "session": "duo1",
+    "condition": "vfd_stop",
+    "duration": 85.17602499999838,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260806\\exact_archive\\duo1_tc1_vfd_stop"
+  },
+  {
+    "key": "20260806_duo1_tc2_30hz",
+    "day": "20260806",
+    "detector": "TC2",
+    "session": "duo1",
+    "condition": "30hz",
+    "duration": 82.66504999999843,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260806\\exact_archive\\duo1_tc2_30hz"
+  },
+  {
+    "key": "20260806_duo1_tc2_50hz",
+    "day": "20260806",
+    "detector": "TC2",
+    "session": "duo1",
+    "condition": "50hz",
+    "duration": 85.78625749999837,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260806\\exact_archive\\duo1_tc2_50hz"
+  },
+  {
+    "key": "20260806_duo1_tc2_background",
+    "day": "20260806",
+    "detector": "TC2",
+    "session": "duo1",
+    "condition": "background",
+    "duration": 89.5869499999983,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260806\\exact_archive\\duo1_tc2_background"
+  },
+  {
+    "key": "20260806_duo1_tc2_vfd_stop",
+    "day": "20260806",
+    "detector": "TC2",
+    "session": "duo1",
+    "condition": "vfd_stop",
+    "duration": 84.99554749999838,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260806\\exact_archive\\duo1_tc2_vfd_stop"
+  },
+  {
+    "key": "20260806_duo2_tc1_30hz",
+    "day": "20260806",
+    "detector": "TC1",
+    "session": "duo2",
+    "condition": "30hz",
+    "duration": 83.6600674999984,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260806\\exact_archive\\duo2_tc1_30hz"
+  },
+  {
+    "key": "20260806_duo2_tc1_50hz",
+    "day": "20260806",
+    "detector": "TC1",
+    "session": "duo2",
+    "condition": "50hz",
+    "duration": 87.05095249999835,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260806\\exact_archive\\duo2_tc1_50hz"
+  },
+  {
+    "key": "20260806_duo2_tc1_background",
+    "day": "20260806",
+    "detector": "TC1",
+    "session": "duo2",
+    "condition": "background",
+    "duration": 81.11233999999845,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260806\\exact_archive\\duo2_tc1_background"
+  },
+  {
+    "key": "20260806_duo2_tc1_vfd_stop",
+    "day": "20260806",
+    "detector": "TC1",
+    "session": "duo2",
+    "condition": "vfd_stop",
+    "duration": 82.05627749999843,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260806\\exact_archive\\duo2_tc1_vfd_stop"
+  },
+  {
+    "key": "20260806_duo2_tc2_30hz",
+    "day": "20260806",
+    "detector": "TC2",
+    "session": "duo2",
+    "condition": "30hz",
+    "duration": 83.6468024999984,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260806\\exact_archive\\duo2_tc2_30hz"
+  },
+  {
+    "key": "20260806_duo2_tc2_50hz",
+    "day": "20260806",
+    "detector": "TC2",
+    "session": "duo2",
+    "condition": "50hz",
+    "duration": 88.65615999999831,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260806\\exact_archive\\duo2_tc2_50hz"
+  },
+  {
+    "key": "20260806_duo2_tc2_background",
+    "day": "20260806",
+    "detector": "TC2",
+    "session": "duo2",
+    "condition": "background",
+    "duration": 81.60742749999845,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260806\\exact_archive\\duo2_tc2_background"
+  },
+  {
+    "key": "20260806_duo2_tc2_vfd_stop",
+    "day": "20260806",
+    "detector": "TC2",
+    "session": "duo2",
+    "condition": "vfd_stop",
+    "duration": 82.25537749999843,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260806\\exact_archive\\duo2_tc2_vfd_stop"
+  },
+  {
+    "key": "20260806_vfd_tc1_12k_30hz",
+    "day": "20260806",
+    "detector": "TC1",
+    "session": "vfd",
+    "condition": "run",
+    "duration": 81.13040999999845,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260806\\exact_archive\\vfd_tc1_12k_30hz"
+  },
+  {
+    "key": "20260806_vfd_tc1_12k_50hz",
+    "day": "20260806",
+    "detector": "TC1",
+    "session": "vfd",
+    "condition": "run",
+    "duration": 81.28706749999846,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260806\\exact_archive\\vfd_tc1_12k_50hz"
+  },
+  {
+    "key": "20260806_vfd_tc1_4k_30hz",
+    "day": "20260806",
+    "detector": "TC1",
+    "session": "vfd",
+    "condition": "run",
+    "duration": 81.61453249999845,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260806\\exact_archive\\vfd_tc1_4k_30hz"
+  },
+  {
+    "key": "20260806_vfd_tc1_4k_50hz",
+    "day": "20260806",
+    "detector": "TC1",
+    "session": "vfd",
+    "condition": "run",
+    "duration": 82.08549249999844,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260806\\exact_archive\\vfd_tc1_4k_50hz"
+  },
+  {
+    "key": "20260806_vfd_tc1_8k_30hz",
+    "day": "20260806",
+    "detector": "TC1",
+    "session": "vfd",
+    "condition": "run",
+    "duration": 81.17244749999846,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260806\\exact_archive\\vfd_tc1_8k_30hz"
+  },
+  {
+    "key": "20260806_vfd_tc1_8k_50hz",
+    "day": "20260806",
+    "detector": "TC1",
+    "session": "vfd",
+    "condition": "run",
+    "duration": 81.43543249999844,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260806\\exact_archive\\vfd_tc1_8k_50hz"
+  },
+  {
+    "key": "20260806_vfd_tc1_background",
+    "day": "20260806",
+    "detector": "TC1",
+    "session": "vfd",
+    "condition": "background",
+    "duration": 81.11593249999845,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260806\\exact_archive\\vfd_tc1_background"
+  },
+  {
+    "key": "20260806_vfd_tc1_vfd_stop",
+    "day": "20260806",
+    "detector": "TC1",
+    "session": "vfd",
+    "condition": "vfd_stop",
+    "duration": 88.9162449999983,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260806\\exact_archive\\vfd_tc1_vfd_stop"
+  },
+  {
+    "key": "20260806_vfd_tc2_12k_30hz",
+    "day": "20260806",
+    "detector": "TC2",
+    "session": "vfd",
+    "condition": "run",
+    "duration": 83.17302999999842,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260806\\exact_archive\\vfd_tc2_12k_30hz"
+  },
+  {
+    "key": "20260806_vfd_tc2_12k_50hz",
+    "day": "20260806",
+    "detector": "TC2",
+    "session": "vfd",
+    "condition": "run",
+    "duration": 82.40162249999842,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260806\\exact_archive\\vfd_tc2_12k_50hz"
+  },
+  {
+    "key": "20260806_vfd_tc2_4k_30hz",
+    "day": "20260806",
+    "detector": "TC2",
+    "session": "vfd",
+    "condition": "run",
+    "duration": 81.13534249999846,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260806\\exact_archive\\vfd_tc2_4k_30hz"
+  },
+  {
+    "key": "20260806_vfd_tc2_4k_50hz",
+    "day": "20260806",
+    "detector": "TC2",
+    "session": "vfd",
+    "condition": "run",
+    "duration": 83.3975324999984,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260806\\exact_archive\\vfd_tc2_4k_50hz"
+  },
+  {
+    "key": "20260806_vfd_tc2_8k_30hz",
+    "day": "20260806",
+    "detector": "TC2",
+    "session": "vfd",
+    "condition": "run",
+    "duration": 81.21994749999845,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260806\\exact_archive\\vfd_tc2_8k_30hz"
+  },
+  {
+    "key": "20260806_vfd_tc2_8k_50hz",
+    "day": "20260806",
+    "detector": "TC2",
+    "session": "vfd",
+    "condition": "run",
+    "duration": 81.73309999999844,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260806\\exact_archive\\vfd_tc2_8k_50hz"
+  },
+  {
+    "key": "20260806_vfd_tc2_background",
+    "day": "20260806",
+    "detector": "TC2",
+    "session": "vfd",
+    "condition": "background",
+    "duration": 81.70900999999844,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260806\\exact_archive\\vfd_tc2_background"
+  },
+  {
+    "key": "20260806_vfd_tc2_vfd_stop",
+    "day": "20260806",
+    "detector": "TC2",
+    "session": "vfd",
+    "condition": "vfd_stop",
+    "duration": 88.48812249999831,
+    "cache": "C:\\Users\\17584\\Documents\\ALearning\\Project\\tools\\DataProcess\\experiments\\20260806\\exact_archive\\vfd_tc2_vfd_stop"
+  }
+]

@@ -1,0 +1,1658 @@
+[
+  {
+    "source": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115160810.847740-1.tdms",
+    "group": "5kv",
+    "qc": [
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115160810.847740-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6012731,
+        "nonfinite": 0,
+        "longest_equal_points": 19,
+        "longest_equal_us": 47.4999999999991,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115160810.847740-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6012731,
+        "nonfinite": 0,
+        "longest_equal_points": 18,
+        "longest_equal_us": 44.99999999999914,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115160810.847740-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6012731,
+        "nonfinite": 0,
+        "longest_equal_points": 18,
+        "longest_equal_us": 44.99999999999914,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115160810.847740-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6012731,
+        "nonfinite": 0,
+        "longest_equal_points": 22,
+        "longest_equal_us": 54.99999999999895,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115160810.847740-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6012731,
+        "nonfinite": 0,
+        "longest_equal_points": 16,
+        "longest_equal_us": 39.99999999999924,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115160810.847740-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6012731,
+        "nonfinite": 0,
+        "longest_equal_points": 18,
+        "longest_equal_us": 44.99999999999914,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115160810.847740-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6012731,
+        "nonfinite": 0,
+        "longest_equal_points": 20,
+        "longest_equal_us": 49.99999999999905,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115160810.847740-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6012731,
+        "nonfinite": 0,
+        "longest_equal_points": 5,
+        "longest_equal_us": 12.499999999999762,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115160810.847740-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6012731,
+        "nonfinite": 0,
+        "longest_equal_points": 18,
+        "longest_equal_us": 44.99999999999914,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115160810.847740-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6012731,
+        "nonfinite": 0,
+        "longest_equal_points": 17,
+        "longest_equal_us": 42.49999999999919,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115160810.847740-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6012731,
+        "nonfinite": 0,
+        "longest_equal_points": 14,
+        "longest_equal_us": 34.99999999999933,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115160810.847740-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6012731,
+        "nonfinite": 0,
+        "longest_equal_points": 18,
+        "longest_equal_us": 44.99999999999914,
+        "error": ""
+      }
+    ]
+  },
+  {
+    "source": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115161504.352144-1.tdms",
+    "group": "5kv",
+    "qc": [
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115161504.352144-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6048837,
+        "nonfinite": 0,
+        "longest_equal_points": 23,
+        "longest_equal_us": 57.499999999998906,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115161504.352144-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6048837,
+        "nonfinite": 0,
+        "longest_equal_points": 19,
+        "longest_equal_us": 47.4999999999991,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115161504.352144-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6048837,
+        "nonfinite": 0,
+        "longest_equal_points": 17,
+        "longest_equal_us": 42.49999999999919,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115161504.352144-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6048837,
+        "nonfinite": 0,
+        "longest_equal_points": 19,
+        "longest_equal_us": 47.4999999999991,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115161504.352144-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6048837,
+        "nonfinite": 0,
+        "longest_equal_points": 18,
+        "longest_equal_us": 44.99999999999914,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115161504.352144-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6048837,
+        "nonfinite": 0,
+        "longest_equal_points": 18,
+        "longest_equal_us": 44.99999999999914,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115161504.352144-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6048837,
+        "nonfinite": 0,
+        "longest_equal_points": 20,
+        "longest_equal_us": 49.99999999999905,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115161504.352144-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6048837,
+        "nonfinite": 0,
+        "longest_equal_points": 6,
+        "longest_equal_us": 14.999999999999714,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115161504.352144-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6048837,
+        "nonfinite": 0,
+        "longest_equal_points": 17,
+        "longest_equal_us": 42.49999999999919,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115161504.352144-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6048837,
+        "nonfinite": 0,
+        "longest_equal_points": 20,
+        "longest_equal_us": 49.99999999999905,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115161504.352144-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6048837,
+        "nonfinite": 0,
+        "longest_equal_points": 15,
+        "longest_equal_us": 37.49999999999928,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115161504.352144-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6048837,
+        "nonfinite": 0,
+        "longest_equal_points": 17,
+        "longest_equal_us": 42.49999999999919,
+        "error": ""
+      }
+    ]
+  },
+  {
+    "source": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115161908.192795-1.tdms",
+    "group": "5kv",
+    "qc": [
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115161908.192795-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6032810,
+        "nonfinite": 0,
+        "longest_equal_points": 22,
+        "longest_equal_us": 54.99999999999895,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115161908.192795-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6032810,
+        "nonfinite": 0,
+        "longest_equal_points": 19,
+        "longest_equal_us": 47.4999999999991,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115161908.192795-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6032810,
+        "nonfinite": 0,
+        "longest_equal_points": 17,
+        "longest_equal_us": 42.49999999999919,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115161908.192795-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6032810,
+        "nonfinite": 0,
+        "longest_equal_points": 18,
+        "longest_equal_us": 44.99999999999914,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115161908.192795-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6032810,
+        "nonfinite": 0,
+        "longest_equal_points": 18,
+        "longest_equal_us": 44.99999999999914,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115161908.192795-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6032810,
+        "nonfinite": 0,
+        "longest_equal_points": 18,
+        "longest_equal_us": 44.99999999999914,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115161908.192795-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6032810,
+        "nonfinite": 0,
+        "longest_equal_points": 21,
+        "longest_equal_us": 52.499999999999,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115161908.192795-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6032810,
+        "nonfinite": 0,
+        "longest_equal_points": 5,
+        "longest_equal_us": 12.499999999999762,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115161908.192795-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6032810,
+        "nonfinite": 0,
+        "longest_equal_points": 16,
+        "longest_equal_us": 39.99999999999924,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115161908.192795-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6032810,
+        "nonfinite": 0,
+        "longest_equal_points": 19,
+        "longest_equal_us": 47.4999999999991,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115161908.192795-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6032810,
+        "nonfinite": 0,
+        "longest_equal_points": 15,
+        "longest_equal_us": 37.49999999999928,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115161908.192795-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6032810,
+        "nonfinite": 0,
+        "longest_equal_points": 18,
+        "longest_equal_us": 44.99999999999914,
+        "error": ""
+      }
+    ]
+  },
+  {
+    "source": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115162411.437235-1.tdms",
+    "group": "5kv",
+    "qc": [
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115162411.437235-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6098111,
+        "nonfinite": 0,
+        "longest_equal_points": 18,
+        "longest_equal_us": 44.99999999999914,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115162411.437235-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6098111,
+        "nonfinite": 0,
+        "longest_equal_points": 17,
+        "longest_equal_us": 42.49999999999919,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115162411.437235-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6098111,
+        "nonfinite": 0,
+        "longest_equal_points": 17,
+        "longest_equal_us": 42.49999999999919,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115162411.437235-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6098111,
+        "nonfinite": 0,
+        "longest_equal_points": 19,
+        "longest_equal_us": 47.4999999999991,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115162411.437235-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6098111,
+        "nonfinite": 0,
+        "longest_equal_points": 18,
+        "longest_equal_us": 44.99999999999914,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115162411.437235-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6098111,
+        "nonfinite": 0,
+        "longest_equal_points": 18,
+        "longest_equal_us": 44.99999999999914,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115162411.437235-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6098111,
+        "nonfinite": 0,
+        "longest_equal_points": 19,
+        "longest_equal_us": 47.4999999999991,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115162411.437235-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6098111,
+        "nonfinite": 0,
+        "longest_equal_points": 5,
+        "longest_equal_us": 12.499999999999762,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115162411.437235-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6098111,
+        "nonfinite": 0,
+        "longest_equal_points": 19,
+        "longest_equal_us": 47.4999999999991,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115162411.437235-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6098111,
+        "nonfinite": 0,
+        "longest_equal_points": 18,
+        "longest_equal_us": 44.99999999999914,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115162411.437235-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6098111,
+        "nonfinite": 0,
+        "longest_equal_points": 14,
+        "longest_equal_us": 34.99999999999933,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115162411.437235-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6098111,
+        "nonfinite": 0,
+        "longest_equal_points": 20,
+        "longest_equal_us": 49.99999999999905,
+        "error": ""
+      }
+    ]
+  },
+  {
+    "source": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115162910.496664-1.tdms",
+    "group": "5kv",
+    "qc": [
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115162910.496664-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6033391,
+        "nonfinite": 0,
+        "longest_equal_points": 20,
+        "longest_equal_us": 49.99999999999905,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115162910.496664-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6033391,
+        "nonfinite": 0,
+        "longest_equal_points": 19,
+        "longest_equal_us": 47.4999999999991,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115162910.496664-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6033391,
+        "nonfinite": 0,
+        "longest_equal_points": 17,
+        "longest_equal_us": 42.49999999999919,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115162910.496664-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6033391,
+        "nonfinite": 0,
+        "longest_equal_points": 20,
+        "longest_equal_us": 49.99999999999905,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115162910.496664-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6033391,
+        "nonfinite": 0,
+        "longest_equal_points": 18,
+        "longest_equal_us": 44.99999999999914,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115162910.496664-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6033391,
+        "nonfinite": 0,
+        "longest_equal_points": 25,
+        "longest_equal_us": 62.499999999998806,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115162910.496664-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6033391,
+        "nonfinite": 0,
+        "longest_equal_points": 18,
+        "longest_equal_us": 44.99999999999914,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115162910.496664-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6033391,
+        "nonfinite": 0,
+        "longest_equal_points": 6,
+        "longest_equal_us": 14.999999999999714,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115162910.496664-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6033391,
+        "nonfinite": 0,
+        "longest_equal_points": 19,
+        "longest_equal_us": 47.4999999999991,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115162910.496664-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6033391,
+        "nonfinite": 0,
+        "longest_equal_points": 18,
+        "longest_equal_us": 44.99999999999914,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115162910.496664-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6033391,
+        "nonfinite": 0,
+        "longest_equal_points": 14,
+        "longest_equal_us": 34.99999999999933,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\20261115162910.496664-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6033391,
+        "nonfinite": 0,
+        "longest_equal_points": 19,
+        "longest_equal_us": 47.4999999999991,
+        "error": ""
+      }
+    ]
+  },
+  {
+    "source": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\屏蔽\\20261115174626.187287-1.tdms",
+    "group": "5kv_shield",
+    "qc": [
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\屏蔽\\20261115174626.187287-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6119591,
+        "nonfinite": 0,
+        "longest_equal_points": 21,
+        "longest_equal_us": 52.499999999999,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\屏蔽\\20261115174626.187287-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6119591,
+        "nonfinite": 0,
+        "longest_equal_points": 19,
+        "longest_equal_us": 47.4999999999991,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\屏蔽\\20261115174626.187287-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6119591,
+        "nonfinite": 0,
+        "longest_equal_points": 18,
+        "longest_equal_us": 44.99999999999914,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\屏蔽\\20261115174626.187287-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6119591,
+        "nonfinite": 0,
+        "longest_equal_points": 19,
+        "longest_equal_us": 47.4999999999991,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\屏蔽\\20261115174626.187287-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6119591,
+        "nonfinite": 0,
+        "longest_equal_points": 17,
+        "longest_equal_us": 42.49999999999919,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\屏蔽\\20261115174626.187287-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6119591,
+        "nonfinite": 0,
+        "longest_equal_points": 21,
+        "longest_equal_us": 52.499999999999,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\屏蔽\\20261115174626.187287-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6119591,
+        "nonfinite": 0,
+        "longest_equal_points": 20,
+        "longest_equal_us": 49.99999999999905,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\屏蔽\\20261115174626.187287-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6119591,
+        "nonfinite": 0,
+        "longest_equal_points": 5,
+        "longest_equal_us": 12.499999999999762,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\屏蔽\\20261115174626.187287-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6119591,
+        "nonfinite": 0,
+        "longest_equal_points": 17,
+        "longest_equal_us": 42.49999999999919,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\屏蔽\\20261115174626.187287-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6119591,
+        "nonfinite": 0,
+        "longest_equal_points": 20,
+        "longest_equal_us": 49.99999999999905,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\屏蔽\\20261115174626.187287-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6119591,
+        "nonfinite": 0,
+        "longest_equal_points": 13,
+        "longest_equal_us": 32.49999999999938,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\5kv\\屏蔽\\20261115174626.187287-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6119591,
+        "nonfinite": 0,
+        "longest_equal_points": 19,
+        "longest_equal_us": 47.4999999999991,
+        "error": ""
+      }
+    ]
+  },
+  {
+    "source": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109152013.125745-1.tdms",
+    "group": "blank",
+    "qc": [
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109152013.125745-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6230209,
+        "nonfinite": 0,
+        "longest_equal_points": 20,
+        "longest_equal_us": 49.99999999999905,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109152013.125745-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6230209,
+        "nonfinite": 0,
+        "longest_equal_points": 20,
+        "longest_equal_us": 49.99999999999905,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109152013.125745-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6230209,
+        "nonfinite": 0,
+        "longest_equal_points": 15,
+        "longest_equal_us": 37.49999999999928,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109152013.125745-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6230209,
+        "nonfinite": 0,
+        "longest_equal_points": 20,
+        "longest_equal_us": 49.99999999999905,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109152013.125745-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6230209,
+        "nonfinite": 0,
+        "longest_equal_points": 17,
+        "longest_equal_us": 42.49999999999919,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109152013.125745-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6230209,
+        "nonfinite": 0,
+        "longest_equal_points": 19,
+        "longest_equal_us": 47.4999999999991,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109152013.125745-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6230209,
+        "nonfinite": 0,
+        "longest_equal_points": 19,
+        "longest_equal_us": 47.4999999999991,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109152013.125745-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6230209,
+        "nonfinite": 0,
+        "longest_equal_points": 5,
+        "longest_equal_us": 12.499999999999762,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109152013.125745-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6230209,
+        "nonfinite": 0,
+        "longest_equal_points": 19,
+        "longest_equal_us": 47.4999999999991,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109152013.125745-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6230209,
+        "nonfinite": 0,
+        "longest_equal_points": 17,
+        "longest_equal_us": 42.49999999999919,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109152013.125745-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6230209,
+        "nonfinite": 0,
+        "longest_equal_points": 12,
+        "longest_equal_us": 29.999999999999428,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109152013.125745-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6230209,
+        "nonfinite": 0,
+        "longest_equal_points": 18,
+        "longest_equal_us": 44.99999999999914,
+        "error": ""
+      }
+    ]
+  },
+  {
+    "source": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109152527.118860-1.tdms",
+    "group": "blank",
+    "qc": [
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109152527.118860-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6396700,
+        "nonfinite": 0,
+        "longest_equal_points": 22,
+        "longest_equal_us": 54.99999999999895,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109152527.118860-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6396700,
+        "nonfinite": 0,
+        "longest_equal_points": 18,
+        "longest_equal_us": 44.99999999999914,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109152527.118860-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6396700,
+        "nonfinite": 0,
+        "longest_equal_points": 17,
+        "longest_equal_us": 42.49999999999919,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109152527.118860-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6396700,
+        "nonfinite": 0,
+        "longest_equal_points": 23,
+        "longest_equal_us": 57.499999999998906,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109152527.118860-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6396700,
+        "nonfinite": 0,
+        "longest_equal_points": 17,
+        "longest_equal_us": 42.49999999999919,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109152527.118860-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6396700,
+        "nonfinite": 0,
+        "longest_equal_points": 20,
+        "longest_equal_us": 49.99999999999905,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109152527.118860-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6396700,
+        "nonfinite": 0,
+        "longest_equal_points": 20,
+        "longest_equal_us": 49.99999999999905,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109152527.118860-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6396700,
+        "nonfinite": 0,
+        "longest_equal_points": 5,
+        "longest_equal_us": 12.499999999999762,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109152527.118860-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6396700,
+        "nonfinite": 0,
+        "longest_equal_points": 20,
+        "longest_equal_us": 49.99999999999905,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109152527.118860-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6396700,
+        "nonfinite": 0,
+        "longest_equal_points": 17,
+        "longest_equal_us": 42.49999999999919,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109152527.118860-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6396700,
+        "nonfinite": 0,
+        "longest_equal_points": 13,
+        "longest_equal_us": 32.49999999999938,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109152527.118860-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6396700,
+        "nonfinite": 0,
+        "longest_equal_points": 19,
+        "longest_equal_us": 47.4999999999991,
+        "error": ""
+      }
+    ]
+  },
+  {
+    "source": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109153048.476946-1.tdms",
+    "group": "blank",
+    "qc": [
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109153048.476946-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6656223,
+        "nonfinite": 0,
+        "longest_equal_points": 19,
+        "longest_equal_us": 47.4999999999991,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109153048.476946-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6656223,
+        "nonfinite": 0,
+        "longest_equal_points": 17,
+        "longest_equal_us": 42.49999999999919,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109153048.476946-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6656223,
+        "nonfinite": 0,
+        "longest_equal_points": 16,
+        "longest_equal_us": 39.99999999999924,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109153048.476946-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6656223,
+        "nonfinite": 0,
+        "longest_equal_points": 16,
+        "longest_equal_us": 39.99999999999924,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109153048.476946-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6656223,
+        "nonfinite": 0,
+        "longest_equal_points": 16,
+        "longest_equal_us": 39.99999999999924,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109153048.476946-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6656223,
+        "nonfinite": 0,
+        "longest_equal_points": 18,
+        "longest_equal_us": 44.99999999999914,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109153048.476946-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6656223,
+        "nonfinite": 0,
+        "longest_equal_points": 18,
+        "longest_equal_us": 44.99999999999914,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109153048.476946-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6656223,
+        "nonfinite": 0,
+        "longest_equal_points": 5,
+        "longest_equal_us": 12.499999999999762,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109153048.476946-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6656223,
+        "nonfinite": 0,
+        "longest_equal_points": 18,
+        "longest_equal_us": 44.99999999999914,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109153048.476946-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6656223,
+        "nonfinite": 0,
+        "longest_equal_points": 17,
+        "longest_equal_us": 42.49999999999919,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109153048.476946-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6656223,
+        "nonfinite": 0,
+        "longest_equal_points": 13,
+        "longest_equal_us": 32.49999999999938,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109153048.476946-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6656223,
+        "nonfinite": 0,
+        "longest_equal_points": 16,
+        "longest_equal_us": 39.99999999999924,
+        "error": ""
+      }
+    ]
+  },
+  {
+    "source": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109153502.470687-1.tdms",
+    "group": "blank",
+    "qc": [
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109153502.470687-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 5936629,
+        "nonfinite": 0,
+        "longest_equal_points": 20,
+        "longest_equal_us": 49.99999999999905,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109153502.470687-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 5936629,
+        "nonfinite": 0,
+        "longest_equal_points": 20,
+        "longest_equal_us": 49.99999999999905,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109153502.470687-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 5936629,
+        "nonfinite": 0,
+        "longest_equal_points": 16,
+        "longest_equal_us": 39.99999999999924,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109153502.470687-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 5936629,
+        "nonfinite": 0,
+        "longest_equal_points": 18,
+        "longest_equal_us": 44.99999999999914,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109153502.470687-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 5936629,
+        "nonfinite": 0,
+        "longest_equal_points": 15,
+        "longest_equal_us": 37.49999999999928,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109153502.470687-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 5936629,
+        "nonfinite": 0,
+        "longest_equal_points": 17,
+        "longest_equal_us": 42.49999999999919,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109153502.470687-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 5936629,
+        "nonfinite": 0,
+        "longest_equal_points": 15,
+        "longest_equal_us": 37.49999999999928,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109153502.470687-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 5936629,
+        "nonfinite": 0,
+        "longest_equal_points": 5,
+        "longest_equal_us": 12.499999999999762,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109153502.470687-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 5936629,
+        "nonfinite": 0,
+        "longest_equal_points": 20,
+        "longest_equal_us": 49.99999999999905,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109153502.470687-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 5936629,
+        "nonfinite": 0,
+        "longest_equal_points": 18,
+        "longest_equal_us": 44.99999999999914,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109153502.470687-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 5936629,
+        "nonfinite": 0,
+        "longest_equal_points": 12,
+        "longest_equal_us": 29.999999999999428,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109153502.470687-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 5936629,
+        "nonfinite": 0,
+        "longest_equal_points": 17,
+        "longest_equal_us": 42.49999999999919,
+        "error": ""
+      }
+    ]
+  },
+  {
+    "source": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109154006.101287-1.tdms",
+    "group": "blank",
+    "qc": [
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109154006.101287-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6604769,
+        "nonfinite": 0,
+        "longest_equal_points": 23,
+        "longest_equal_us": 57.499999999998906,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109154006.101287-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6604769,
+        "nonfinite": 0,
+        "longest_equal_points": 18,
+        "longest_equal_us": 44.99999999999914,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109154006.101287-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6604769,
+        "nonfinite": 0,
+        "longest_equal_points": 16,
+        "longest_equal_us": 39.99999999999924,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109154006.101287-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6604769,
+        "nonfinite": 0,
+        "longest_equal_points": 17,
+        "longest_equal_us": 42.49999999999919,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109154006.101287-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6604769,
+        "nonfinite": 0,
+        "longest_equal_points": 17,
+        "longest_equal_us": 42.49999999999919,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109154006.101287-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6604769,
+        "nonfinite": 0,
+        "longest_equal_points": 19,
+        "longest_equal_us": 47.4999999999991,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109154006.101287-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6604769,
+        "nonfinite": 0,
+        "longest_equal_points": 16,
+        "longest_equal_us": 39.99999999999924,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109154006.101287-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6604769,
+        "nonfinite": 0,
+        "longest_equal_points": 5,
+        "longest_equal_us": 12.499999999999762,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109154006.101287-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6604769,
+        "nonfinite": 0,
+        "longest_equal_points": 19,
+        "longest_equal_us": 47.4999999999991,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109154006.101287-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6604769,
+        "nonfinite": 0,
+        "longest_equal_points": 17,
+        "longest_equal_us": 42.49999999999919,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109154006.101287-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6604769,
+        "nonfinite": 0,
+        "longest_equal_points": 12,
+        "longest_equal_us": 29.999999999999428,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\20261109 先前确定的位置（中间）外侧\\空白背景\\20261109154006.101287-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 6604769,
+        "nonfinite": 0,
+        "longest_equal_points": 18,
+        "longest_equal_us": 44.99999999999914,
+        "error": ""
+      }
+    ]
+  },
+  {
+    "source": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\16kv\\20261115171918.335626-1.tdms",
+    "group": "positive",
+    "qc": [
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\16kv\\20261115171918.335626-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 5935378,
+        "nonfinite": 0,
+        "longest_equal_points": 22,
+        "longest_equal_us": 54.99999999999895,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\16kv\\20261115171918.335626-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 5935378,
+        "nonfinite": 0,
+        "longest_equal_points": 19,
+        "longest_equal_us": 47.4999999999991,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\16kv\\20261115171918.335626-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 5935378,
+        "nonfinite": 0,
+        "longest_equal_points": 17,
+        "longest_equal_us": 42.49999999999919,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\16kv\\20261115171918.335626-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod1/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 5935378,
+        "nonfinite": 0,
+        "longest_equal_points": 19,
+        "longest_equal_us": 47.4999999999991,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\16kv\\20261115171918.335626-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 5935378,
+        "nonfinite": 0,
+        "longest_equal_points": 18,
+        "longest_equal_us": 44.99999999999914,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\16kv\\20261115171918.335626-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 5935378,
+        "nonfinite": 0,
+        "longest_equal_points": 18,
+        "longest_equal_us": 44.99999999999914,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\16kv\\20261115171918.335626-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 5935378,
+        "nonfinite": 0,
+        "longest_equal_points": 21,
+        "longest_equal_us": 52.499999999999,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\16kv\\20261115171918.335626-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod2/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 5935378,
+        "nonfinite": 0,
+        "longest_equal_points": 5,
+        "longest_equal_us": 12.499999999999762,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\16kv\\20261115171918.335626-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai0",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 5935378,
+        "nonfinite": 0,
+        "longest_equal_points": 20,
+        "longest_equal_us": 49.99999999999905,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\16kv\\20261115171918.335626-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai1",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 5935378,
+        "nonfinite": 0,
+        "longest_equal_points": 19,
+        "longest_equal_us": 47.4999999999991,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\16kv\\20261115171918.335626-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai2",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 5935378,
+        "nonfinite": 0,
+        "longest_equal_points": 13,
+        "longest_equal_us": 32.49999999999938,
+        "error": ""
+      },
+      {
+        "file": "D:\\Lab\\raw\\水下信号探测\\水桶多通道测试数据\\TC2\\加盐TC2\\多通道\\16kv\\20261115171918.335626-1.tdms",
+        "channel": "cDAQ9188-1B5105DMod3/ai3",
+        "integrity_ok": true,
+        "time_compatible": true,
+        "samples": 5935378,
+        "nonfinite": 0,
+        "longest_equal_points": 19,
+        "longest_equal_us": 47.4999999999991,
+        "error": ""
+      }
+    ]
+  }
+]

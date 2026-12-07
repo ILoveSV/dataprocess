@@ -1,0 +1,17 @@
+﻿类别,字段或字段组,含义,来源与缺失处理
+文件身份,record_id/path/filename/bytes,一行一个本机文件路径；ID不是文件内容哈希,自动读取；不重命名原始文件
+文件身份,duplicate_candidate_paths/index_sha256,可能重复的多个路径,名称大小及TDMS索引相同；不等于波形全哈希核验
+时间,wf_start_time_raw/filename_datetime_naive/mtime_utc,分别为波形头时间/文件名时间/修改时间,分别保存；修改时间不用作采集时间
+采集,channel_count/samples/sample_rate_hz/interval_s/duration_s/unit,通道数/点数/采样率/间隔/时长/单位,TDMS头读取；CSV另记相对时间和非均匀间隔
+设备,detector/chassis/module/ai/channel_number_1based,TC身份与真实采集输入编号,机箱匹配；不把源表CH1当阵列CH1
+接线,physical_sensor_id/physical_input_map,物理芯片与采集输入映射,待用户提供并注明生效日期
+采集设置,gain/input_range/coupling/grounding,外部增益/输入量程/耦合/接地,通用字段未知则为空；文件头原有设置另在properties保留
+工况,family/condition/condition_label,实验类型/规范化状态/原目录标签,已有元数据或目录；无法确定状态保留UNRESOLVED
+激励,output_nominal_hz/carrier_nominal_khz/voltage_nominal_kv/current_set_ma,频率/载波/高压/电流设定,名义值与实测值分开；不从波形识别结果反填
+布置,distance_nominal_m/distance_reference/bearing_nominal/orientation_nominal/medium_nominal,距离/测距端点/方位/朝向/介质,目录名或旧记录；距离冲突留待确认
+操作,nominal_commands_s/nominal_sequence/nominal_half_period_s,名义开关时间或顺序或半周期,旧操作记录；手动时间不是同步真值
+操作,actual_switch_times_s,实际同步开关时刻,没有独立记录则为空
+重复结构,measurement_session_id/repeat_id/run_id/repeat_unit_status,独立采集与重复轮次,5月分卷已标明；不按文件数量伪造重复次数
+环境,temperature_c/conductivity_value/conductivity_unit,环境与介质实测参数,未逐次记录则为空；不能把目标电导率当实测
+溯源,label_source/inherited_label_catalog/sidecar_logs/properties,标签出处/旧目录/日志/原始仪器属性,保留证据来源和原值
+质量,metadata_status/raw_waveform_health,元数据是否可读与是否做波形检查,本次只读头；不把元数据读取成功等同信号正常

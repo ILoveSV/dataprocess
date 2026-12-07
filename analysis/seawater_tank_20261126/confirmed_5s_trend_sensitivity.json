@@ -1,0 +1,152 @@
+[
+  {
+    "file": "TC2 1.15m β0",
+    "feature": "CH8 mean (uV)",
+    "degree": 1,
+    "train": 1893.5492206763552,
+    "test": 214.3697887148751,
+    "signs": 7,
+    "n": 7,
+    "held_p": 0.0078125
+  },
+  {
+    "file": "TC2 1.15m β0",
+    "feature": "CH8 mean (uV)",
+    "degree": 2,
+    "train": 1733.1555992571866,
+    "test": 547.2187156490429,
+    "signs": 5,
+    "n": 7,
+    "held_p": 0.09375
+  },
+  {
+    "file": "TC2 1.15m β0",
+    "feature": "CH8 mean (uV)",
+    "degree": 3,
+    "train": 1712.6321317964957,
+    "test": 356.19438634583577,
+    "signs": 4,
+    "n": 7,
+    "held_p": 0.09375
+  },
+  {
+    "file": "TC2 1.15m β45",
+    "feature": "CH8 mean (uV)",
+    "degree": 1,
+    "train": 6655.04758846105,
+    "test": -85.72841700751977,
+    "signs": 3,
+    "n": 7,
+    "held_p": 0.6953125
+  },
+  {
+    "file": "TC2 1.15m β45",
+    "feature": "CH8 mean (uV)",
+    "degree": 2,
+    "train": 5593.264757023407,
+    "test": 313.94447979050705,
+    "signs": 4,
+    "n": 7,
+    "held_p": 0.3828125
+  },
+  {
+    "file": "TC2 1.15m β45",
+    "feature": "CH8 mean (uV)",
+    "degree": 3,
+    "train": 10677.301869479155,
+    "test": -923.4709822685994,
+    "signs": 4,
+    "n": 7,
+    "held_p": 0.703125
+  },
+  {
+    "file": "TC2 1.15m β90",
+    "feature": "CH8 mean (uV)",
+    "degree": 1,
+    "train": 347.7355826864693,
+    "test": 80.0549633783247,
+    "signs": 6,
+    "n": 7,
+    "held_p": 0.0703125
+  },
+  {
+    "file": "TC2 1.15m β90",
+    "feature": "CH8 mean (uV)",
+    "degree": 2,
+    "train": 434.0597467474655,
+    "test": -107.85324341065538,
+    "signs": 2,
+    "n": 7,
+    "held_p": 0.703125
+  },
+  {
+    "file": "TC2 1.15m β90",
+    "feature": "CH8 mean (uV)",
+    "degree": 3,
+    "train": 1239.826514836733,
+    "test": -792.5418800516934,
+    "signs": 2,
+    "n": 7,
+    "held_p": 0.734375
+  },
+  {
+    "file": "SMU 0.1m 单通道-空白",
+    "feature": "current (pA)",
+    "degree": 1,
+    "train": 0.697733980371355,
+    "test": -0.6197683016347283,
+    "signs": 3,
+    "n": 6,
+    "held_p": 0.890625
+  },
+  {
+    "file": "SMU 0.1m 单通道-空白",
+    "feature": "current (pA)",
+    "degree": 2,
+    "train": 4.571090328477289,
+    "test": -1.499775312269316,
+    "signs": 2,
+    "n": 6,
+    "held_p": 0.921875
+  },
+  {
+    "file": "SMU 0.1m 单通道-空白",
+    "feature": "current (pA)",
+    "degree": 3,
+    "train": 12.46241459244357,
+    "test": 3.131236662330572,
+    "signs": 2,
+    "n": 6,
+    "held_p": 0.390625
+  },
+  {
+    "file": "SMU 0.1m 单通道",
+    "feature": "current (pA)",
+    "degree": 1,
+    "train": 1.2930088223717853,
+    "test": 1.393136536103631,
+    "signs": 4,
+    "n": 6,
+    "held_p": 0.140625
+  },
+  {
+    "file": "SMU 0.1m 单通道",
+    "feature": "current (pA)",
+    "degree": 2,
+    "train": 1.3113361539272879,
+    "test": 1.4007731761037379,
+    "signs": 4,
+    "n": 6,
+    "held_p": 0.15625
+  },
+  {
+    "file": "SMU 0.1m 单通道",
+    "feature": "current (pA)",
+    "degree": 3,
+    "train": 18.63052240279405,
+    "test": 3.7414891836320003,
+    "signs": 4,
+    "n": 6,
+    "held_p": 0.34375
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "window_s": 0.1,
+  "initial_reference_s": 1,
+  "threshold_on": 6.83579173149967,
+  "threshold_off": 2.6145347065012676,
+  "consecutive_windows": 2,
+  "threshold_source": "12 historical tank blanks, first 10 seconds",
+  "status": "historical exploratory causal replay; not physical switch ground truth; not online deployment"
+}

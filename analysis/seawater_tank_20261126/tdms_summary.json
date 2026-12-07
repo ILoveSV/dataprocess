@@ -1,0 +1,132 @@
+[
+  {
+    "tag": "20261126155927",
+    "label": "β0-1.15m",
+    "device": "TC2",
+    "blank": false,
+    "distance": 1.15,
+    "duration": 149.3073725,
+    "available": 12,
+    "paired_blank": "20261126163554"
+  },
+  {
+    "tag": "20261126160736",
+    "label": "β45",
+    "device": "TC2",
+    "blank": false,
+    "distance": 1.15,
+    "duration": 148.258095,
+    "available": 12,
+    "paired_blank": "20261126163449"
+  },
+  {
+    "tag": "20261126160926",
+    "label": "1.1M 24v β-0",
+    "device": "TC1",
+    "blank": false,
+    "distance": 1.1,
+    "duration": 147.4095375,
+    "available": 12,
+    "paired_blank": "20261126163824"
+  },
+  {
+    "tag": "20261126161237",
+    "label": "1.1M 24v β-45",
+    "device": "TC1",
+    "blank": false,
+    "distance": 1.1,
+    "duration": 137.4580075,
+    "available": 12,
+    "paired_blank": "20261126163618"
+  },
+  {
+    "tag": "20261126161243",
+    "label": "β90",
+    "device": "TC2",
+    "blank": false,
+    "distance": 1.15,
+    "duration": 147.420745,
+    "available": 12,
+    "paired_blank": "20261126163347"
+  },
+  {
+    "tag": "20261126161555",
+    "label": "1.1M 24v β-90",
+    "device": "TC1",
+    "blank": false,
+    "distance": 1.1,
+    "duration": 154.89264,
+    "available": 12,
+    "paired_blank": "20261126163929"
+  },
+  {
+    "tag": "20261126162005",
+    "label": "0.1m 24V β-0",
+    "device": "TC1",
+    "blank": false,
+    "distance": 0.1,
+    "duration": 81.2323025,
+    "available": 12,
+    "paired_blank": null
+  },
+  {
+    "tag": "20261126163347",
+    "label": "β90",
+    "device": "TC2",
+    "blank": true,
+    "distance": 1.15,
+    "duration": 15.29737,
+    "available": 12,
+    "paired_blank": null
+  },
+  {
+    "tag": "20261126163449",
+    "label": "β45",
+    "device": "TC2",
+    "blank": true,
+    "distance": 1.15,
+    "duration": 14.92782,
+    "available": 12,
+    "paired_blank": null
+  },
+  {
+    "tag": "20261126163554",
+    "label": "β0-1.15m",
+    "device": "TC2",
+    "blank": true,
+    "distance": 1.15,
+    "duration": 15.004425,
+    "available": 12,
+    "paired_blank": null
+  },
+  {
+    "tag": "20261126163618",
+    "label": "1.1M 24v β-45",
+    "device": "TC1",
+    "blank": true,
+    "distance": 1.1,
+    "duration": 39.51799,
+    "available": 12,
+    "paired_blank": null
+  },
+  {
+    "tag": "20261126163824",
+    "label": "1.1M 24v β-0",
+    "device": "TC1",
+    "blank": true,
+    "distance": 1.1,
+    "duration": 20.99356,
+    "available": 12,
+    "paired_blank": null
+  },
+  {
+    "tag": "20261126163929",
+    "label": "1.1M 24v β-90",
+    "device": "TC1",
+    "blank": true,
+    "distance": 1.1,
+    "duration": 26.6421025,
+    "available": 12,
+    "paired_blank": null
+  }
+]

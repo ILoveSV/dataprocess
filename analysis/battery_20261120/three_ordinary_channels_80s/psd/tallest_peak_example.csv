@@ -1,0 +1,2 @@
+﻿source,channel,start_s,end_s,welch_windows,median_fundamental_hz,fundamental_psd_peak_hz,strongest_psd_peak_hz,nearest_harmonic_order,strongest_over_fundamental_db
+D:\Lab\raw\海试样件\403测试-距离1.63m\TC2\空白背景\20261124163436.706280-1.tdms,5,0,15,29,8119.685822304151,8120,56837,7,0.5770104733407777

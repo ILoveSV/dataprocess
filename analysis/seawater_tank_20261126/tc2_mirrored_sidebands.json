@@ -1,0 +1,140 @@
+[
+  {
+    "tag": "20261126155927",
+    "angle": 0,
+    "ch": 1,
+    "blank": false,
+    "order": 7,
+    "searched_offset_hz": [
+      1550,
+      2350
+    ],
+    "upper_frequency_range_hz": [
+      42190,
+      42489
+    ],
+    "upper_frequency_first_last_hz": [
+      42472.0,
+      42205.0
+    ],
+    "upper_rms_uv": 55.95592110432294,
+    "lower_rms_uv": 34.09083826511643,
+    "symmetry_median_hz": 0.8668298194388626,
+    "symmetry_p95_hz": 3.991204641695367
+  },
+  {
+    "tag": "20261126163554",
+    "angle": 0,
+    "ch": 1,
+    "blank": true,
+    "order": 7,
+    "searched_offset_hz": [
+      420,
+      800
+    ],
+    "upper_frequency_range_hz": [
+      41194,
+      41229
+    ],
+    "upper_frequency_first_last_hz": [
+      41201.0,
+      41210.0
+    ],
+    "upper_rms_uv": 33.70533085999571,
+    "lower_rms_uv": 55.35449930983167,
+    "symmetry_median_hz": 1.158076995256124,
+    "symmetry_p95_hz": 2.682260374548059
+  },
+  {
+    "tag": "20261126155927",
+    "angle": 0,
+    "ch": 2,
+    "blank": false,
+    "order": 6,
+    "searched_offset_hz": [
+      1100,
+      1670
+    ],
+    "upper_frequency_range_hz": [
+      42004,
+      42356
+    ],
+    "upper_frequency_first_last_hz": [
+      42014.0,
+      42325.0
+    ],
+    "upper_rms_uv": 23.07119778274385,
+    "lower_rms_uv": 32.994659619018144,
+    "symmetry_median_hz": 1.0311476957431296,
+    "symmetry_p95_hz": 4.734640649304492
+  },
+  {
+    "tag": "20261126163554",
+    "angle": 0,
+    "ch": 2,
+    "blank": true,
+    "order": 6,
+    "searched_offset_hz": [
+      2600,
+      3240
+    ],
+    "upper_frequency_range_hz": [
+      43965,
+      44027
+    ],
+    "upper_frequency_first_last_hz": [
+      44010.0,
+      44000.0
+    ],
+    "upper_rms_uv": 53.09910387420584,
+    "lower_rms_uv": 30.092377494047515,
+    "symmetry_median_hz": 2.0743187035695883,
+    "symmetry_p95_hz": 4.5632692011029565
+  },
+  {
+    "tag": "20261126161243",
+    "angle": 90,
+    "ch": 5,
+    "blank": false,
+    "order": 5,
+    "searched_offset_hz": [
+      450,
+      950
+    ],
+    "upper_frequency_range_hz": [
+      42195,
+      42365
+    ],
+    "upper_frequency_first_last_hz": [
+      42344.0,
+      42208.0
+    ],
+    "upper_rms_uv": 42.53903017937066,
+    "lower_rms_uv": 32.77673413602712,
+    "symmetry_median_hz": 0.8012989388371352,
+    "symmetry_p95_hz": 4.344302601794331
+  },
+  {
+    "tag": "20261126163347",
+    "angle": 90,
+    "ch": 5,
+    "blank": true,
+    "order": 5,
+    "searched_offset_hz": [
+      500,
+      1020
+    ],
+    "upper_frequency_range_hz": [
+      42457,
+      42507
+    ],
+    "upper_frequency_first_last_hz": [
+      42459.0,
+      42486.0
+    ],
+    "upper_rms_uv": 31.913792680150067,
+    "lower_rms_uv": 42.255644601450015,
+    "symmetry_median_hz": 0.7001218332006829,
+    "symmetry_p95_hz": 3.522802362671791
+  }
+]
