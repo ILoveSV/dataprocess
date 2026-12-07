@@ -79,6 +79,19 @@ build/
 # Local dependencies, temporary outputs, and full relocation manifests.
 /local/
 /.agents/
+/tmp/
+/output/
+/otherprompts/*.zip
+
+# Generated test/report render artifacts in signal_processor_app (keep test_data and reports).
+/signal_processor_app/test_*_output/
+/signal_processor_app/tab8_report_output/
+/signal_processor_app/report_images/
+/signal_processor_app/test_reports/
+/signal_processor_app/test_gui_report/
+/signal_processor_app/test_bg_subtraction/
+/signal_processor_app/test_report_full/
+/signal_processor_app/test_report_two/
 
 # Historical material copies are indexed, not uploaded twice.
 /archive/material_snapshot_20260927/*
