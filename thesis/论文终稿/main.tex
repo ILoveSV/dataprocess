@@ -7,6 +7,7 @@
 \usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
 \usepackage{caption}
+\usepackage{placeins}
 \captionsetup{labelsep=quad,font=small}
 \IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont{Noto Serif CJK SC}[AutoFakeBold=1.5]}{\setCJKmainfont{SimSun}[AutoFakeBold=1.5]}
 \IfFontExistsTF{Noto Sans CJK SC}{\setCJKsansfont{Noto Sans CJK SC}}{\setCJKsansfont{SimHei}}
@@ -153,7 +154,7 @@ Helmholtz 早在 1853 年就指出，由体导体外部的电位分布不能唯�
 \section{关键科学问题与研究内容}
 \subsection{关键科学问题}
 
-本文围绕电荷源、观测映射和响应判别三个相互衔接的问题展开。源端问题关注具有代表性的水下电学过程能够用哪些电荷量、空间结构及时间变化来表征，以及这些特征如何在可控条件下复现。源的选择依据物理代表性、观测关联性与重复构造的可行性，阴极保护作为电化学源的一个研究实例。
+本文围绕电荷源、观测映射和响应判别三个相互衔接的问题展开。源端问题关注具有代表性的水下电学过程能够用哪些电荷量、空间结构及时间变化来表征，以及这些特征如何在可控条件下复现。源的选择依据物理代表性、观测关联性与重复构造的可行性，采用外加电流阴极保护回路表征艇体界面激励。
 
 观测映射问题关注源特征如何在介质和边界作用下表现为接收端的电荷响应，并进一步形成差分电压记录。研究需要区分源参数变化、空间条件变化和接收响应变化的作用，明确理论量与实验量之间的联系。在本文的模型中，第 $k$ 个敏感单元的感应电荷与源的关系为
 \begin{equation}
@@ -225,7 +226,7 @@ y_k(t)=h_k(t)*Q_k(t)+n_k(t),
 %======================================================================
 \chapter{水下电荷源模型与源—接收传递关系}
 
-本章建立从艇体电学源到阵列感应电荷的理论模型。模型按尺度分为四层（图\ref{fig:layers}）：界面层描述电荷在金属—海水界面上的形成，艇体层给出表面电流分布，介质层把源映射为接收位置的水体电位，接收层把水体电位转换为敏感单元上的感应电荷，再经待标定的读出传递形成输出。各层之间只通过明确的物理量衔接，下一层不需要上一层的内部细节。
+本章建立从水下电学激励到接收电荷的理论模型（图\ref{fig:layers}）。先根据电荷弛豫和电准静态条件建立水体电位方程，再将外加电流边界与水体内的分布式电流写成源项。介质传播模型据此计算电位和电场，接收模型再将外部场量与电极感应电荷联系起来。
 
 \begin{figure}[htbp]
 \centering
@@ -233,13 +234,13 @@ y_k(t)=h_k(t)*Q_k(t)+n_k(t),
   lay/.style={draw,rounded corners=2pt,align=left,text width=3.1cm,minimum height=1.55cm,fill=gray!6},
   q/.style={font=\footnotesize,align=center,text width=2.0cm},
   arr/.style={-{Stealth[length=2mm]},thick}]
-\node[lay] (L1) {\textbf{L1 界面}\\nm 级双电层\\PNP / Butler--Volmer};
-\node[lay,right=2.4cm of L1] (L2) {\textbf{L2 艇体源}\\10--100\,m\\二次电流分布};
-\node[lay,below=1.6cm of L2] (L3) {\textbf{L3 海洋介质}\\源—阵列距离\\分层 Green 函数};
-\node[lay,left=2.4cm of L3] (L4) {\textbf{L4 接收}\\mm--cm\\介质耦合 + 黑箱 $h_k$};
-\draw[arr] (L1)--node[q,above]{极化边界\\$j_n(\eta)$}(L2);
-\draw[arr] (L2)--node[q,right,text width=2.6cm]{表面电流 $J_n$\\多极矩 $I_0,\bm p,\ldots$}(L3);
-\draw[arr] (L3)--node[q,above]{水体电位\\$\bar\varphi_{w,k}$}(L4);
+\node[lay] (L1) {\textbf{界面激励}\\外加电流\\轴系调制};
+\node[lay,right=2.4cm of L1] (L2) {\textbf{统一源项}\\界面通量\\水体内的体源};
+\node[lay,below=1.6cm of L2] (L3) {\textbf{介质传播}\\水体及其边界\\电位和电场};
+\node[lay,left=2.4cm of L3] (L4) {\textbf{接收}\\电极感应电荷\\读出响应 $h_k$};
+\draw[arr] (L1)--node[q,above]{注入与回流\\$j_\Gamma$}(L2);
+\draw[arr] (L2)--node[q,right,text width=2.6cm]{界面通量与体源}(L3);
+\draw[arr] (L3)--node[q,above]{外部场量}(L4);
 \node[below=0.25cm of L4,font=\footnotesize] {输出：$Q_k\ \to\ y_k,\ \Delta V_{ij}$};
 \end{tikzpicture}
 \caption{水下电荷源—接收模型的分层结构}
@@ -282,94 +283,104 @@ y_k(t)=h_k(t)*Q_k(t)+n_k(t),
 
 式\eqref{eq:eqs}中位移电流项的相对大小由幅值比 $\omega\varepsilon/\sigma=\omega\tau$ 决定。按上述海水参数估算，外加激励频率为 $100\,\mathrm{kHz}$ 时，该比值约为 $1.1\times10^{-4}$，水体电流主要由传导分量组成。图\ref{fig:eqs}同时给出了趋肤深度随频率的变化，供判断同一工况下磁感应能否忽略。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{figs/fig2_eqs.pdf}
 \caption{海水与淡水的（a）趋肤深度和（b）位移电流与传导电流的幅值比}
 \label{fig:eqs}
 \end{figure}
 
+\FloatBarrier
 \subsection{电流源与等效电荷源}
 
-在 $\sigma$、$\varepsilon$ 均匀的参考介质中，将式\eqref{eq:eqs}改写为泊松方程的形式，可用等效电荷密度 $\rho_{\mathrm{eq}}=\varepsilon s/(\sigma+\jj\omega\varepsilon)$ 表示给定电流源产生的电位。对注入电流为 $I$ 的点源，若 $\omega\tau\ll1$，这一换算给出的等效源电荷为
+在均匀参考海水中，$\sigma$ 和 $\varepsilon$ 均为空间常数，式\eqref{eq:eqs}与该介质中的等效泊松方程可分别写成\cite{haus1989}
+\[
+-\nabla^2\varphi=\frac{s}{\sigma+\jj\omega\varepsilon},
+\qquad
+-\nabla^2\varphi=\frac{\rho_{\mathrm{eq}}}{\varepsilon}.
+\]
+比较两式右端，得到电流源密度 $s$ 对应的等效电荷密度
 \begin{equation}
-Q_s\approx\tau I.
+\rho_{\mathrm{eq}}=\frac{\varepsilon}{\sigma+\jj\omega\varepsilon}\,s.
+\label{eq:rhoeq}
+\end{equation}
+在相同的电位边界条件和参考电位下，换算前后的电位分布相同。$\rho_{\mathrm{eq}}$ 是据此定义的泊松方程源项，实际的电极储荷与电双层电荷由界面状态决定。
+
+对注入电流为 $I$ 的点源，将式\eqref{eq:rhoeq}中的等效电荷密度对源区积分，得到
+\begin{equation}
+Q_s=\frac{\varepsilon I}{\sigma+\jj\omega\varepsilon}
+\approx\tau I\qquad(\omega\tau\ll1).
 \label{eq:QtauI}
 \end{equation}
+按式\eqref{eq:tau}所用的海水参数，低频下每安培注入电流对应约 $177\,\mathrm{pC}$ 的等效源电荷。对实际激励，求解电位还需知道电流从哪里注入、从哪里回流，以及水体内是否存在分布式激励。这些条件共同确定电位方程的源项和边界条件。
 
-在均匀无界参考介质中，取无穷远处电位为零，式\eqref{eq:eqs}的解可写为
+\section{物理激励与统一源项模型}
+
+电位方程中的源项由两类激励给出。外加电流阴极保护及其轴系调制通过电极向海水注入和回收电流，运动感应和电导率扰动则在水体内形成分布式电流。前者给出界面通量，后者通过电流的散度和法向分量进入边值问题。
+
+\subsection{界面电流与轴系调制}
+
+外加电流阴极保护（ICCP）回路由辅助阳极向海水注入电流，受保护的金属表面提供回流，电源经金属回路维持两端的电流\cite{o11}。令 $\Gamma_a$、$\Gamma_c$ 分别为注入面和回流面，$j_\Gamma$ 为向水体注入为正的界面电流密度。对闭合回路，若注入电流为 $I$，则
 \begin{equation}
-\varphi(\bm r)=\int_V G(\bm r,\bm r')\,s(\bm r')\,\dd V',\qquad
-G=\frac{1}{4\pi(\sigma+\jj\omega\varepsilon)\,|\bm r-\bm r'|}.
-\label{eq:G0}
+\int_{\Gamma_a}j_\Gamma\,\dd S=I,\qquad
+\int_{\Gamma_c}j_\Gamma\,\dd S=-I.
+\label{eq:electrode-balance}
 \end{equation}
+这些积分约束给出回路电流，界面上的空间分布还取决于电极位置、有效面积和回流路径。计算中若已给定注入与回流的归一化面分布 $g_a$ 和 $g_c$，可取 $j_\Gamma=I(g_a-g_c)$，其中两分布各自在对应电极面上的积分均为 1。受控电极实验中，电源施加的电流也可由同一边界形式表示。
 
-\section{艇体电学源的分层建模}
-\subsection{界面反应与极化边界}
-
-金属—海水界面上第 $i$ 种离子的浓度 $c_i$ 由 Nernst--Planck 方程与 Poisson 方程联立描述\cite{newman2004}：
+轴系转动使轴承接触电阻随转角变化，原有回路电流因而出现轴频分量\cite{o14,o33}。取恒压 $U$ 驱动下的小幅变化为例，设回路等效电阻为 $R(t)=R_0+\Delta R\cos\Omega t$，其中 $\Omega$ 为轴频角频率。对 $I(t)=U/R(t)$ 作一阶展开，得
 \begin{equation}
-\frac{\partial c_i}{\partial t}=\nabla\cdot\Big[D_i\Big(\nabla c_i+\frac{z_iF}{RT}c_i\nabla\varphi\Big)\Big]-\bm u\cdot\nabla c_i,\qquad
-\nabla\cdot(\varepsilon\nabla\varphi)=-F\sum_i z_ic_i,
-\label{eq:pnp}
-\end{equation}
-式中 $D_i$、$z_i$ 分别为扩散系数与电荷数，$F$ 为法拉第常数，$\bm u$ 为流速。平衡时通量为零，离子服从 Boltzmann 分布
-\begin{equation}
-c_i=c_i^\infty\exp\!\Big(-\frac{z_iF\varphi}{RT}\Big),
-\label{eq:boltz}
-\end{equation}
-界面电势扰动的特征衰减长度可由式\eqref{eq:debye}估计。界面区的厚度为纳米级，与艇体尺度相差约十个数量级，不需要与介质电流场联立求解。它对外的作用可以概括为电流密度 $j_n$ 与过电位 $\eta$ 之间的关系，常用 Butler--Volmer 方程描述：
-\begin{equation}
-j_n=j_0\Big[\exp\Big(\frac{\alpha_aF\eta}{RT}\Big)-\exp\Big(-\frac{\alpha_cF\eta}{RT}\Big)\Big]
-\approx\frac{\eta}{R_p}\quad(|\eta|\ll RT/F),
-\label{eq:bv}
-\end{equation}
-式中 $j_0$ 为交换电流密度，$\alpha_a$、$\alpha_c$ 为传递系数，$R_p$ 为线性极化电阻（$\Omega\cdot$m$^2$）。双电层同时储存界面电荷 $q_{dl}=C_{dl}\eta$，所以在交变激励下，界面表现为极化电阻与双电层电容的并联。
-
-\subsection{艇体二次电流分布与阴极保护算例}
-
-在艇体尺度上，水体中 $\nabla\cdot(\sigma\nabla\varphi)=0$，金属表面采用由式\eqref{eq:bv}给出的非线性边界：
-\begin{equation}
--\sigma\frac{\partial\varphi}{\partial n}=j_n(\eta),\qquad \eta=V_m-\varphi-E_{eq},
-\label{eq:bc}
-\end{equation}
-式中 $V_m$ 为金属电位，$E_{eq}$ 为平衡电位。由此得到的是电化学工程中的二次电流分布\cite{newman2004}。界面极化对分布的影响由 Wagner 数
-\begin{equation}
-W\!a=\frac{\sigma R_p}{\ell}
-\label{eq:wagner}
-\end{equation}
-衡量，其中 $\ell$ 为几何特征长度。$W\!a\gg1$ 时界面极化主导，电流分布趋于均匀；$W\!a\ll1$ 时分布主要由几何决定（一次电流分布）。
-
-外加电流阴极保护（ICCP）是这一层的一个代表性工况：辅助阳极给定输出电流，艇体与螺旋桨表面按式\eqref{eq:bc}分配阴极电流，控制器调整输出以维持参比电位\cite{o11,o18,o24}。腐蚀电偶、牺牲阳极和杂散电流可以用同样的方程表示，区别只在于边界上的电位约束与电流约束。本层的输出是艇体表面的法向电流密度 $J_n(\bm r,t)$，它对应的界面电荷密度为 $\tau J_n$。
-
-\subsection{轴系调制、运动感应与设备源的源项表示}
-
-时变源可统一写入式\eqref{eq:eqs}的源项：
-\begin{equation}
-\bm J_s=\bm J_{\mathrm{ec}}(\bm r,t)+\sigma\,\bm u\times\bm B_0+\bm J_{\mathrm{eq}}(\bm r,t),
-\label{eq:Js}
-\end{equation}
-第一项为电化学源（腐蚀、ICCP），第二项为水体以速度 $\bm u$ 在地磁场 $\bm B_0$ 中运动产生的感应源，第三项为船载设备的杂散电流。轴系转动周期性地改变螺旋桨与轴承的接触电阻，使电化学源的偶极矩受到调制\cite{o14}：
-\begin{equation}
-\bm p(t)=\bm p_0\big[1+m\cos(\Omega t+\theta)\big],
+I(t)\approx I_{\mathrm{dc}}(1-m\cos\Omega t),\qquad
+I_{\mathrm{dc}}=\frac{U}{R_0},\qquad m=\frac{\Delta R}{R_0}\ll1.
 \label{eq:mod}
 \end{equation}
-式中 $m$ 为调制深度，$\Omega$ 为轴频角频率。式\eqref{eq:Js}表明，目标源、水流运动与设备耦合都是同一方程中的源项，经同一 Green 函数到达接收位置。因此，流动相关的响应不能先按流体问题算出、再从电学结果中简单扣除，归因需要在同一传递关系下进行（第5章）。
+若扰动前后注入和回流的空间分布可视为固定，则用 $I(t)$ 代替式\eqref{eq:electrode-balance}中的 $I$，可将轴频分量并入同一回路的界面通量。此时注入与回流同步调制，仍满足逐时刻的电流平衡。
 
-\subsection{多极展开与等效源判据}
+\subsection{运动感应与电导率扰动}
 
-当观测距离 $R$ 大于源尺度时，将式\eqref{eq:G0}按 $\bm r'/R$ 展开，得到
+海水以速度 $\bm u$ 穿过背景磁场 $\bm B_0$ 时，洛伦兹力驱动离子运动，在传导电流中引入运动感应分量\cite{xu2018wake}。在背景电导率为 $\sigma_0$ 的参考水体中，忽略感应磁场对运动电流的反馈，广义欧姆定律给出的运动电流项为
 \begin{equation}
-\varphi(\bm r)=\frac{1}{4\pi\sigma}\Big[\frac{I_0}{R}+\frac{\bm p\cdot\hat{\bm R}}{R^2}+\frac{1}{2}\sum_{a,b}\frac{\mathsf Q_{ab}\hat R_a\hat R_b}{R^3}+\cdots\Big],
-\label{eq:multi}
+\bm J_{\mathrm{mot}}=\sigma_0(\bm u\times\bm B_0),\qquad
+s_{\mathrm{mot}}=-\nabla\cdot\bm J_{\mathrm{mot}} .
+\label{eq:motion-source}
 \end{equation}
+当 $\sigma_0$ 和 $\bm B_0$ 在空间中均匀时，由向量散度恒等式可得 $s_{\mathrm{mot}}=-\sigma_0\bm B_0\cdot(\nabla\times\bm u)$。因此，此时体源由涡量在背景磁场方向上的分量决定。运动电流在水域边界的法向分量则随通量条件一并处理。
+
+若水体已有背景电场 $\bm E_b$，电导率的局部变化也会改变传导电流。令 $\sigma=\sigma_0+\Delta\sigma$、$\bm E=\bm E_b+\Delta\bm E$，在静止背景附近作一阶展开，介电常数保持固定，并略去扰动量的乘积。扣除背景电流后，$\sigma_0\Delta\bm E$ 由扰动电位求解，其余体积激励合并为
 \begin{equation}
-I_0=\int_V s\,\dd V,\qquad \bm p=\int_V \bm r' s\,\dd V,\qquad \mathsf Q_{ab}=\int_V(3r'_ar'_b-r'^2\delta_{ab})\,s\,\dd V.
+\bm J_v=\sigma_0(\bm u\times\bm B_0)+\Delta\sigma\,\bm E_b .
+\label{eq:Js}
 \end{equation}
-对于闭合回路，$I_0=0$，电流偶极矩 $\bm p$（A$\cdot$m）是腐蚀电偶与 ICCP 的主项\cite{jackson1999}。“潜艇电荷分布的典型结构”在数学上就是这一组低阶矩及其时间变化。据此给出本文的等效判据：\textbf{若实验源与目标源的低阶矩及其时变特征在阵列可分辨的阶次内一致，则二者在阵列位置上等效}。这一判据不要求源的绝对量级或内部结构相同，而且可以用第2.5节的可分辨阶次加以检验。
+其中第二项取决于背景场与电导率扰动的空间分布。两项的散度给出体源 $s_v=-\nabla\cdot\bm J_v$，法向分量则共同进入总电流通量。
+
+\subsection{统一源项与边界条件}
+
+在显式边界表示中，界面激励通过通量条件施加，水域 $\Omega_w$ 内的体积激励通过 $s_v$ 进入电位方程。令 $\bm n$ 为水域的外法向，$\gamma_0=\sigma_0+\jj\omega\varepsilon$ 为参考水体的复电导率。采用向水体注入为正的约定，式\eqref{eq:eqs}和电极边界条件可写为
+\begin{equation}
+\begin{aligned}
+-\nabla\cdot(\gamma_0\nabla\varphi)&=-\nabla\cdot\bm J_v &&\text{在 }\Omega_w\text{ 内},\\
+\bm n\cdot(-\gamma_0\nabla\varphi+\bm J_v)&=-j_\Gamma &&\text{在电极表面 }\Gamma\text{ 上}.
+\end{aligned}
+\label{eq:bc}
+\end{equation}
+给定工作点时，界面通量可写成稳态分量与轴系扰动之和，即 $j_\Gamma=j_{\Gamma,0}+\Delta j_{\mathrm{rot}}$。若其余边界无净电流交换，闭合回路的总注入与总回流相抵。水—气界面上的通量条件由两侧介质的耦合关系给出。
+
+在均匀参考模型中，也可将电极通量写成面源，并以水域指示函数 $\chi_{\Omega_w}$ 把体积激励限制在水域内。记 $\delta_\Gamma$ 为电极表面的狄拉克分布，则合成源项为
+\begin{equation}
+s_{\mathrm{tot}}=j_\Gamma\delta_\Gamma-\nabla\cdot(\chi_{\Omega_w}\bm J_v).
+\label{eq:combined-source}
+\end{equation}
+由于 $\nabla\chi_{\Omega_w}=-\bm n\delta_{\partial\Omega_w}$，第二项在水域内给出 $-\nabla\cdot\bm J_v$，在水域边界给出 $(\bm n\cdot\bm J_v)\delta_{\partial\Omega_w}$。这项边界贡献与式\eqref{eq:bc}中体积激励的法向电流项对应，求解时采用其中一种表示。同一参考介质中的等效电荷可由式\eqref{eq:rhoeq}换算为 $\rho_{\mathrm{eq}}=(\varepsilon/\gamma_0)s_{\mathrm{tot}}$。对实际水—气两域，界面注入、体积激励及通量条件共同构成传播模型的输入。
 
 \section{海洋介质中的传播映射}
 \subsection{分层海洋 Green 函数}
+
+取均匀无界海水为参考介质，并以无穷远处电位为零。此时式\eqref{eq:eqs}的解为
+\begin{equation}
+\varphi(\bm r)=\int_V G_0(\bm r,\bm r')\,s(\bm r')\,\dd V',\qquad
+G_0=\frac{1}{4\pi(\sigma+\jj\omega\varepsilon)\,|\bm r-\bm r'|}.
+\label{eq:G0}
+\end{equation}
 
 取海面为 $z=0$、$z$ 轴向下，水深为 $H$。海面以上为空气，在准静态下视为绝缘，其边界条件为 $\partial\varphi/\partial z=0$；海底沉积层电导率为 $\sigma_2$，反射系数为
 \begin{equation}
@@ -385,6 +396,16 @@ G(\bm r,\bm r')=\frac{1}{4\pi\sigma}\sum_{n=-\infty}^{\infty}k^{|n|}\Big[\frac{1
 海面使源产生同号镜像，海底按 $k$ 产生部分反射，多次反射构成镜像级数。$|k|<1$ 时级数收敛，计算中截取 $|n|\le40$ 已足够。有限水槽中，器壁为绝缘的 Neumann 边界，同样可以用镜像法或数值方法求解。
 
 \subsection{偶极源的电位分布与距离衰减}
+
+在传导电流占主导的均匀无界介质中，当观测距离 $R$ 大于源尺度时，可将无界传播核（式\eqref{eq:G0}）按 $\bm r'/R$ 展开，得到
+\begin{equation}
+\varphi(\bm r)=\frac{1}{4\pi\sigma}\Big[\frac{I_0}{R}+\frac{\bm p\cdot\hat{\bm R}}{R^2}+\frac{1}{2}\sum_{a,b}\frac{\mathsf Q_{ab}\hat R_a\hat R_b}{R^3}+\cdots\Big],
+\label{eq:multi}
+\end{equation}
+\begin{equation}
+I_0=\int_V s\,\dd V,\qquad \bm p=\int_V \bm r' s\,\dd V,\qquad \mathsf Q_{ab}=\int_V(3r'_ar'_b-r'^2\delta_{ab})\,s\,\dd V.
+\end{equation}
+对于闭合且电流平衡的回路，$I_0=0$。若其电流偶极矩 $\bm p$ 非零，则偶极项为均匀无界介质远场展开的首项\cite{jackson1999}。
 
 图\ref{fig:dipole}给出示意算例：海深 $H=100$\,m，$k=0.5$，水平电流偶极由相距 $L=50$\,m、电流为 $\pm50$\,A 的两个点源构成（$p=2500$\,A$\cdot$m），观测点位于海底。源深为 30、50、70\,m 时，沿航迹方向海底水体电位的峰峰值分别约为 14、23、52\,mV（图\ref{fig:dipole}(a)）。空间图样的特征尺度与源到观测面的距离相当，即源越近，图样越窄、越强。
 
@@ -437,7 +458,7 @@ Q_k=\int_V K_k\,s\,\dd V'.
 
 电荷型读出通常存在低频下限。以一阶高通 $H_L(\omega)=\jj\omega/(\jj\omega+\omega_L)$ 作为 $h_k$ 低频部分的代表，$f_L=\omega_L/2\pi$ 由标定确定。若器件内部存在机械斩波一类的调制，$f_L$ 可延伸到直流，本节结论需相应修改。
 
-在存在低频下限时，恒定源（腐蚀、ICCP 的直流分量）不产生持续输出。只有当目标以速度 $v$ 经过阵列时，空间图样 $\bar\varphi_w(x)$ 才转换为时间信号 $\bar\varphi_w(vt)$，其时间尺度约为 $d/v$，$d$ 为源到阵列的距离。图\ref{fig:pass}给出 $v=5$\,m/s、$d=50$\,m 时的结果：$f_L=0.001$\,Hz 时输出基本保持图样形状；$f_L=0.01$\,Hz 时波形畸变；$f_L=0.1$\,Hz 时只剩近似导数形状的小幅响应。由此得到设计约束
+在存在低频下限时，ICCP 的直流分量不产生持续输出。只有当目标以速度 $v$ 经过阵列时，空间图样 $\bar\varphi_w(x)$ 才转换为时间信号 $\bar\varphi_w(vt)$，其时间尺度约为 $d/v$，$d$ 为源到阵列的距离。图\ref{fig:pass}给出 $v=5$\,m/s、$d=50$\,m 时的结果：$f_L=0.001$\,Hz 时输出基本保持图样形状；$f_L=0.01$\,Hz 时波形畸变；$f_L=0.1$\,Hz 时只剩近似导数形状的小幅响应。由此得到设计约束
 \begin{equation}
 f_L\ll\frac{v}{2\pi d},
 \label{eq:fL}
@@ -499,7 +520,7 @@ f_L\ll\frac{v}{2\pi d},
 模型的适用范围包括以下几点：
 \begin{enumerate}[leftmargin=2em]
 \item 准静态条件由式\eqref{eq:skin}限定。对百米级距离、1\,Hz 以上的分量，需计入磁感应。
-\item 多极展开要求观测距离大于源尺度。近场需要直接使用 L2 层的表面电流分布。
+\item 多极展开要求观测距离大于源尺度。近场计算应保留界面电流和体源的空间分布。
 \item 接收模型假设线性、时不变，且单元尺度远小于场的变化尺度。这些假设需由标定检验。
 \item 海洋水体与大地等电位，目标只改变水体电位的空间图样，没有整体浮动的共模分量。有限水体（如 PE 水桶）是浮地导体，漏电、高压或设备共模都能使其整体电位 $V_w$ 改变。若各通道的 $C_{c,k}h_k$ 存在相对失配 $\delta$，差分输出中会残留约 $\delta\cdot V_w$ 的共模泄漏。实验中最容易观测到的分量，恰恰是海洋中不存在的分量。这一差异以及电导率比例（同电流下电位 $\propto1/\sigma$）在第3章中作为等效映射的核心问题处理。
 \end{enumerate}
@@ -509,7 +530,7 @@ f_L\ll\frac{v}{2\pi d},
 本章建立了水下电荷源的分层模型和源—接收传递关系。主要结论如下：
 \begin{enumerate}[leftmargin=2em]
 \item 海水中净体电荷的弛豫时间约为 $10^{-10}$\,s，远离界面和局部注入区的均匀体相可按准电中性处理。对于界面驱动的电学源，可利用电流的注入与回流计算宏观电场。以均匀参考介质中的低频点源为例，其电位也可用等效源电荷 $Q_s\approx\tau I$ 表示。
-\item 界面层（PNP、Butler--Volmer）为艇体层提供极化边界，艇体层给出表面电流及其多极矩，介质层由分层 Green 函数把源映射为水体电位。阴极保护是艇体层的代表性工况，轴系调制、运动感应和设备杂散电流是同一方程中的源项。
+\item 外加电流阴极保护及其轴系调制由界面通量描述，运动感应和电导率扰动由水体内的分布式激励描述。将界面通量和体源写入同一电位方程后，可在均匀参考介质中换算为等效电荷源。
 \item 介质耦合接收下，源到感应电荷的传递核为 $K_k=-C_{c,k}G$，可以由互易定理以每个单元一次数值计算得到；极化带效应与读出电路作为黑箱 $h_k$，由已知电荷源标定。
 \item 电荷型读出的低频下限使静态源只能通过相对运动被观测，由此得到设计约束 $f_L\ll v/(2\pi d)$。时变源和运动转换是主要的观测对象。
 \item 观测矩阵的奇异值按 $(A/R)^n$ 衰减，给出了有无、方位和距离三个探测层级所需的可分辨条件。
