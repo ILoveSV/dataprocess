@@ -27,15 +27,17 @@ def compare(record):
     for j, k in enumerate([5, 8]):
         v = raw[k]
         mv = 1000*(v-v.mean())
-        axes[0,j].plot(np.arange(800)*1e3/FS, mv[:800], lw=.8, color=COLORS[j])
-        axes[0,j].set(title=f"TC2 CH{k}  ({v.mean():.3f} V)", xlabel="时间 (ms)",
-                      ylim=(-25, 20), xlim=(0, 2))
-        f, p = welch(mv, FS, nperseg=80000, noverlap=0)
-        axes[1,j].plot(f[:41], 10*np.log10(p[:41]), color=COLORS[j])
-        axes[1,j].set(xlim=(0, 200), xlabel="频率 (Hz)", ylim=(-95, 12))
-        print(k, v.mean(), f[1:41][np.argmax(p[1:41])])
+        axes[0,j].plot(np.arange(141)*1e6/FS, mv[:141], lw=1, color=COLORS[j])
+        axes[0,j].set(title=f"TC2 CH{k}  ({v.mean():.3f} V)", xlabel="时间 (μs)",
+                      ylim=(-25, 20), xlim=(0, 350))
+        trace = mv[:32000]
+        axes[1,j].plot(np.arange(len(trace))*1e3/FS, trace, lw=.28, color="#becbd0",
+                       rasterized=True)
+        axes[1,j].plot(np.arange(80)+.5, trace.reshape(80,400).mean(axis=1),
+                       color=COLORS[j], lw=1.6)
+        axes[1,j].set(xlim=(0,80), xlabel="时间 (ms)", ylim=(-25,20))
     axes[0,0].set_ylabel("去均值电压 (mV)")
-    axes[1,0].set_ylabel("功率谱密度 [dB re 1 mV²/Hz]")
+    axes[1,0].set_ylabel("去均值电压 (mV)")
     save(fig, "ch5_compare")
     fig, axes = plt.subplots(3, 1, figsize=(8.6, 5.2), sharex=True, layout="constrained")
     for ax, k, color in zip(axes, (4,5,6), COLORS):
@@ -65,12 +67,25 @@ def drift():
             b = v[v.ch==k].groupby("day").frequency_hz.median().reindex(a.index)
             axes[1,j].plot(range(len(a)), 100*(b/ref[k]-1), ".-", lw=.8, alpha=.8)
         axes[1,j].plot(range(len(a)), 100*(a-1), "k--", lw=1.2)
-        axes[1,j].set_xticks(range(len(a)), [s[5:].replace("-", "/") for s in a.index],
-                             rotation=40)
-        axes[1,j].set_xlabel("采集日期（月/日）")
+        axes[1,j].set_xticks(range(len(a)), range(1,len(a)+1))
+        axes[1,j].set_xlabel("各传感器的采集批次")
     axes[0,0].set_ylabel("基频中位数 (kHz)")
     axes[1,0].set_ylabel("相对参考日变化 (%)")
     save(fig, "ch5_drift")
+
+
+def continuous_drift():
+    d = pd.read_csv(OUT.parent/"pump_fundamental_drift_80s/tracks.csv")
+    fig, axes = plt.subplots(2, 1, figsize=(9, 5), sharex=True, layout="constrained")
+    for _, v in d.groupby("ch"):
+        axes[0].plot(v.time_s, v.relative_pct, lw=.85)
+        axes[1].plot(v.time_s, v.relative_pct-v.common_pct, lw=.85)
+    common = d.groupby("time_s").common_pct.first()
+    axes[0].plot(common.index, common, "k", lw=2, label="普通通道中位数")
+    axes[0].legend(frameon=False)
+    axes[0].set_ylabel("相对基频变化 (%)")
+    axes[1].set(xlim=(0,80), xlabel="连续采集时间 (s)", ylabel="剩余漂移（百分点）")
+    save(fig, "ch5_continuous")
 
 
 if __name__ == "__main__":
@@ -79,3 +94,4 @@ if __name__ == "__main__":
         raise ValueError(path)
     compare(path)
     drift()
+    continuous_drift()
