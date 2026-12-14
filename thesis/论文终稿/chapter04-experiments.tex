@@ -1,94 +1,76 @@
-% 第四章正文。空白宏用于尚需核实的参数，正文中不显示提示文字。
-\providecommand{\chfourblank}[1][3em]{\mbox{\hspace{#1}}}
-\chapter{实验方法}
+\chapter{实验平台搭建与测量实施}
 \label{chap:experiments}
 
-实验研究采用水泵及变频器运行、受控电极激励和高压针板激励三类装置，采集不同工况下的阵列输出。水泵实验改变运行状态、驱动频率及接收位置；电极实验改变供电档位和通断时序；高压针板实验用同一套密封双圆柱装置，分别在空气和水塔中采集不同电源档位的记录。高压组以档位和接收记录建立工况对照，不以档位替代负载端的瞬态电压。
+第3章从电学激励的产生方式及其与周围介质的关系出发，设计了水循环、接液电极和密封放电三类实验场景，并用虚拟导体球表征接收位置的外部电学作用。本章将这些设计落实到实际装置上。实验中可以直接控制的是设备运行状态、供电档位和空间位置，实际测量的是感知阵列各通道的输出电压。为使计算条件与测量记录相互对应，各组实验分别登记激励装置、供电方式、接收位置及操作过程。
 
-本章依次介绍实验平台与采集链路、各类激励的分组和操作过程，以及源端参考测量方法。实验条件按装置、激励、介质、接收位置和采集参数组织，原始数据按独立采集记录管理，为工况间比较、重复性分析和连续状态识别提供统一的数据基础。
+水循环实验通过水泵启停和变频运行改变系统状态，受控电极装置在矩形水箱内建立电流回路。密封放电实验采用两套供电方式不同的装置：一套由内部电池驱动高压发生模块，另一套由外部高压电源向针尖施加电压。两套装置均可在空气中或水塔内布置，便于在保留接收系统的条件下改变激励形式与周围介质。
 
-\section{实验平台与测量系统}
-
-\subsection{实验平台组成与空间布置}
-% Evidence: research/simulation/references/photos/现场_水桶泵管路_01.jpg、现场_泵与设备区_03.jpg；experiments/202611_tank_e/REPORT.md。
-实验平台由激励装置、相应的支撑或容器、感知阵列及采集设备组成。水泵实验的水体容器通过管路与泵体连接，电机由变频器驱动；受控电极实验在水体中布置钢管和石墨电极；高压针板实验将针尖和穿孔金属板装在密封双圆柱装置内。水塔工况下，水位于装置外部，感知阵列在塔外空气侧。
-
-图\ref{fig:ch4-site}给出了水泵实验的水体、管路和接收设备布置。泵体与水桶通过管路连接，接收设备放置在水桶及泵体附近的支撑平台上。水泵距离实验以水桶外壁为测距起点；针板空气组的目录标注距离为1\,m。水塔组的接收距离和离地高度尚未核实，不以第三章的模型测点代替现场记录。
-
+\section{实验系统及测量方法}
+\subsection{感知阵列与实验平台}
+实验采用两套可独立移动的感知阵列，分别编号为TC1和TC2。图\ref{fig:ch4-arrays}为两套阵列的外观。TC1采用黑色弧形结构，TC2采用黄色展开式结构。两套阵列分别安装在支撑平台上，可以单独使用，也可布置在同一实验场地的两个位置。进行换位实验时，保持激励装置的位置和操作顺序不变，交换两套接收设备，使同一位置分别获得两套阵列的测量记录。
 \begin{figure}[htbp]
-  \centering
-  \begin{minipage}[b]{0.55\textwidth}
-    \centering
-    \includegraphics[width=\linewidth,height=0.25\textheight,keepaspectratio]{figs/ch04-water-pump.jpg}
-    \par\small （a）水桶与泵管路
-  \end{minipage}\hfill
-  \begin{minipage}[b]{0.40\textwidth}
-    \centering
-    \includegraphics[width=\linewidth,height=0.25\textheight,keepaspectratio]{figs/ch04-receiver-site.jpg}
-    \par\small （b）接收设备与实验现场
-  \end{minipage}
-  \caption{水泵实验平台现场布置}
-  \label{fig:ch4-site}
+\centering
+\begin{minipage}[b]{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=.225\textheight,keepaspectratio]{../../pictures/thesis-ch4/IMG_20260731_155827.jpg}
+\par\small （a）TC1
+\end{minipage}\hfill
+\begin{minipage}[b]{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=.225\textheight,keepaspectratio]{../../pictures/thesis-ch4/IMG_20261125_234824.jpg}
+\par\small （b）TC2
+\end{minipage}
+\caption{两套感知阵列的实物外观}
+\label{fig:ch4-arrays}
 \end{figure}
 
-介质条件和激励配置分别登记。针板实验分别在空气中和4\,t水塔内开展；受控电极实验另按电极间距、水体电导率和供电档位登记。不同装置及批次的水质、接收位置和背景记录不合并使用。
-
-\subsection{感知阵列与信号采集链路}
-% Evidence: experiments/lab_metadata/README.md、catalog.json；用户确认12通道分别接不同位置的芯片。
-接收系统采用编号为TC1和TC2的感知阵列。每套阵列包含12个采集通道，各通道对应不同位置的敏感芯片。阵列输出经读出电路接入NI cDAQ-9188采集设备，记录量为电压，单位为V。通道编号在每次采集中保持一致，阵列内部的芯片位置与通道对应关系为\chfourblank[7em]。
-
-阵列数据的每通道采样率为400\,kSa/s，对应采样间隔2.5\,$\mu$s。十二路数据随同一次采集写入技术数据管理流（Technical Data Management Streaming，TDMS）文件，文件保存通道名称、采样间隔、采样点数和起始时间等信息。时间轴由各文件的采样间隔与采样点序号建立，记录长度由实际采样点数确定。表\ref{tab:ch4-acquisition}列出了接收与采集链路的主要参数。
-
-\begin{table}[htbp]
+\subsection{信号采集与时间基准}
+每套阵列的十二路电压输出经读出电路接入带BNC接口的NI 9222采集模块，采集机箱为NI cDAQ-9188。上位机完成参数设置、波形显示和原始数据存储。图\ref{fig:ch4-acq}给出了单套接收平台与上位机的连接布置。每通道采样率设为400~kSa/s，相邻样点的时间间隔为$2.5~\mu\mathrm{s}$。同一次采集的十二路电压及其通道标识、起始时间和采样间隔写入TDMS文件。
+\begin{figure}[htbp]
 \centering
-\caption{感知阵列与采集链路参数}
-\label{tab:ch4-acquisition}
-\begin{tabularx}{\textwidth}{p{0.35\textwidth}X}
-\toprule
-项目 & 配置或参数 \\
-\midrule
-感知阵列编号 & TC1、TC2 \\
-每套阵列的采集通道数 & 12 \\
-采集机箱 & NI cDAQ-9188 \\
-采集模块型号 & \chfourblank \\
-每通道采样率 & 400\,kSa/s \\
-采样间隔 & 2.5\,$\mu$s \\
-采集记录量 & 输出电压，单位V \\
-采集输入量程 & \chfourblank \\
-读出链路增益 & \chfourblank \\
-原始数据格式 & TDMS \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\begin{minipage}[b]{0.68\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=.225\textheight,keepaspectratio]{../../pictures/thesis-ch4/IMG_20261110_115432.jpg}
+\par\small
+\end{minipage}
+\caption{感知阵列、采集设备及上位机的现场布置}
+\label{fig:ch4-acq}
+\end{figure}
 
-同一记录的十二路信号使用共同的采样序号组织。数据读取后，逐通道检查采样点数、有限值和连续性，保存原始电压及通道状态。通道质量检查形成与记录对应的标识，供后续特征计算选择参与通道；各记录保留完整的通道编号，以便比较芯片位置与输出变化之间的关系。
+同一文件内各通道共享采样序号。以采集起点为零时刻，第$n$个样点对应的时间为$t_n=n/f_s$，其中$n$从零开始，$f_s$为每通道采样率。两套设备分别记录时，按实验批次、位置、档位和重复次序配对。对于没有共同硬件触发的记录，跨设备比较采用同一工况下各自的统计量，瞬态时间差则在同一采集文件内部计算。
 
-\subsection{实验条件记录与数据组织}
-% Evidence: experiments/lab_metadata/README.md；experiments/20261111_pump/record_labels.json；既有逐文件质量检查报告。
-实验记录采用批次、配置和重复序号相结合的方式组织。每次采集登记探测器编号、激励类型、运行或供电设置、接收位置、操作时间及原始文件位置。对于同一配置下的重复测量，分别保存每次采集的起始时间和记录长度，并在实验条件表中建立对应关系。
+\subsection{对照条件与记录单位}
+各组实验在改变激励状态前后保留相应的背景记录。水循环系统区分环境背景和变频器通电停机，放电装置区分普通背景和电源开启背景。这样的分组保留了供电设备自身对接收信号的影响。对于连续操作，计划切换时刻从采集起点量取，实际接收波形中的变化时刻在后续分析中单独提取。
 
-连续采集自动分段生成的文件按原始时间顺序组成一条记录，重复保存的副本合并到同一记录编号。实验次数以独立启动并完成的采集过程统计。数据分析沿用原文件中的时间间隔和通道结构，处理结果通过记录编号回溯到原始文件。
+实验数据按装置、工况、设备编号和重复序号整理。一次操作若由两台设备同时记录，产生两份阵列记录；连续采集过程中自动分割的文件按时间顺序拼接。下文分别使用阵列记录数、操作次数和移动趟数描述数据规模。
 
-时间信息分别记录采集起点、操作安排和仪器读数。连续工况实验以采集起点为相对时间零点，操作表保存状态切换的计划时刻；示波器和源表数据保留各自导出的相对时间。水泵状态使用停机、30\,Hz运行和50\,Hz运行等标签；电极实验使用背景、开路、通电和断电等标签；针板实验同时保存介质条件、电压档位及测点方位。上述记录方式使实验分组与后续数据分段具有明确的对应关系。
+\section{水循环系统运行状态实验}
+\subsection{循环回路与接收位置}
+为了观察电气设备杂散场与水体运动共同作用时的阵列输出，实验采用变频器驱动水泵，使水在储水桶和管路间循环。图\ref{fig:ch4-site}中，水泵经下部短管从桶内抽水，出水经上方弯曲胶管回到桶内。储水桶标称容积为200~L，实验储水量约为160至180~L，电机和变频器的额定功率分别为2.2和3.7~kW。
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[b]{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=.225\textheight,keepaspectratio]{../../pictures/thesis-ch4/IMG_20260811_163208.jpg}
+\par\small （a）储水桶及水泵管路
+\end{minipage}\hfill
+\begin{minipage}[b]{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=.225\textheight,keepaspectratio]{../../pictures/thesis-ch4/IMG_20260806_140942.jpg}
+\par\small （b）接收平台与循环系统
+\end{minipage}
+\caption{水循环装置与双阵列接收现场}
+\label{fig:ch4-site}
+\end{figure}
 
-\section{水泵及变频器工况实验}
+接收测线正对水桶，水平距离从水桶外壁向外量取，测点离地高度统一为0.5~m。距离实验中，将TC2依次布置在2、3和4~m处，在各位置分别记录运行和停机过程。水泵是该回路维持水流的动力来源，停泵时电机驱动与循环流动随之改变。因此，启停对照反映系统整体运行状态的变化，电缆基波计算用于解释其中的周期性电学分量。
 
-\subsection{实验目的与装置配置}
-% Evidence: experiments/20260806/EXPERIMENT_ANALYSIS_REPORT.md；experiments/20260921_switching/9月21日新数据分析报告.md；现场照片。
-水泵及变频器实验模拟艇内电气设备杂散场与水体共同作用的情形。水泵驱动水体在储水桶与管路间循环，实验通过变频器切换运行状态，记录相应的阵列输出。在选定运行频率下进一步改变载波设置，比较不同驱动参数下的信号特征。由于维持水流需要水泵持续驱动，停泵与运行两组记录反映的是系统整体状态的变化。
+\subsection{稳态与连续切换实验}
+稳态实验分别设置30和50~Hz运行频率，并在每种运行频率下选取4、8和12~kHz载波设置。运行频率对应变频器输出基波，载波频率为驱动器的开关设置。对照组包括环境背景和变频器保持通电而水泵停机的状态。双阵列实验在换位前后重复相同的状态序列，以区分位置变化与设备差异。
 
-实验采用背景、变频器通电停机以及30\,Hz和50\,Hz运行等状态。通电停机状态下，变频器保持供电，水泵停止运行。运行频率与载波频率分别作为两项设置参数登记。水泵型号为\chfourblank[5em]，电机额定功率为2.2\,kW，变频器型号为\chfourblank[5em]。
-
-接收配置包括单套阵列测量和TC1、TC2双阵列测量。双阵列实验在两个位置同时采集，并交换两套阵列的位置后重复相同工况。位置互换使同一测点获得两套接收系统的记录，也使同一接收系统获得两个测点的记录，便于在分析中分别比较设备差异和位置差异。
-
-\subsection{稳态工况与参数变化实验}
-% Evidence: experiments/20260806/EXPERIMENT_ANALYSIS_REPORT.md；experiments/20261111_pump/record_labels.json；experiments/20261112_pump/inventory.csv。
-稳态工况实验按运行频率与载波设置组合进行。载波参数设为4、8和12\,kHz，每个载波档位分别设置30和50\,Hz运行频率，形成六种运行组合。各阵列同时保留背景和通电停机记录。参数比较在相同接收配置内进行，再通过双阵列换位记录考察不同接收配置之间的变化。
-
-2026年8月6日实验包括两组阵列换位测量和一组载波参数组合测量，共32份阵列记录，其中TC1、TC2各16份。单份记录时长约81--90\,s。双阵列换位测量依次记录背景、通电停机、30\,Hz运行和50\,Hz运行四种条件；载波组合测量记录两种对照状态及六种运行组合。
-
-接收距离实验设置2、3和4\,m测点，均从水桶外壁沿测线量至接收器。2026年11月11日与12日采用TC2采集不同位置的工况序列。11月12日在三个测点分别采集连续切换记录和通电停机记录，构成同一距离下的动态过程与停机背景对照。主要实验配置见表\ref{tab:ch4-pump-groups}。
-
+连续切换实验在一次采集内依次安排停机、运行和再次停机，部分记录在运行期间加入从50~Hz切换至30~Hz的过程。这样可以在同一时间轴上同时观察启停变化、运行频率改变及相邻稳态区间。9月21日两类协议分别重复5次和3次；11月的测量进一步在不同距离下重复切换，并保留同位置的通电停机记录。
+% 9月21日全部8份TDMS的采集机箱为cDAQ9188-1B5105D，对应TC2。
+表\ref{tab:ch4-pump-groups}汇总各批次的设备配置及记录数量。
 \begin{table}[htbp]
 \centering
 \caption{水泵工况实验的主要配置与记录数量}
@@ -99,122 +81,144 @@
 批次 & 接收配置 & 实验安排 & 记录数 \\
 \midrule
 2026-08-06 & TC1、TC2 & 两次位置配置；4、8、12\,kHz载波与30、50\,Hz运行组合 & 32 \\
-2026-09-21 & \chfourblank[2em] & 两种连续工况切换协议 & 8 \\
+2026-09-21 & TC2 & 两种连续工况切换协议 & 8 \\
 2026-11-11 & TC2 & 两种切换模式，包含2、3、4\,m测点 & 7 \\
 2026-11-12 & TC2 & 2、3、4\,m动态记录及对应通电停机记录 & 6 \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsection{连续工况切换与重复测量}
-% Evidence: experiments/20260921_switching/9月21日新数据分析报告.md；experiments/20261111_pump/LABELING.md。
-连续切换实验在同一段采集中完成多个工况的转换，将转换前后的信号保存在共同时间轴上。2026年9月21日采用两种操作协议，计划采集时长均为120\,s。第一种协议依次设置停机、50\,Hz运行、30\,Hz运行和停机，每个阶段30\,s，重复五次；第二种协议依次设置停机、50\,Hz运行和停机，每个阶段40\,s，重复三次。操作时间安排见表\ref{tab:ch4-switch-schedule}。
-
-\begin{table}[htbp]
+\section{矩形水箱与电极布置}
+图\ref{fig:ch4-box}为11月10日使用的矩形水箱及接收现场。箱内宽20~cm，碳钢管与石墨棒沿箱体长边平行放置。碳钢管两端密封，管壁保留的金属窗口正对石墨棒，两电极表面沿水平方向的净距为5~cm。水面刚没过窗口上缘，水体电导率为$500~\mu\mathrm{S/cm}$，即0.05~S/m，与第3章水箱模型一致。碳钢管和石墨棒分别通过引线接至直流电源负极和正极，TC1置于水箱外部。
+\begin{figure}[htbp]
 \centering
-\caption{连续工况切换实验的操作时间安排}
-\label{tab:ch4-switch-schedule}
-\begin{tabularx}{\textwidth}{p{0.17\textwidth}p{0.20\textwidth}Xp{0.12\textwidth}}
-\toprule
-协议 & 计划区间/s & 操作状态 & 重复次数 \\
-\midrule
-第一种 & 0--30 & 通电停机 & 5 \\
- & 30--60 & 50\,Hz运行 & \\
- & 60--90 & 30\,Hz运行 & \\
- & 90--120 & 通电停机 & \\
-\midrule
-第二种 & 0--40 & 通电停机 & 3 \\
- & 40--80 & 50\,Hz运行 & \\
- & 80--120 & 通电停机 & \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-该批实验中变频器在采集期间持续通电，启动过程约10\,s，停止过程约5\,s。操作时刻作为状态变化的时间参照，启动、调速和停止过程分别保留在连续记录中。稳定阶段与转换阶段按实验操作表组织，前后停机片段用于比较同次采集内的背景变化。八份文件的实际记录长度为119.08--123.16\,s，数据处理采用各文件自身的采样时间轴。
-
-11月11日进一步设置两种切换模式。模式A的顺序为停机、50\,Hz运行、30\,Hz运行和停机；模式B的顺序为停机、50\,Hz运行、停机和50\,Hz运行。两种模式均在采集后20、50和80\,s安排切换，并在各次命令后设置10\,s过渡区间。模式A包含三份记录，模式B包含四份记录。
-
-11月12日在2、3和4\,m处分别采集多次切换过程，三条动态记录的长度依次约为130.39、121.69和125.73\,s；相应通电停机记录分别约为137.37、111.73和161.60\,s。每个位置的动态记录与停机记录共同组成该位置的数据组。重复实验及不同日期的数据保留各自的记录编号，为整次记录之间的比较提供数据划分单位。
-
-\section{受控电极激励实验}
-
-\subsection{电极布置与激励回路}
-% Evidence: docs/DPS150与电极实验_当前交接_20261104.md；docs/CATHODIC_NEXT_STAGE_PLAN_20260830.md；用户确认钢管与石墨电极。
-受控电极实验在矩形水箱中采用碳钢管和石墨电极组成水中电流回路。两电极浸入水体，通过外部引线与电源连接。改变电源设置和回路通断状态，可以在固定接收配置下比较不同输入条件对应的阵列输出。电极几何、相对位置和水体条件作为该实验的空间参数，与电流档位和通断协议一同记录。
-
-阴极采用20号无缝碳钢管，外径100\,mm，壁厚3\,mm，长400\,mm。钢管两端密封，管壁保留约$200\,\mathrm{mm}\times120\,\mathrm{mm}$的裸露窗口，其余表面绝缘包覆。石墨棒直径约25\,mm，长度约200\,mm，与钢管平行横置，正对窗口。
-
-8月电极实验的电极间距约为1\,cm，接收系统采用TC2。11月10日实验采用TC1，电极间距为\chfourblank\,cm，水体电导率为\chfourblank\,S/m。各组记录同时登记接收器位置和供电设置，使电极配置变化与输入档位变化能够分别对应到相应数据。
-
-\subsection{直流激励与通断实验}
-% Evidence: experiments/20260811/EXPERIMENT_ANALYSIS_REPORT.md、case_inventory.csv、protocol_schedule.csv；experiments/lab_metadata/catalog.json的26.11.10记录。
-直流实验包括固定档位、重复通断和阶梯电流三种安排。固定档位实验在指定供电条件下连续采集，电流设置包含10、50和100\,mA，其中100\,mA条件保留两次记录。背景记录穿插于实验序列，用于比较相邻采集之间的基线变化。开路对照记录电源设置存在而回路保持开路时的接收输出。
-
-重复通断实验分别在50和100\,mA设置下进行，按照断开、接通、断开、接通和断开的顺序操作，每个阶段计划保持30\,s。单次记录中包含两段通电和三段断电过程，便于比较前后两次激励以及各自邻近的断电片段。电流阶梯实验依次使用10、50、100和200\,mA档位，在相邻通电阶段之间安排断电片段，各阶段计划时长为30\,s。
-
-11月10日采用两组供电设置进行较长时间的通断采集，操作顺序均为断电、通电和断电。两组设置及记录长度见表\ref{tab:ch4-dc}。每组激励记录均对应一份同批次背景记录，分别建立激励前背景与连续通断过程的数据组合。
-
-\begin{table}[htbp]
+\begin{minipage}[b]{0.37\linewidth}
 \centering
-\caption{11月10日电极通断实验的供电设置与记录长度}
-\label{tab:ch4-dc}
-\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{ccccc}
-\toprule
-电压设置/V & 电流设置/mA & 计划通电时长/s & 激励记录长度/s & 背景记录长度/s \\
-\midrule
-3 & 5 & 120 & 235.97 & 59.05 \\
-20 & 35 & 60 & 131.09 & 69.48 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{低频调制与重复测量}
-% Evidence: experiments/20260811/EXPERIMENT_ANALYSIS_REPORT.md；experiments/20260811_2/EXPERIMENT_ANALYSIS_REPORT.md、case_inventory.csv。周期数字按标称协议叙述。
-低频激励采用周期通断方式组织，实验设置包含0.05和0.1\,Hz两种标称频率，对应周期分别为20和10\,s。周期操作使同一记录包含多次输入变化，可按周期比较接收波形及相邻断电阶段。0.05\,Hz实验采用100\,mA档位，单次记录长度约146.11\,s。
-
-0.1\,Hz周期通断组设置200、500、1000和3000\,mA四个电流档位。接通和断开阶段各按5\,s安排，记录前后保留断电片段。200和500\,mA各采集一次，1000和3000\,mA各采集两次，形成六份闭路记录；同组另采集一份开路对照和两份背景记录。实验分组见表\ref{tab:ch4-low-frequency}。
-
-\begin{table}[htbp]
+\includegraphics[width=\linewidth,height=.225\textheight,keepaspectratio]{../../pictures/thesis-ch4/IMG_20261110_115418.jpg}
+\par\small （a）水箱俯视图
+\end{minipage}\hfill
+\begin{minipage}[b]{0.59\linewidth}
 \centering
-\caption{0.1\,Hz周期通断实验分组}
-\label{tab:ch4-low-frequency}
-\begin{tabular}{lccc}
-\toprule
-条件 & 电流设置/mA & 记录数 & 单份记录长度/s \\
-\midrule
-闭路 & 200 & 1 & 180.02 \\
-闭路 & 500 & 1 & 181.41 \\
-闭路 & 1000 & 2 & 180.03、183.98 \\
-闭路 & 3000 & 2 & 179.93、180.07 \\
-开路对照 & & 1 & 136.25 \\
-背景 & & 2 & 40.91、47.91 \\
-\bottomrule
-\end{tabular}
-\end{table}
+\includegraphics[width=\linewidth,height=.225\textheight,keepaspectratio]{../../pictures/thesis-ch4/IMG_20261110_210124.jpg}
+\par\small （b）水箱与TC1的相对位置
+\end{minipage}
+\caption{矩形水箱内电极的相对位置及接收布置}
+\label{fig:ch4-box}
+\end{figure}
 
-同档位的两次采集分别保留为独立重复记录，周期比较使用各自的起始时间和完整采样序列。输入时序按操作协议登记，波形核验保存负载条件、示波器采样设置和电源控制记录。电极负载下的源端参考接入位置为\chfourblank[6em]，参考记录的采样率为\chfourblank\,Sa/s。
+\section{电池供电的高压发生模块实验}
+\subsection{装置组成与供电方式}
+电池供电装置将电池和高压发生模块装入双圆柱密封外壳，实验时由内部电池供电，装置与外部电源之间没有导线连接。图\ref{fig:ch4-battery}给出装置外观与室内实验环境。各批次按电池侧的供电电压登记档位，内部升压环节位于该测量点之后。第3章采用单位内部电压计算距离响应，实验中则在同一供电档位下比较不同位置的接收信号。
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[b]{0.34\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=.225\textheight,keepaspectratio]{../../pictures/thesis-ch4/IMG_20261120_145940.jpg}
+\par\small （a）密封装置外观
+\end{minipage}\hfill
+\begin{minipage}[b]{0.61\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=.225\textheight,keepaspectratio]{../../pictures/thesis-ch4/IMG_20261130_165632.jpg}
+\par\small （b）双阵列室内布置
+\end{minipage}
+\caption{电池供电发生装置及室内接收平台}
+\label{fig:ch4-battery}
+\end{figure}
 
-\section{密封双圆柱高压针板实验}
+\subsection{空气中的供电档位与距离对照}
+空气实验采用两种配对方式。第一种在1.6~m处保持装置方位与接收配置相同，分别记录8~V和16~V供电时的信号，以考察输入档位变化的影响。第二种保持8~V供电条件，在相同方位比较1.6~m和4~m处的记录。各次测量保留激励前后的背景片段，便于判断远点的变化相对于该位置背景波动的大小。
 
-\subsection{针板结构与测量布置}
-% Evidence: analysis/high_voltage_20261210/README.md; research/simulation/projects/tower_4t_geometry/README.md; 2026-12-10 user-confirmed placement.
-两组实验使用同一套密封双圆柱装置，内部为针尖和穿孔金属板。卡尺照片所示金属板外接尺寸约为48.17\,mm\,$\times$\,42.23\,mm，闭盖后的针板净距和针尖曲率半径均未单独测定。第三章采用的针板间距是几何估计，不作为实测尺寸。
+\subsection{水塔内的布置}
+水塔实验将电池供电装置置于4~t水塔内，TC1和TC2布置在塔外。图\ref{fig:ch4-batt-tower}为11月26日的接收现场。以塔外壁为水平测距起点，接收点距塔壁2~m、离地0.9~m。两套阵列分别保留各自的背景和装置工作期间的记录。
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[b]{0.65\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=.225\textheight,keepaspectratio]{../../pictures/thesis-ch4/IMG_20261126_155621.jpg}
+\par\small
+\end{minipage}
+\caption{电池供电发生模块水塔实验的接收现场}
+\label{fig:ch4-batt-tower}
+\end{figure}
 
-12月9日空气组实验中，装置水平放置在推车上，接收距离按记录为1\,m。针尖连接高压电源输出端，金属板、电源及相关金属外壳接地。12月10日水塔组实验中，装置位于塔内中央，细端朝下，细端距塔底约1\,m。高压电源置于塔外，仅针尖通过引线与外部电源相连，金属板及其余部件均无外接导线。两电极位于密封气腔内。第3章所列水位、水体电导率及塔外测点坐标采用模型设定值。
+\subsection{定点、移动及24~V位置实验}
+为比较激励装置与两套阵列相对位置改变时的响应，11月25日和30日分别在1.6~m处安排不同方位的定点测量。12月3日进一步设置横向位置和移动路径。图\ref{fig:ch4-move}为室内布置。下午场次采用20~V供电，从接收机后方向前看，TC1位于左侧、TC2位于右侧。以两机中轴线前方约1.5~m处为横向零点，先在七个位置定点采集，再沿规定路径移动装置。移动组包含持续激励8趟、间断激励4趟和路径背景4趟。两台设备对同一趟移动的记录作为一对处理。
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[b]{0.66\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=.225\textheight,keepaspectratio]{../../pictures/thesis-ch4/IMG_20261203_144724.jpg}
+\par\small
+\end{minipage}
+\caption{室内位置实验中的激励装置与双阵列布置}
+\label{fig:ch4-move}
+\end{figure}
 
-\subsection{激励条件与实验分组}
-% Evidence: analysis/high_voltage_20261210/groups.csv; nominal voltage folder inventory.
-以装置布置、采集设备和电源标称档位组织记录。空气组和水塔组共有八个电压档位，20\,kV仅在水塔组采集。每种布置另有目录标记的背景记录，其中包含电源已开的记录。表\ref{tab:ch4-needle-groups}中的数量是采集文件数，同一工况下两台设备的文件不作为两次独立放电计数。
+12月9日采用24~V电池供电，在与同日外接高压针板空气实验相同的场地和接收布置下进行位置扫描，激励装置仍由内部电池供电。以垂直距离和横向偏移共同标记位置，横向以向右为正。两套阵列各覆盖13个位置组合，垂直距离为0、1和1.8~m的三组分别包含6、6和1个位置。每个位置通常记录3次，TC2在垂直距离1~m、横向偏移$-0.5$~m处多采集1次，共获得TC1记录39份、TC2记录40份。
 
+\section{密封针板高压放电实验}
+\subsection{针板结构与供电回路}
+密封针板装置与电池供电发生模块的外形相近，实验中以供电回路区分两者。针板装置由外部高压电源加压，实验档位以kV记录。图\ref{fig:ch4-detail}展示了装置外壳、开盖后的气腔以及端盖上的穿孔金属板。针尖和金属板均位于气腔内。根据卡尺照片，金属板外接尺寸约为$48.17~\mathrm{mm}\times42.23~\mathrm{mm}$。装置闭合后，电极间隙由两端安装位置共同决定，第3章采用照片估计的轴向净距建立几何模型。
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[b]{0.45\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=.225\textheight,keepaspectratio]{../../pictures/thesis-ch4/IMG_20261210_170355.jpg}
+\par\small （a）外壳与引线
+\end{minipage}\hfill
+\begin{minipage}[b]{0.25\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=.225\textheight,keepaspectratio]{../../pictures/thesis-ch4/IMG_20261210_170801.jpg}
+\par\small （b）内部气腔
+\end{minipage}\hfill
+\begin{minipage}[b]{0.25\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=.225\textheight,keepaspectratio]{../../pictures/thesis-ch4/IMG_20261210_171931.jpg}
+\par\small （c）穿孔金属板
+\end{minipage}
+\caption{双圆柱密封针板装置及内部电极}
+\label{fig:ch4-detail}
+\end{figure}
+
+\subsection{空气与水塔中的接收布置}
+12月9日，装置水平放置在推车上，接收位置沿装置轴向距前缘1~m、离地0.9~m，如图\ref{fig:ch4-air}所示。针尖接外部高压电源输出端，金属板、电源及相关金属外壳接地。同日24~V位置实验沿用这一接收平台，两组记录分别按电池供电和外接高压供电归档。
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[b]{0.67\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=.225\textheight,keepaspectratio]{../../pictures/thesis-ch4/IMG_20261209_162957.jpg}
+\par\small
+\end{minipage}
+\caption{外接高压针板装置的空气实验现场}
+\label{fig:ch4-air}
+\end{figure}
+
+12月10日，将同一针板装置置于满水的4~t水塔中央，细端朝下，距塔底约1~m。高压电源置于塔外，只有针尖通过引线与电源相连，金属板及其余部件均无外接导线。图\ref{fig:ch4-tower}所示接收点距塔外壁2~m、离地0.9~m。水塔组的供电回路和装置姿态均与空气组有所区别，两组以各自布置下的背景作为参照。
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[b]{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=.225\textheight,keepaspectratio]{../../pictures/thesis-ch4/IMG_20261210_151515.jpg}
+\par\small （a）塔外接收位置
+\end{minipage}\hfill
+\begin{minipage}[b]{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=.225\textheight,keepaspectratio]{../../pictures/thesis-ch4/IMG_20261210_151818.jpg}
+\par\small （b）阵列与上位机
+\end{minipage}
+\caption{水塔针板实验的接收与采集布置}
+\label{fig:ch4-tower}
+\end{figure}
+
+\subsection{分档加压与背景记录}
+两种布置均设置1、3、5、7、10、13、15和17~kV八档，水塔组另设20~kV。按电源设定值登记档位，在每种布置下另行记录背景，并保留电源开启状态的标记。表\ref{tab:ch4-needle-groups}按阵列列出采集文件数量。空气组与水塔组各64份，合计106份加压记录和22份背景记录。
 \begin{table}[htbp]
 \centering
 \caption{密封双圆柱高压针板实验的阵列记录分组}
 \label{tab:ch4-needle-groups}
 \begin{tabularx}{\textwidth}{p{0.30\textwidth}p{0.16\textwidth}Xp{0.13\textwidth}}
 \toprule
-介质与实验条件 & 阵列 & 电压设置/kV & 记录数 \\
+布置与实验条件 & 阵列 & 电压设置/kV & 记录数 \\
 \midrule
 空气，加压档位 & TC1、TC2 & 1、3、5、7、10、13、15、17 & 各26 \\
 空气，背景 & TC1、TC2 & 未按档位分组 & 各6 \\
@@ -224,31 +228,35 @@
 \end{tabularx}
 \end{table}
 
-两组各有64份记录，合计128份，其中106份为电压档位记录、22份为背景记录。12月9日同目录下的24\,V电池实验，以及11月透明容器针板实验，均不计入该表。
+加压期间，阵列以每通道400~kSa/s连续采集电压。由于该批实验没有同步记录针板间的瞬态电压和电流，事件时刻以接收波形中的特征位置标记。统计时以相同档位下出现相应特征的记录数描述重复性，并与同一设备的背景记录比较。
 
-\subsection{阵列采集与时序参照}
-% Evidence: analysis/high_voltage_20261210/README.md and records.csv.
-阵列以400\,kSa/s连续记录十二路电压。瞬态的时刻和跨通道比较基于同一文件内的原始采样序号。两台设备的相近记录可用于分档配对，但没有独立的共同触发，不能由文件头或各自相对时刻推定两条记录对应同一物理瞬间。
+\section{激励源输出核验与实验数据汇总}
+\subsection{受控电源的负载测量}
+为检查控制指令与电源实际输出的时间关系，采用FNIRSI DPS-150可编程直流电源和电阻负载进行独立台架测量。上位机发送输出指令，示波器记录负载两端的电压。5~Hz测试中负载实测阻值为815~$\Omega$，采样间隔为10~$\mu$s，连续记录50000点，时长0.5~s。根据电压序列$u(t)$和电阻值$R$，可由$i(t)=u(t)/R$得到该电阻负载下的电流波形。
 
-本批未同步记录针板端的电压或电流波形，也无逐次击穿的独立时标。后续统计以记录内接收特征及同批背景为对照；接收端越阈不等同于击穿，未触发也不能作为无放电真值。11月透明容器的源表电流与恢复拟合只在对应历史批次内引用。
+控制指令反映计划施加的激励，负载电压反映电源在该负载上的实际输出，阵列电压则表征接收端的变化。下文按各批次能够独立获得的时间参照组织数据：水泵实验采用状态切换协议，发生模块实验采用同次采集内的开关片段，针板实验按档位和同批背景比较瞬态事件。
 
-\section{源端参考测量与接收响应标定}
-
-\subsection{源端电压、电流与操作时刻记录}
-% Evidence: docs/DPS150与电极实验_当前交接_20261104.md；analysis/dps150_scope_20261105/scope_1/REPORT.md。
-源端参考测量保存电源设置、负载端波形及控制指令的时间信息。电源输出核验采用FNIRSI DPS-150及电阻负载，计算机通过通信接口改变输出设置，示波器采集负载两端电压。控制记录保存指令及其发送时刻，示波器文件保存采样时间与电压值，使输出波形和指令时序分别具有可追溯的记录。
-
-5\,Hz输出测试采用测得阻值为815\,$\Omega$的负载。示波器记录包含50000个采样点，采样间隔10\,$\mu$s，对应采样率100\,kSa/s，记录长度0.5\,s。电阻负载电流由同一时刻的负载电压与电阻值换算。波形文件保留原始采样点，输出幅值、周期形状及各周期之间的变化均以该记录为依据。
-
-实验操作时刻按相对采集起点登记，供电档位、通断指令与接收记录通过实验编号关联。源端同步参考通道的连接方式为\chfourblank[7em]，触发信号的接入位置为\chfourblank[7em]。
-
-\subsection{已知输入与接收响应的对应关系}
-% 留白：标定装置、输入量定义、标定几何与实际接收记录。
-\par\vspace{2\baselineskip}
-
-\subsection{频率响应、幅值响应与通道一致性}
-% 留白：完整标定方法、扫描参数、通道比较方法及对应记录。
-\par\vspace{2\baselineskip}
+\subsection{主要实验数据的组成}
+表\ref{tab:ch4-summary}列出具有明确分组的主要记录。水泵组按实际操作序列分组，定点实验按位置及供电档位分组，移动实验以完整路径为单位。对同一记录截取的多个时间窗保留共同的记录编号，以便追溯相邻片段的来源。
+\begin{table}[htbp]
+\centering\small
+\caption{主要实验批次与数据组成}
+\label{tab:ch4-summary}
+\begin{tabularx}{\linewidth}{@{}llXl@{}}
+\toprule
+实验 & 日期（月/日） & 主要变化条件 & 数量\\
+\midrule
+水循环 & 8/6、9/21 & 换位、载波与连续切换 & 32、8份\\
+水循环 & 11/11、11/12 & 运行状态与测点距离 & 7、6份\\
+电池模块 & 11/25、11/30 & 1.6~m定点方位及背景 & 28、112份\\
+电池模块 & 12/3下午 & 七个定点及相应背景 & 70份\\
+电池模块 & 12/3下午 & 持续、间断激励及路径背景 & 16趟\\
+电池模块 & 12/9 & 24~V，13个位置 & 79份\\
+针板装置 & 12/9 & 空气，八档及背景 & 64份\\
+针板装置 & 12/10 & 水塔，九档及背景 & 64份\\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \section{本章小结}
-本章介绍了水泵及变频器、受控电极和密封双圆柱高压针板实验。水泵和电极实验用于运行状态及受控通断对照；针板实验提供同一装置在空气和水塔中的分档多通道记录及各自背景。受控电源的负载端核验与新针板组分别报告，不用前者替代后者缺少的源端同步记录。
+本章介绍了TC1和TC2阵列的采集链路及各类实验的实施条件。水循环实验保留停机、运行和频率切换前后的连续记录；矩形水箱按模型中的电极间距和水体电导率布置。电池供电发生模块提供定点、换位和移动条件下的测量，外接高压针板装置则在空气和水塔中分别形成分档激励与背景对照。由此，后续分析可分别围绕运行状态、空间位置和瞬态事件组织接收信号，并在相应的实验条件下解释各类特征。
