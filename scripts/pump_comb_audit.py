@@ -141,15 +141,14 @@ def plot(d):
     plt.close(fig)
 
 
-def plot_waveform_example():
+def plot_waveform_example(path=None, output=None):
     from shape_plots import plt
 
     meta = pd.read_csv(META / "inventory.csv").set_index("case").loc["4m1"]
-    path = Path(meta.source)
+    path = Path(meta.source) if path is None else Path(path)
     v2 = load_v2()
     fig = plt.figure(figsize=(12, 8.4), layout="constrained")
     grid = fig.add_gridspec(3, 2, height_ratios=[1, 1, 1.4])
-    fig.suptitle("11.12 水泵 · TC2 · 4 m CH5 | 看去掉了什么，再看残差是否跟启停走", fontsize=14)
     before, after = [], []
     for col, (t, name) in enumerate(((62.5, "中途通电停机"), (32.5, "第一次 50 Hz 运行"))):
         raw, residual, failures, _ = comb_clip(v2, "pump", path, t-.6, 1.2, CHANNELS)
@@ -188,9 +187,9 @@ def plot_waveform_example():
     a.axhline(0, color="#596674", linewidth=.8, alpha=.45)
     a.set(title="全记录：仅去梳残差的 80–200 kHz 带功率",
           ylabel="相对开头停机 (dB)",
-          xlabel="采集经过时间 (s)   |   青：稳定 RUN50；黄：稳定 RUN30；虚线：上方短时图的取样位置")
+          xlabel="采集时间 (s)")
     a.legend(frameon=False, loc="upper left", ncol=2, fontsize=9)
-    fig.savefig(OUT / "pump_ch05_comb_waveform_and_power.png", dpi=170)
+    fig.savefig(output or OUT / "pump_ch05_comb_waveform_and_power.png", dpi=170)
     plt.close(fig)
 
 
