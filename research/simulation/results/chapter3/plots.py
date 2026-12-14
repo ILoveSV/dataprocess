@@ -1,4 +1,5 @@
 import csv
+import sys
 from pathlib import Path
 import matplotlib.pyplot as plt
 from matplotlib.font_manager import fontManager
@@ -10,6 +11,9 @@ def rows(p):
     with (root/p).open(encoding="utf-8-sig") as f:
         return list(csv.DictReader(f))
 def save(name):
+    if sys.argv[1:] and name not in sys.argv[1:]:
+        plt.close()
+        return
     plt.tight_layout()
     plt.savefig(dest/("ch3_"+name+".pdf"),bbox_inches="tight",pad_inches=.06)
     plt.close()
@@ -69,22 +73,24 @@ ax.add_patch(Polygon([(-.86,0),(.86,0),(.86,1.79),(.27,2.01),(.27,2.1),(-.27,2.1
 for w,z,h in [(.15,1.27,.22),(.12,1,.27)]:
     ax.add_patch(Rectangle((-w/2,z),w,h,fc="#f7c085",ec="#743d20"))
 ax.annotate("密封针板装置",xy=(.07,1.4),xytext=(1.02,1.83),arrowprops=dict(arrowstyle="->"))
-ax.text(0,.45,"盐水  4 S/m",ha="center")
+ax.text(.18,.44,"水体",ha="center")
+ax.plot([-.04,-.04,-1.07,-1.07],[1.13,2.42,2.42,1.83],color="#a73d26",lw=1.3)
+ax.text(-1.07,1.7,"外部电源",ha="center",fontsize=9)
+ax.annotate("高压引线（示意）",xy=(-.46,2.42),xytext=(.78,2.29),arrowprops=dict(arrowstyle="->"))
 ax.plot(2.86,.9,"o",color="#a73d26")
 ax.text(2.86,1.08,"接收点",ha="center")
 arrow((.86,.9),(2.86,.9),"2 m",(0,.13))
 arrow((2.86,0),(2.86,.9),"0.9 m",(.31,0))
 arrow((-.43,0),(-.43,1),"1 m",(-.22,.2))
 ax.plot([-.53,0],[1,1],"k:",lw=.9)
-ax.text(0,2.28,"水塔中心剖面",ha="center")
 save("tower")
+
 ax=panel()
-data=[r for r in rows("tower_4t_geometry/cylindrical_needle_plate_v1/nominal_ball_charge.csv") if float(r["dial_kV"])==10]
-for j,(key,name) in enumerate([("balanced_b_C","对地对称"),("plate_ground_b_C","板接地"),("isolated_b_C","理想隔离")]):
-    ax.semilogy([i+.08*(j-1) for i in range(3)],[float(r[key]) for r in data],"os^"[j],ms=7,label=name)
-ax.set_xticks(range(3),["空气轴向","空气侧向","盐水塔外"])
-ax.set(xlim=(-.5,2.5),ylabel=r"$\|\mathbf{b}\|$ (C)")
-ax.legend(ncol=3,loc="lower center",bbox_to_anchor=(.5,1))
-save("bounds")
+data=[r for r in rows("tower_4t_geometry/cylindrical_needle_plate_v1/nominal_ball_charge.csv")
+      if r["scene"]=="air" and r["probe"]=="axial_reference"]
+u=[float(r["dial_kV"]) for r in data]
+ax.plot(u,[float(r["plate_ground_b_C"])*1e15 for r in data],"o-",color="#196b72")
+ax.set(xticks=u,xlabel="规定针板电压 (kV)",ylabel=r"$\|\mathbf{b}\|$ ($10^{-15}$ C)",ylim=(0,3.6))
+save("air_voltage")
 
 
