@@ -1,4 +1,7 @@
 \chapter{绪论}
+\begingroup
+\clubpenalty=10000
+\widowpenalty=10000
 
 \section{研究背景与问题提出}
 \subsection{水下目标探测与感知的研究背景}
@@ -22,13 +25,11 @@
 从水下电学源及其场分布、实验测量信号的分析与处理两方面组织综述。
 
 \subsection{水下电学源与场分布研究}
-\para{1\quad 船体静态电场及其数值模拟研究}梳理船体静态电场研究由表面电化学计算向外部场分布、等效电源及模型实验验证的发展。
+\para{1\quad 船体电流及其电场特征研究}梳理船体表面电位计算、外部电场模拟和等效电源研究。以轴频电场为例，结合保护回路电流与水中电场的测量结果，介绍船体电流的时间变化及其在周围水域中的表现。
 
-\para{2\quad 轴频电场等时变电场研究}比较保护回路电流与水中电场的实验研究，介绍时变电源模型及流体运动对电化学过程的影响。
+\para{2\quad 运动水体感应电场研究}从运动海水电磁感应和海流输运实测，过渡到分层海洋中的局部流动及航行体尾流实验。
 
-\para{3\quad 运动水体感应电场研究}从运动海水电磁感应和海流输运实测，过渡到分层海洋中的局部流动及航行体尾流实验。
-
-\para{4\quad 分层介质中的电场分布研究}结合 Boyce 的沉积物测量、Zohdy 的电测深研究以及 Loke 和 Lane 的水域电阻率成像研究，说明水层与海底介质的电学性质及几何条件对场分布的影响。由 Woloszyn 等的四层模型过渡到 Schaefer 等利用水面电位求解空气侧电场的研究。简述晴天大气电场、平台影响及海面起伏引起的背景变化。
+\para{3\quad 分层介质中的电场分布研究}结合 Boyce 的沉积物测量、Zohdy 的电测深研究以及 Loke 和 Lane 的水域电阻率成像研究，说明水层与海底介质的电学性质及几何条件对场分布的影响。由 Woloszyn 等的四层模型过渡到 Schaefer 等利用水面电位求解空气侧电场的研究。简述晴天大气电场、平台影响及海面起伏引起的背景变化。
 
 \subsection{信号分析与处理技术研究}
 \para{1\quad 信号分析与特征提取研究}结合实际测量记录，综述时域统计、频谱估计、时频分析、背景抑制及信号成分建模在提取持续与瞬态特征中的应用。
@@ -37,19 +38,71 @@
 
 \para{3\quad 信号检测与识别研究}介绍统计检测、连续记录中的事件与状态识别、虚警与时延评价，结合相关样本研究讨论独立记录对验证结论的影响。
 
-\subsection{国内外研究现状评述}
-综合水下源与空气侧场量的理论联系、受控实验条件下阵列信号的可重复性及连续记录的评价依据，归纳外部物理场与实际输出进行工况对照所需的条件，引出本文的研究问题。
+\section{本文主要研究内容}
+\subsection{研究目的与意义}
+综合水下源与空气侧场量的理论联系、受控实验条件下阵列信号的可重复性及连续记录的评价依据，归纳外部物理场与实际输出进行工况对照所需的条件。
 
-\section{关键科学问题与研究内容}
-\subsection{关键科学问题}
-依次提出四个问题：目标产生何种电学扰动及如何作用于接收端，实际探测系统具有何种响应规律，怎样建立感应电荷表征与实测特征的定量关系，以及怎样从连续信号中识别有效响应。
-\subsection{研究内容与技术路线}
-理论路线依次建立统一源项、源—接收映射及具体场景的接收量表征。实验路线依次组织可控实验、分析多通道输出、建立响应模型并验证实时判据。说明同一实验工况下如何配对仿真接收量与实测特征。
+总体目标放在首段。围绕水下电学活动在空气侧的可观测性，提出描述外部电学作用、表征系统可重复响应以及确定两者可比范围的研究目标。
 
-\section{论文结构安排}
-按七章交代通用理论、场景仿真、实验方法、信号分析、特征识别和结论之间的关系。
+从理论研究的角度说明，在接收条件明确的前提下统一描述外部物理量，有助于比较不同研究场景的计算结果及成立条件。
 
-\section{本章小结}
+从实验研究的角度说明，受控实验和独立记录能够为判断系统响应的重复性与适用条件提供依据。由所需证据引出参考模型和实际感知系统两类研究对象。
+
+\subsection{水下电学特征的理论分析与数值模拟}
+外部物理建模采用通用艇体参考几何和规定源项，研究范围限于水下传导电流经水—气界面影响空气侧电场的通道。艇体计算对应给定的参考场景。
+
+建立水下电学源与空气侧接收量之间的理论关系，明确统一比较所用物理量的含义。开展参考场景与实验场景的数值研究，明确可供对照的物理量与工况。
+
+\subsection{传感器阵列实验与信号处理}
+实验采用受控源和布置于空气侧的极化带效应 MEMS 传感器阵列，简称 TC 传感器阵列。TC1 和 TC2 为两套独立的系统，每套具有 12 个采集通道。本文将阵列及其读出作为一个整体感知系统，采用黑箱方法研究外部激励与通道电压的关系。识别研究以已有实验记录中的响应、状态和事件为对象。
+
+通过受控实验表征 TC 阵列的背景与响应，按共同条件对照计算与实测记录。利用独立记录开展连续响应识别与回放验证，评价结论的适用范围。
+
+\subsection{技术路线与章节安排}
+配合技术路线图分别说明两条研究线。外部物理建模从规定源项和跨介质场求解得到空气侧电场与虚拟接收量。传感器黑箱响应研究从受控实验和背景记录出发，表征 TC 实际输出并开展回放验证。
+
+说明图中虚线所表示的条件对照。两条路线通过共同的激励条件和接收布置联系起来。现有资料支持可比工况下的条件对照，虚拟接收量与通道电压之间的绝对定量关系仍需独立标定。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  box/.style={draw,rounded corners=2pt,align=center,text width=4.45cm,minimum height=7mm,inner sep=2pt},
+  physical/.style={box,fill=blue!5},
+  measured/.style={box,fill=teal!7},
+  common/.style={box,fill=black!4,text width=5.25cm},
+  arrow/.style={-{Stealth[length=1.8mm]},semithick},
+  comparison/.style={arrow,densely dashed}
+]
+\node[common] (need) at (0,0) {水下电学扰动的水面上方感知};
+\node[physical,font=\small\bfseries] (theory) at (-3.10,-1.05) {外部物理建模};
+\node[measured,font=\small\bfseries] (experiment) at (3.10,-1.05) {传感器黑箱响应研究};
+\node[physical] (sources) at (-3.10,-1.95) {代表性源项与跨介质场求解};
+\node[physical] (field) at (-3.10,-2.85) {空气侧电场与虚拟接收量};
+\node[measured] (records) at (3.10,-1.95) {受控工况与 TC 输出记录};
+\node[measured] (response) at (3.10,-2.85) {阵列背景与响应表征};
+\node[measured] (detection) at (3.10,-4.10) {连续识别与回放验证};
+\node[box,fill=black!4,text width=3.90cm] (compare) at (0,-5.00) {可比工况下的条件对照};
+\node[common] (result) at (0,-6.05) {研究结果、验证范围与适用边界};
+\draw[arrow] (need.south) -- ++(0,-0.18) -| (theory.north);
+\draw[arrow] (need.south) -- ++(0,-0.18) -| (experiment.north);
+\draw[arrow] (theory) -- (sources);
+\draw[arrow] (sources) -- (field);
+\draw[arrow] (experiment) -- (records);
+\draw[arrow] (records) -- (response);
+\draw[arrow] (response) -- (detection);
+\draw[comparison] (field.south) -- ++(0,-0.28) -| ([xshift=-0.68cm]compare.north);
+\draw[comparison] (response.south) -- ++(0,-0.28) -| ([xshift=0.68cm]compare.north);
+\draw[arrow] (field.south) |- (result.west);
+\draw[arrow] (detection.south) |- (result.east);
+\draw[arrow] (compare) -- (result);
+\end{tikzpicture}
+\caption{外部物理建模与传感器黑箱响应研究的技术路线。虚线表示可比工况下的条件对照。}
+\end{figure}
+
+第 1 章提出研究问题。第 2 章建立跨介质接收理论，第 3 章开展参考场景与实验场景仿真。第 4 章介绍实验平台与测量条件，第 5 章表征阵列背景和响应并对照可比工况下的计算与实测结果。第 6 章研究连续识别与回放验证，第 7 章总结研究结论、适用范围与展望。
+
+\par\endgroup
 
 \chapter{源模型与源—接收映射理论}
 
