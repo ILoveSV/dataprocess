@@ -14,44 +14,327 @@
 
 本章采用两套极化带效应 MEMS 传感器阵列搭建实验平台，配合多通道信号采集系统，开展上述三类等效实验，获取不同激励条件及空间布置下的实验数据，为后续感知信号的特征分析、响应建模及实时识别研究提供实验基础。
 
-\section{实验系统及测量方法}
-\subsection{感知阵列与实验平台}
-实验采用两套可独立移动的感知阵列，分别编号为TC1和TC2。图\ref{fig:ch4-arrays}为两套阵列的外观。TC1采用黑色弧形结构，TC2采用黄色展开式结构。两套阵列分别安装在支撑平台上，可以单独使用，也可布置在同一实验场地的两个位置。进行换位实验时，保持激励装置的位置和操作顺序不变，交换两套接收设备，使同一位置分别获得两套阵列的测量记录。
+\section{实验平台与信号采集系统}
+\subsection{实验平台的总体组成}
+
+为开展不同类型电学激励下的感知实验，本课题搭建了一套可根据实验场景灵活布置的电学感知实验平台。如图\ref{fig:ch4-platform}所示，实验平台主要由实验信号源、极化带效应传感器阵列、多通道数据采集设备及上位机组成。
+
 \begin{figure}[htbp]
 \centering
-\begin{minipage}[b]{0.48\linewidth}
+\begin{tikzpicture}[font=\small,box/.style={draw=black!70,minimum height=7mm,minimum width=37mm,fill=black!3},link/.style={-{Stealth[length=2mm]},semithick}]
+\node[box] (h) at (-4,0) {高压放电装置};
+\node[box] (e) at (0,0) {电化学装置};
+\node[box] (p) at (4,0) {水循环装置};
+\node[draw,rounded corners=2pt,fit=(h)(e)(p),inner sep=3mm,label=above:{实验信号源（按实验选用）}] (src) {};
+\foreach \x/\id in {-3/1,3/2}{
+  \node[box,minimum width=46mm] (t\id) at (\x,-1.85) {TC\id{} 传感器阵列};
+  \node[box,minimum width=46mm] (d\id) at (\x,-3.25) {多通道数据采集设备};
+  \draw[link,dashed] (src.south -| t\id) -- node[right,font=\footnotesize]{电场作用} (t\id);
+  \draw[link] (t\id) -- node[right,font=\footnotesize]{12路模拟电压} (d\id);
+}
+\node[box,minimum width=106mm] (pc) at (0,-4.65) {上位机（波形显示与数据存储）};
+\foreach \i in {1,2}{\draw[link] (d\i) -- node[right,font=\footnotesize]{数字信号} (pc.north -| d\i);}
+\end{tikzpicture}
+\caption{电学感知实验平台总体结构示意图}
+\label{fig:ch4-platform}
+\end{figure}
+
+根据所模拟的电学活动及其介质环境，实验分别采用高压放电装置、电化学装置和水循环装置作为实验信号源。高压放电装置采用密封结构，可分别置于空气和水体中，便于比较同一信号源在不同介质环境下引起的阵列响应。电化学实验采用矩形水箱作为实验水域，由外部电源、浸入水中的电极及电极间的水体构成电流回路。水循环实验中，储水桶、水泵及管路构成循环回路，通过变频器调节水泵转速，改变回路内水体的流动状态。
+
+三类实验所用装置的尺寸及场地条件差异较大。为便于调整信号源与接收端的相对位置，传感器阵列及其配套设备安装在独立的可移动支撑平台上。开展水下电学激励实验时，阵列布置在水体外部的空气中，以非接触方式感知水下电学活动引起的电场变化。在移动信号源实验中，接收平台保持固定，放电装置沿预定路径移动，阵列连续记录信号源运动过程中各通道的响应。
+
+接收端配置两套独立的极化带效应 MEMS 传感器阵列系统，分别记为TC1和TC2，每套系统具有12个电压输出通道。两套阵列可单独使用，也可分别布置在同一信号源附近的两个位置，同时记录同一激励过程。交换两套阵列的位置后重复实验，可分别比较同一阵列在不同位置的响应以及两套阵列在同一位置的响应，考察接收位置和阵列个体差异对测量结果的影响。
+
+图\ref{fig:ch4-platform-site}为水塔实验中两套阵列的现场布置。密封放电装置置于水塔内，TC1和TC2分别布置在水塔外的两个接收位置。两套阵列各自连接配套的数据采集设备，将各通道输出的模拟电压信号转换为数字信号，传输至上位机进行实时显示与存储。
+
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth,height=.225\textheight,keepaspectratio]{../../pictures/thesis-ch4/IMG_20260731_155827.jpg}
-\par\small （a）TC1
-\end{minipage}\hfill
-\begin{minipage}[b]{0.48\linewidth}
+\begin{tikzpicture}[font=\small]
+\node[inner sep=0] (photo) {\includegraphics[width=.75\linewidth]{../../pictures/thesis-ch4/IMG_20261126_161734.jpg}};
+\begin{scope}[shift={(photo.south west)},x={(photo.south east)},y={(photo.north west)}]
+\foreach \x/\y/\txt in {.15/.40/TC1阵列,.50/.84/实验水塔,.86/.40/TC2阵列}{
+  \draw[white,line width=1.6pt] (\x,\y) -- ++(0,-.09);
+  \draw[-{Stealth[length=2mm]}] (\x,\y) -- ++(0,-.09);
+  \node[fill=white,inner sep=3pt,anchor=south] at (\x,\y) {\txt};
+}
+\end{scope}
+\end{tikzpicture}
+\caption{水塔实验中两套传感器阵列的现场布置}
+\label{fig:ch4-platform-site}
+\end{figure}
+
+在设备启停或运行状态切换过程中，采集系统连续记录各通道的输出，保留状态变化前后的背景信号及过渡过程中的阵列响应。实验时同步登记信号源的运行参数、操作时刻和空间布置，以便将多通道电压记录与相应的实验工况逐一对应。
+
+\subsection{极化带效应传感器阵列}
+TC1和TC2均采用极化带效应 MEMS 传感器芯片。为在有限的安装空间内布置多个感测单元，两套阵列均将中部的弧形结构与两侧的平面结构组合安装在同一底座上。图\ref{fig:ch4-arrays}给出了两套阵列的实物及相应的俯视示意图。TC1的中部弧面向两侧回弯，两侧面板靠近中部，整体布置较为紧凑。TC2的两侧面板向外展开，沿底座横向分布，面板与中部弧面之间留有间隙。
+
+图中以中部弧面的曲率中心$O$为参考点，取通过$O$且平行于底座长边的直线为横轴，垂直于横轴并指向阵列前方（图中下方）的射线为参考轴。左右两侧面板在水平面上的投影与横轴的锐角分别记为$\theta_{\mathrm L}$和$\theta_{\mathrm R}$。设信号源中心在水平面上的投影为$B$，则线段$OB$的长度$r$表示水平参考距离，参考轴与$OB$之间的夹角$\beta$表示信号源的方位角。移动实验中，阵列的安装姿态保持固定，$r$和$\beta$随信号源位置变化。
+
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth,height=.225\textheight,keepaspectratio]{../../pictures/thesis-ch4/IMG_20261125_234824.jpg}
-\par\small （b）TC2
-\end{minipage}
-\caption{两套感知阵列的实物外观}
+\foreach \id/\pic/\paneltag in {1/20260731_155827/a,2/20261125_234824/b}{%
+\begin{minipage}[b]{.485\linewidth}\centering
+\includegraphics[width=\linewidth]{../../pictures/thesis-ch4/IMG_\pic.jpg}
+\par\smallskip
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+panel/.style={draw=teal!75!black,line width=2.7pt,line cap=round},
+guide/.style={draw=red!70!black,densely dashed,thin},
+ang/.style={draw=blue!70!black,thin,-{Stealth[length=1.2mm]}},
+lab/.style={text=blue!70!black,inner sep=1pt}]
+\path[use as bounding box] (-3.2,-3.42) rectangle (3.2,1.26);
+\draw[gray!65,rounded corners=2pt,fill=black!2] (-2.94,-1.35) rectangle (2.94,1.06);
+\draw[gray,dash dot] (-2.88,0)--(2.88,0);
+\draw[guide,-{Stealth}] (0,1.03)--(0,-2.94) node[below,black,font=\footnotesize]{参考轴};
+\ifnum\id=1
+  \draw[line width=2.2pt] (225:.75) arc (225:-45:.75);
+  \def\tilt{68}\def\panelx{1.91}\def\len{1.75}\def\py{-.84}\def\psy{1}
+\else
+  \draw[line width=2.2pt] (205:.82) arc (205:335:.82);
+  \def\tilt{30}\def\panelx{2.73}\def\len{1.94}\def\py{-.93}\def\psy{1}
+\fi
+\foreach \side/\name in {-1/L,1/R}{
+  \begin{scope}[shift={({\side*\panelx},\py)},xscale={-\side},yscale=\psy]
+    \draw[guide] (0,0)--(1.36,0);
+    \draw[panel] (0,0)--(\tilt:\len);
+    \draw[ang] (.64,0) arc(0:\tilt:.64);
+    \node[lab] at ({.5*\tilt}:1.02) {$\theta_{\mathrm \name}$};
+  \end{scope}
+}
+\draw[guide] (0,0)--(2.18,-2.64) node[pos=.74,above right,black,inner sep=1pt] {$r$};
+\draw[ang] (0,-1.46) arc(-90:-50.45:1.46);
+\node[lab] at (-70:1.77) {$\beta$};
+\fill (0,0) circle(1.4pt) node[above left,inner sep=2pt] {$O$};
+\draw[thick] (2.18,-2.64) circle(.38);
+\fill (2.18,-2.64) circle(1.4pt) node[right=11pt] {$B$};
+\node[font=\footnotesize] at (2.18,-3.26) {信号源};
+\end{tikzpicture}
+\par\small （\paneltag）TC\id
+\end{minipage}\ifnum\id=1\hfill\fi}
+\caption{两套传感器阵列的实物及面板倾角与信号源相对位置的俯视示意图（非等比例）}
 \label{fig:ch4-arrays}
 \end{figure}
 
-\subsection{信号采集与时间基准}
-每套阵列的十二路电压输出经读出电路接入带BNC接口的NI 9222采集模块，采集机箱为NI cDAQ-9188。上位机完成参数设置、波形显示和原始数据存储。图\ref{fig:ch4-acq}给出了单套接收平台与上位机的连接布置。每通道采样率设为400~kSa/s，相邻样点的时间间隔为$2.5~\mu\mathrm{s}$。同一次采集的十二路电压及其通道标识、起始时间和采样间隔写入TDMS文件。
+传感器芯片与配套开发板相连，各开发板的输出经导线接至转接板，再由转接板分路引出。图\ref{fig:ch4-board}所示接线箱内，开发板分列于两侧，中央的绿色转接板将两侧的信号线集中引至接线端子。按照片所示方向，左侧开发板由下至上编号为1至4，右侧由下至上编号为5至8。各路输出线从箱体上方引出，汇成线束后接至通道接线板。
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[b]{.47\linewidth}\centering
+\includegraphics[height=5.35cm,angle=0,trim=0 90 0 100,clip]{../../pictures/thesis-ch4/tc-board.jpg}
+\par\small （a）接线箱内部
+\end{minipage}\hfill
+\begin{minipage}[b]{.51\linewidth}\centering
+\begin{tikzpicture}[font=\footnotesize]
+\draw[fill=green!6] (-1.3,0) rectangle (1.3,4.12);
+\node[fill=white,inner sep=2pt] at (0,1.9) {转接板};
+\foreach \j in {1,...,4}{
+  \pgfmathtruncatemacro{\k}{\j+4}
+  \foreach \s/\n in {-1/\j,1/\k}{
+    \node[draw,fill=black!5,minimum width=1.58cm,minimum height=6mm] at (2.37*\s,\j-.5) {开发板\,\n};
+    \draw (1.58*\s,\j-.5) -- ({\s*(.65+.14*\j)},\j-.5) -- ({\s*(.65+.14*\j)},3.93);
+    \fill ({\s*(.65+.14*\j)},3.93) circle (1.2pt);
+  }
+}
+\draw[-{Stealth},semithick] (0,4.12)--(0,4.63) node[above]{至通道接线板};
+\end{tikzpicture}
+\par\small （b）板端编号与引线示意
+\end{minipage}
+\caption{开发板与转接板的连接及板端编号}
+\label{fig:ch4-board}
+\end{figure}
+
+图\ref{fig:ch4-patch}为通道接线板的实物。由开发板引出的多路信号线经转接板汇集后，分别接入底板边缘的接线端子。底板上的印制线路将各路信号引至排针接口，与上层跳线板连接。跳线板上的排针按组排列，通过在相应位置插接跳线帽，选通所需的信号通路。各路信号经接线板引出后，通过BNC接头接入采集模块的模拟输入端。
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[b]{.485\linewidth}\centering
+\includegraphics[angle=90,width=\linewidth]{../../pictures/de577e6ba25b96b29cdffb24032ce1d6.jpg}
+\par\small （a）接线底板及端子
+\end{minipage}\hfill
+\begin{minipage}[b]{.485\linewidth}\centering
+\includegraphics[angle=90,width=\linewidth]{../../pictures/c930fe84d0064f1be8d17f17b3b73dd8.jpg}
+\par\small （b）安装跳线板后的接线状态
+\end{minipage}
+\caption{阵列输出信号的通道接线板}
+\label{fig:ch4-patch}
+\end{figure}
+
+图\ref{fig:ch4-wiring}给出了从传感器芯片到上位机的信号传输过程。每套接收系统配备一台NI cDAQ-9188采集机箱，机箱内安装三块NI 9222采集模块，每块模块设有四路模拟输入。各路电压信号在采集模块中完成模数转换，采集机箱通过以太网线与上位机连接，将数字化后的多通道数据传送至上位机。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,b/.style={draw,fill=black!3,minimum height=9mm,minimum width=18mm,align=center},a/.style={-{Stealth[length=1.6mm]},semithick}]
+\node[b] (c) at (0,0) {传感器芯片};
+\node[b] (d) at (2.48,0) {开发板};
+\node[b] (w) at (5,0) {转接板};
+\node[b] (j) at (8.22,0) {通道接线板};
+\node[b] (m) at (8.22,-1.65) {NI 9222采集模块};
+\node[b] (box) at (3.82,-1.65) {NI cDAQ-9188机箱};
+\node[b] (u) at (0,-1.65) {上位机};
+\draw[a] (c)--(d);\draw[a] (d)--(w);
+\draw[a] (w)--node[above,font=\footnotesize]{线束}(j);
+\draw[a] (j)--node[right,font=\footnotesize]{BNC}(m);
+\draw[a] (m)--(box);
+\draw[a] (box)--node[above,font=\footnotesize]{网线}(u);
+\end{tikzpicture}
+\par\medskip
+\begin{minipage}[b]{.36\linewidth}\centering
+\includegraphics[height=3.65cm]{../../pictures/thesis-ch4/tc-module.jpg}
+\par\small （a）NI 9222采集模块
+\end{minipage}\hfill
+\begin{minipage}[b]{.62\linewidth}\centering
+\includegraphics[height=3.65cm]{../../pictures/thesis-ch4/tc-chassis.jpg}
+\par\small （b）采集机箱及模块接线
+\end{minipage}
+\caption{阵列信号传输路径及数据采集设备}
+\label{fig:ch4-wiring}
+\end{figure}
+
+图\ref{fig:ch4-board}中的编号用于标识接线箱内的板端位置。实验数据按采集文件中的通道顺序统一记为CH1至CH12。以$y_k(t)$表示第$k$个通道在时刻$t$的输出电压，则单套阵列的输出可表示为
+\begin{equation}
+\boldsymbol{y}(t)=\bigl[y_1(t),\,y_2(t),\,\ldots,\,y_{12}(t)\bigr]^{\mathrm T}.
+\label{eq:ch4-array-voltage}
+\end{equation}
+两套阵列共同参与实验时，分别用$\boldsymbol{y}_{\mathrm{TC1}}(t)$和$\boldsymbol{y}_{\mathrm{TC2}}(t)$表示各自的输出。各通道的原始电压分别保存，便于比较同一激励过程中不同通道的波形、幅值和响应时刻。
+
+\subsection{多通道信号采集系统}
+\noindent\textbf{（1）采集软件与波形显示}
+
+实验采用SyncDAQ多通道同步数据采集系统V3.1作为上位机软件。图\ref{fig:ch4-acq}给出了单套接收平台与上位机的现场布置。上位机通过以太网与NI cDAQ-9188机箱通信，接收三块采集模块输出的12路电压数据。软件界面设有“采集”“存储”和“显示”三个菜单，分别用于设置采集通道及采样率、配置数据文件的保存方式和调整波形显示。
 \begin{figure}[htbp]
 \centering
 \begin{minipage}[b]{0.68\linewidth}
 \centering
-\includegraphics[width=\linewidth,height=.225\textheight,keepaspectratio]{../../pictures/thesis-ch4/IMG_20261110_115432.jpg}
+\includegraphics[width=\linewidth,height=.225\textheight,keepaspectratio]{../../pictures/thesis-ch4/tc2-pump-site.jpg}
 \par\small
 \end{minipage}
-\caption{感知阵列、采集设备及上位机的现场布置}
+\caption{水循环实验中TC2阵列与上位机的现场布置}
 \label{fig:ch4-acq}
 \end{figure}
 
-同一文件内各通道共享采样序号。以采集起点为零时刻，第$n$个样点对应的时间为$t_n=n/f_s$，其中$n$从零开始，$f_s$为每通道采样率。两套设备分别记录时，按实验批次、位置、档位和重复次序配对。对于没有共同硬件触发的记录，跨设备比较采用同一工况下各自的统计量，瞬态时间差则在同一采集文件内部计算。
+图\ref{fig:ch4-syncdaq}为实验中使用的波形显示界面。16个波形窗口按四行四列排列，单套阵列的12路电压信号依次显示在前三行。各窗口采用相同的时间范围，便于在设备启停或信号源移动过程中同时观察各通道波形的变化。
 
-\subsection{对照条件与记录单位}
-各组实验在改变激励状态前后保留相应的背景记录。水循环系统区分环境背景和变频器通电停机，放电装置区分普通背景和电源开启背景。这样的分组保留了供电设备自身对接收信号的影响。对于连续操作，计划切换时刻从采集起点量取，实际接收波形中的变化时刻在后续分析中单独提取。
+各通道的直流电平和电压波动范围相差较大。以图\ref{fig:ch4-syncdaq}中的通道7和通道8为例，两者的纵轴范围分别为4.92～4.96~V和0.20～0.30~V。若采用统一的电压量程显示两路波形，叠加在直流电平上的微小波动将难以分辨。各窗口分别设置纵轴范围后，可在保留直流电平信息的同时观察波形细节。
 
-实验数据按装置、工况、设备编号和重复序号整理。一次操作若由TC1和TC2同时记录，产生两份阵列记录；连续采集过程中自动分割的文件按时间顺序拼接。下文分别使用阵列记录数、操作次数和移动趟数描述数据规模。
+\begin{figure}[htbp]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\large,inner sep=0pt]
+\definecolor{framegray}{RGB}{222,222,222}
+\definecolor{scopegreen}{RGB}{33,78,52}
+\filldraw[fill=framegray,draw=gray] (0,0) rectangle (40,23.8);
+\fill[white] (.02,22.94) rectangle (39.98,23.78);
+\fill[black!5] (.02,22.24) rectangle (39.98,22.94);
+\draw[gray] (0,22.24)--(40,22.24);
+\fill[blue!65!black] (.19,23.09) rectangle (.72,23.62);
+\draw[white,line width=1pt] (.23,23.34)--(.32,23.34)--(.4,23.54)--(.49,23.17)--(.56,23.34)--(.68,23.34);
+\node[anchor=west] at (.94,23.35) {多通道同步数据采集系统 V3.1};
+\draw[semithick] (35.6,23.35)--(35.94,23.35) (37.23,23.2) rectangle (37.55,23.52) (38.98,23.2)--(39.3,23.52) (39.3,23.2)--(38.98,23.52);
+\node at (.74,22.59){采集};
+\node at (2.23,22.59){存储};
+\node at (3.72,22.59){显示};
+\pgfmathsetseed{126}
+\foreach \ch/\ticks/\base/\top in {
+1/{4.98,4.99,5,5.01,5.02,5.03}/.16/.80,
+2/{4.95,4.96,4.97,4.98,4.99}/.02/.78,
+3/{5,5.01,5.02,5.03,5.04}/.09/.94,
+4/{4.99,5,5.01,5.02,5.03}/.08/.86,
+5/{4.96,4.97,4.98,4.99,5,5.01}/.15/.85,
+6/{4.94,4.95,4.96,4.97,4.98,4.99}/.19/.84,
+7/{4.92,4.93,4.94,4.95,4.96}/.04/.85,
+8/{0.2,0.22,0.24,0.26,0.28,0.3}/0/1,
+9/{5.01,5.02,5.03,5.04,5.05}/.07/.89,
+10/{4.94,4.95,4.96,4.97,4.98}/.19/.96,
+11/{5.02,5.04,5.06,5.08,5.10,5.12}/.09/.85,
+12/{4.92,4.93,4.94,4.95,4.96,4.97}/.2/.86,
+13/{-10,-5,0,5,10}/0/0,14/{-10,-5,0,5,10}/0/0,
+15/{-10,-5,0,5,10}/0/0,16/{-10,-5,0,5,10}/0/0}{
+\begin{scope}[shift={({.18+9.91*mod(\ch-1,4)},{.18+5.48*(3-floor((\ch-1)/4))})}]
+\draw[white,thick] (0,0)--(0,4.87)--(9.89,4.87);
+\draw[black!55,thick] (0,0)--(9.89,0)--(9.89,4.87);
+\node at (4.95,5.16){通道 \ch};
+\node[rotate=90] at (.27,2.99){Voltage(V)};
+\node at (5.62,.32){Time(s)};
+\begin{scope}[shift={(1.72,1.25)}]
+\fill[black] (0,0) rectangle (7.83,3.38);
+\draw[scopegreen!45!black,xstep=.1566,ystep=.169,line width=.35pt] (0,0) grid (7.83,3.38);
+\pgfmathtruncatemacro{\nt}{dim({\ticks})-1}
+\foreach \val [count=\q from 0] in \ticks {
+\draw[scopegreen] (0,{3.38*\q/\nt})--++(7.83,0);
+\draw (0,{3.38*\q/\nt})--++(-.09,0) node[anchor=east,xshift=-2pt]{\val};}
+\ifnum\ch<13
+\foreach \xx/\str in {0/0,3.915/0.05,7.83/0.1}{
+\draw[scopegreen] (\xx,0)--++(0,3.38);
+\draw (\xx,0)--++(0,-.11) node[below=3pt]{\str};}
+\ifnum\ch=8
+\fill[white] plot[domain=0:1,samples=185] ({7.83*\x},{1.78+.92*cos(1800*\x+65)+.31*rnd})
+ -- plot[domain=1:0,samples=185] ({7.83*\x},{1.56+.92*cos(1800*\x+65)-.31*rnd}) --cycle;
+\else
+\pgfmathsetmacro{\modamp}{ifthenelse(\ch==2 || \ch==4,.42,0)}
+\pgfmathsetmacro{\noiseamp}{ifthenelse(\ch==10,.23,.08)}
+\fill[white] plot[domain=0:1,samples=157] ({7.83*\x},{3.38*\top+\noiseamp*(rnd-.5)+.33*\modamp*abs(sin(3600*\x))})
+ -- plot[domain=1:0,samples=157] ({7.83*\x},{3.38*\base+\noiseamp*(rnd-.5)+\modamp*abs(sin(3600*\x))^4}) --cycle;
+\fi
+\else
+\foreach \q in {0,...,10}{
+\draw[scopegreen] ({.783*\q},0)--++(0,3.38);
+\draw ({.783*\q},0)--++(0,-.11) node[below=3pt,font=\sffamily\normalsize]{\q\ifnum\q>0 0\fi};}
+\fi
+\end{scope}
+\end{scope}}
+\end{tikzpicture}}
+\caption{SyncDAQ采集界面示意图}
+\label{fig:ch4-syncdaq}
+\end{figure}
+
+\newpage
+\noindent\textbf{（2）数据存储与时间基准}
+
+SyncDAQ采用技术数据管理流式（Technical Data Management Streaming，TDMS）格式保存实验数据。每个采集分卷由同名的主文件和索引文件组成。\texttt{.tdms}主文件按段写入各通道的电压采样值及描述这些数据的属性信息。\texttt{.tdms\_index}索引文件保留各段的文件头和元数据，供读取程序定位主文件中的数据段，无需重复存储电压采样值。\footnote{参见NI技术文档\href{https://www.ni.com/en/support/documentation/supplemental/07/tdms-file-format-internal-structure.html}{\textit{TDMS File Format Internal Structure}}。}
+
+主文件按文件、通道组和通道三个层次组织数据。以2026年12月9日TC1的一次采集为例，主文件和索引文件的大小分别为$562\,967\,548$字节和$115\,516$字节。主文件包含一个名为“未命名”的通道组，组内12个通道分别存储一路双精度浮点型电压序列。表\ref{tab:ch4-tdms}列出了该文件的属性及第一个通道的参数。
+
+\begin{table}[htbp]
+\centering
+\caption{TC1实验记录的TDMS文件结构与通道属性}
+\label{tab:ch4-tdms}
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+对象或属性 & 文件中的取值 & 含义 \\
+\midrule
+文件属性 \texttt{name} & \texttt{20261209162603.663218-1} & 文件标识，与主文件名相同 \\
+通道组 & 未命名 & 包含12路电压记录，无附加组属性 \\
+通道名 & \texttt{cDAQ9188-1855C19Mod1/ai0} & 组内第一个通道的名称 \\
+\midrule
+\texttt{NI\_ChannelName} & \texttt{cDAQ9188-1855C19Mod1/ai0} & 采集机箱、模块及模拟输入端口标识 \\
+\texttt{NI\_UnitDescription} & \texttt{Volts} & 采集通道的物理单位说明 \\
+\texttt{unit\_string} & \texttt{Volts} & 波形数值的单位字符串 \\
+\texttt{wf\_start\_time} & 2026-12-09 08:26:03.891207 & 波形起始时刻（UTC） \\
+\texttt{wf\_start\_offset} & $0~\mathrm{s}$ & 波形横轴起点的相对偏移量 \\
+\texttt{wf\_increment} & $2.5\times10^{-6}~\mathrm{s}$ & 相邻采样点的时间间隔 \\
+\texttt{wf\_samples} & $17\,749$ & 该记录首个有效波形块的采样点数 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+通道属性中的\texttt{Mod1}至\texttt{Mod3}对应三块采集模块，每块模块的四路模拟输入依次标记为\texttt{ai0}至\texttt{ai3}。部分批次采用“通道1”等名称标识组内通道，仍可根据\texttt{NI\_ChannelName}查得其物理输入端口。
+
+连续采集时，同一通道的电压序列分多次写入主文件。表\ref{tab:ch4-tdms}所列记录中，第一个有效数据块每通道包含$17\,749$个采样点，第二个数据块包含$34\,133$个采样点。读取全部数据段后，每通道共有$5\,863\,042$个采样点。因此，计算记录时长时取完整通道的序列长度$N$，直接使用属性\texttt{wf\_samples}会低估该记录的时长。
+
+\newpage
+实验采用的每通道采样率为$f_s=400~\mathrm{kSa/s}$，对应采样间隔$\Delta t=1/f_s=2.5~\mu\mathrm{s}$。图\ref{fig:ch4-syncdaq}中$0.1~\mathrm{s}$的显示时段对应每通道$4\times10^4$个采样点，而上述文件的记录时长$N\Delta t$约为$14.66~\mathrm{s}$。
+
+以单套阵列开始采集的时刻为时间原点，将同一采样时刻的12路电压按通道顺序排列，可得式\eqref{eq:ch4-array-voltage}所示阵列输出的离散形式
+\begin{equation}
+  \boldsymbol{y}[n]=\bigl[y_1(t_n),\,y_2(t_n),\,\ldots,\,y_{12}(t_n)\bigr]^{\mathrm T},
+  \qquad t_n=n\Delta t,\quad n=0,1,\ldots,N-1,
+  \label{eq:ch4-sampled-voltage}
+\end{equation}
+式中，$N$为每通道的采样点数。沿采样序号依次读取某一通道的电压值，可还原该通道的时域波形。若同一套阵列中两个通道的响应分别出现在第$n_1$和第$n_2$个采样点，则相应的时间差为$(n_2-n_1)\Delta t$。
+
+TC1和TC2分别记录各自的采集起始时间。两套系统独立启动时，相同采样序号所对应的实际时刻可能存在偏差。因此，两套阵列的记录按实验工况和重复次序配对，比较同一次实验中两套阵列的输出特征。对于未采用共同硬件触发的实验，通道间响应时间差的计算限于同一套阵列。
 
 \section{水循环系统运行状态实验}
 \subsection{循环回路与接收位置}
