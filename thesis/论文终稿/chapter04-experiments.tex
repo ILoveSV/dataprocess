@@ -363,8 +363,9 @@ TC1和TC2分别记录各自的采集起始时间。两套系统独立启动时�
 
 图\ref{fig:ch4-pump-layout}给出了水循环回路与接收测线的相对位置。测线沿桶壁外法线向外延伸，以桶壁与测线的交点为测距起点，接收位置至桶壁的水平距离记为$d$。阵列朝向储水桶，接收高度为0.5~m。改变测距时，沿测线移动接收平台，水泵、储水桶和回水管路保持原位。各批次沿同一测线选取其中三个位置进行测量。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
+\scalebox{0.8}{%
 \begin{tikzpicture}[font=\small,flow/.style={-{Stealth},thick,blue!55!black},unit/.style={draw,fill=black!4,minimum height=7mm,minimum width=16mm}]
 \draw[thick] (-1,1.15)--(-1,-1)--(1,-1)--(1,1.15);
 \fill[blue!9] (-.98,-.98) rectangle (.98,.62);
@@ -391,9 +392,11 @@ TC1和TC2分别记录各自的采集起始时间。两套系统独立启动时�
 \node at (2.6,-1.52){（a）水循环回路};
 \node at (10.3,-1.52){（b）测点布置（俯视）};
 \end{tikzpicture}
+}
 \caption{水循环回路与接收测点布置示意图}
 \label{fig:ch4-pump-layout}
 \end{figure}
+\FloatBarrier
 
 \subsection{不同运行工况下的稳态测量}
 
@@ -412,6 +415,7 @@ P1b & TC1 & 2、3、4 & 0、30、50 & 9\\
 \bottomrule
 \end{tabular}
 \end{table}
+\FloatBarrier
 
 表中0~Hz表示变频器已通电、水泵停止运行。此时管路中无水泵驱动的持续水流，变频器及其配套电路仍处于通电状态。为考察供电设备对背景信号的影响，供电及运行状态对照实验（P2）增加了变频器未通电时的环境背景测量。TC2与TC1分时测量，各自完成环境背景、变频器通电停泵、30~Hz运行和50~Hz运行四种状态的测量。前两种状态下水泵均保持静止，二者之间的差别在于变频器是否通电。以通电停泵状态为参照，则可进一步考察电机带动水体循环时接收信号的变化。
 
