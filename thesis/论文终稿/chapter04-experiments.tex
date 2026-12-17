@@ -724,6 +724,19 @@ E3在1~A和3~A两档分别重复采集，以比较相同设置下不同次测量
 \label{fig:ch4-battery}
 \end{figure}
 
+图\ref{fig:ch4-boost}给出了从壳内取出的升压与倍压组件。左侧为带有分段绕组的升压变压器，绕组引线接至右侧的条形倍压电路板。电路板上的二极管和电容沿板长方向依次排列，构成多级整流倍压电路。工作时，电池为前级驱动电路供电，变压器将驱动电压升高，倍压电路再通过电容的逐级充放电在输出端建立高压。实验记录的供电档位对应升压前的输入电压，不能直接作为放电间隙两端的电压。
+
+\begin{figure}[htbp]
+\centering
+\resizebox{.76\linewidth}{!}{%
+\begin{tikzpicture}
+\clip (-2.9,-1.96) rectangle (3.85,.52);
+\node[inner sep=0,rotate=111] at (0,0) {\includegraphics[height=10cm]{figs/ch04-boost.jpg}};
+\end{tikzpicture}}
+\caption{高压发生模块的升压变压器与倍压电路板}
+\label{fig:ch4-boost}
+\end{figure}
+
 为确定通电前后波形的记录方式，首先将TC2布置在距装置2~m处，分别从装置正面和侧面进行通断测量。短时和长时测量中，装置循环工作的时段分别约为20~s和60~s，各获得5份和4份记录。另有两份记录在同一次采集中先后安排背景和工作时段，其中一份先记录背景，另一份先记录装置工作过程。连同两份独立背景，共获得13份记录。两种操作顺序使工作时段分别处在记录的前部和后部，便于考察通断时刻附近的变化与整段波形缓慢漂移之间的差别。
 
 \subsection{空气中的供电档位与距离对照}
@@ -889,39 +902,55 @@ $-3$ & 0 & 3 & 2 & 1\\
 \section{密封针板高压放电实验}
 电池供电实验中，调节的是高压发生模块的直流输入电压。为考察阵列在不同高压激励下的瞬态响应，本组实验采用外接高压电源，以电源输出电压的设定值划分档位。实验先在空气中对固定位置的针板装置分档加压，再将同一装置移入盐水塔，在塔外记录阵列输出。
 
+\newpage
 \subsection{针板结构与供电回路}
-双圆柱壳体将针尖和穿孔金属板封装在同一气腔内。装置浸入盐水后，水体与壳体外表面接触，针尖与金属板之间仍为气体间隙。图\ref{fig:ch4-detail}展示了装置外壳、开盖后的气腔以及端盖上的穿孔金属板。根据卡尺照片，金属板外接尺寸约为$48.17~\mathrm{mm}\times42.23~\mathrm{mm}$。装置闭合后，电极间隙由两端安装位置共同决定，第3章采用照片估计的轴向净距建立几何模型。
-\begin{figure}[htbp]
+图\ref{fig:ch4-detail}给出了双圆柱密封装置的外形和内部结构。图中（b）为粗圆柱端盖打开后的视图。针板电极安装在细圆柱内，针状电极由筒内支座固定，针尖沿轴向指向端盖上的穿孔金属板。由图中（c）和（d）可见，针尖伸出支座端面，钢尺沿筒壁伸入，用于查看针尖相对筒口的位置。根据卡尺读数，穿孔金属板的外接尺寸约为$48.17~\mathrm{mm}\times42.23~\mathrm{mm}$。端盖闭合后，针尖与金属板相对安装，二者之间的轴向净距由针尖位置和金属板装入深度共同决定。装置浸入盐水后，壳体将该气体间隙与外部水体隔开。
+\begin{figure}[!ht]
 \centering
-\begin{minipage}[b]{0.45\linewidth}
+\begin{minipage}[b]{.60\linewidth}
 \centering
-\includegraphics[width=\linewidth,height=.225\textheight,keepaspectratio]{../../pictures/thesis-ch4/IMG_20261210_170355.jpg}
+\includegraphics[width=\linewidth,height=.19\textheight,keepaspectratio]{../../pictures/thesis-ch4/IMG_20261210_170355.jpg}
 \par\small （a）外壳与引线
 \end{minipage}\hfill
-\begin{minipage}[b]{0.25\linewidth}
+\begin{minipage}[b]{.36\linewidth}
 \centering
-\includegraphics[width=\linewidth,height=.225\textheight,keepaspectratio]{../../pictures/thesis-ch4/IMG_20261210_170801.jpg}
-\par\small （b）内部气腔
+\includegraphics[width=\linewidth,height=.19\textheight,keepaspectratio]{../../pictures/thesis-ch4/IMG_20261210_170801.jpg}
+\par\small （b）粗圆柱开盖视图
+\end{minipage}\par\medskip
+\begin{minipage}[b]{.32\linewidth}
+\centering
+\includegraphics[width=\linewidth]{figs/ch04-tip.jpg}
+\par\small （c）细圆柱内的针尖
 \end{minipage}\hfill
-\begin{minipage}[b]{0.25\linewidth}
+\begin{minipage}[b]{.32\linewidth}
 \centering
-\includegraphics[width=\linewidth,height=.225\textheight,keepaspectratio]{../../pictures/thesis-ch4/IMG_20261210_171931.jpg}
-\par\small （c）穿孔金属板
+\includegraphics[width=\linewidth]{figs/ch04-tip-scale.jpg}
+\par\small （d）针尖位置测量
+\end{minipage}\hfill
+\begin{minipage}[b]{.32\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=.255\textheight,keepaspectratio]{../../pictures/thesis-ch4/IMG_20261210_171931.jpg}
+\par\small （e）穿孔金属板
 \end{minipage}
-\caption{双圆柱密封针板装置及内部电极}
+\caption{双圆柱密封装置及细圆柱内的针板电极}
 \label{fig:ch4-detail}
 \end{figure}
-
 \subsection{空气与水塔中的接收布置}
-空气放电实验（H1）中，装置水平放置在推车上，接收位置沿装置轴向距前缘1~m、离地0.9~m，如图\ref{fig:ch4-air}所示。针尖接外部高压电源输出端，金属板、电源及相关金属外壳接地。各档测量期间装置与阵列的相对位置保持不变。
+空气放电实验（H1）中，装置水平放置在推车上，接收位置沿装置轴向距前缘1~m、离地0.9~m，如图\ref{fig:ch4-air}所示。高压电源置于靠墙的仪器车上，高压引线由电源输出端引至针尖。装置另一端的红色引线将穿孔金属板接地，电源及相关金属外壳也接地。各档测量期间装置与阵列的相对位置保持不变。
 \begin{figure}[htbp]
 \centering
-\begin{minipage}[b]{0.67\linewidth}
-\centering
-\includegraphics[width=\linewidth,height=.225\textheight,keepaspectratio]{../../pictures/thesis-ch4/IMG_20261209_162957.jpg}
-\par\small
-\end{minipage}
-\caption{外接高压针板装置的空气实验现场}
+\begin{tikzpicture}
+\node[inner sep=0,anchor=south west] (site) at (0,0) {\includegraphics[width=.98\linewidth]{figs/ch04-h1.jpg}};
+\begin{scope}[x={(site.south east)},y={(site.north west)},
+ tag/.style={fill=white,rounded corners=1pt,inner sep=3pt,font=\small},
+ lead/.style={-{Stealth[length=2mm]},line width=.85pt,preaction={draw=white,line width=2pt}}]
+\draw[lead] (.49,.885) node[tag]{高压电源} -- (.49,.785);
+\draw[lead] (.345,.674) node[tag]{高压引线} -- (.435,.674) -- (.397,.565);
+\draw[lead] (.19,.65) node[tag]{针板装置} -- (.255,.538);
+\draw[lead] (.436,.327) node[tag]{接地线（红色）} -- (.397,.461);
+\end{scope}
+\end{tikzpicture}
+\caption{空气中针板放电实验的高压供电与接地布置}
 \label{fig:ch4-air}
 \end{figure}
 
