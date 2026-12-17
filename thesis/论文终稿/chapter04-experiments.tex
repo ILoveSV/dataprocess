@@ -66,15 +66,17 @@
 在设备启停或运行状态切换过程中，采集系统连续记录各通道的输出，保留状态变化前后的背景信号及过渡过程中的阵列响应。实验时同步登记信号源的运行参数、操作时刻和空间布置，以便将多通道电压记录与相应的实验工况逐一对应。
 
 \subsection{极化带效应传感器阵列}
-TC1和TC2均采用极化带效应 MEMS 传感器芯片。为在有限的安装空间内布置多个感测单元，两套阵列均将中部的弧形结构与两侧的平面结构组合安装在同一底座上。图\ref{fig:ch4-arrays}给出了两套阵列的实物及相应的俯视示意图。TC1的中部弧面向两侧回弯，两侧面板靠近中部，整体布置较为紧凑。TC2的两侧面板向外展开，沿底座横向分布，面板与中部弧面之间留有间隙。
+TC1和TC2均采用极化带效应 MEMS 传感器芯片。为在有限的安装空间内布置多个感测单元，两套阵列均将中部的弧形结构与两侧的平面结构组合安装在同一底座上。图\ref{fig:ch4-arrays}给出了两套阵列的正面照片、俯视照片及相应的布置示意图。TC1的中部弧面向两侧回弯，两侧面板靠近中部，整体布置较为紧凑。TC2的两侧面板向外展开，沿底座横向分布，面板与中部弧面之间留有间隙。
 
 图中以中部弧面的曲率中心$O$为参考点，取通过$O$且平行于底座长边的直线为横轴，垂直于横轴并指向阵列前方（图中下方）的射线为参考轴。左右两侧面板在水平面上的投影与横轴的锐角分别记为$\theta_{\mathrm L}$和$\theta_{\mathrm R}$。设信号源中心在水平面上的投影为$B$，则线段$OB$的长度$r$表示水平参考距离，参考轴与$OB$之间的夹角$\beta$表示信号源的方位角。移动实验中，阵列的安装姿态保持固定，$r$和$\beta$随信号源位置变化。
 
 \begin{figure}[htbp]
 \centering
-\foreach \id/\pic/\paneltag in {1/20260731_155827/a,2/20261125_234824/b}{%
+\foreach \id/\pic/\topphoto/\paneltag in {1/20261125_234841/20261125_234845/a,2/20261125_234824/20261125_234821/b}{%
 \begin{minipage}[b]{.485\linewidth}\centering
 \includegraphics[width=\linewidth]{../../pictures/thesis-ch4/IMG_\pic.jpg}
+\par\smallskip
+\includegraphics[width=\linewidth]{../../pictures/thesis-ch4/IMG_\topphoto.jpg}
 \par\smallskip
 \begin{tikzpicture}[x=1cm,y=1cm,font=\small,
 panel/.style={draw=teal!75!black,line width=2.7pt,line cap=round},
@@ -110,7 +112,7 @@ lab/.style={text=blue!70!black,inner sep=1pt}]
 \end{tikzpicture}
 \par\small （\paneltag）TC\id
 \end{minipage}\ifnum\id=1\hfill\fi}
-\caption{两套传感器阵列的实物及面板倾角与信号源相对位置的俯视示意图（非等比例）}
+\caption{两套传感器阵列的正面照片、俯视照片及布置示意图（自上而下）}
 \label{fig:ch4-arrays}
 \end{figure}
 
