@@ -148,73 +148,44 @@
 
 \section{本章小结}
 
-\chapter{目标与实验场景的建模与仿真}
+\chapter{目标场景与实验场景仿真}
 \label{chap:sim}
 \begingroup
 \clubpenalty=10000
 \widowpenalty=10000
+\section{引言}
+承接第二章的点源解析解与虚拟接收球模型，说明艇体和实验装置几何、有限水域边界及接收位置对电场分布的影响，提出用半球电荷差比较各场景的研究思路。
 
-\para{导言} 第 2 章建立源项到空气侧虚拟接收量 \(\mathbf b\) 的映射。本章先统一接收量定义，再用受控源项、分层解析解、网格与外域复算核验数值实现。随后依次给出通用艇体、实验室弱源和高压放电装置的场景输入与计算结果。第 4 章交代实验条件；第 5 章将本章的预测与对应工况的实测特征或检出记录配对。本章不报告实测检出统计，不拟合接收传递函数，也不判断实际传播路径。
-
-\section{虚拟接收量的统一定义}
+\section{有限元模型的建立与验证}
 \label{sec:ch3-ball}
+\subsection{有限元求解方法与边界条件}
+从电流守恒方程的弱形式说明体源和边界电流的施加方式。结合计算域示意图及边界条件表，介绍稳态传导与空气静电场的两步求解、绝缘介质中的频域耦合求解以及水面坐标约定。
 
-\subsection{接收球的参数与主比较量}
+\subsection{虚拟接收球与感应电荷的计算}
 \label{sec:ch3-ball-param}
-定义半径 \(a=1\,\mathrm{mm}\) 的空气侧浮置中性等势导体球，球心取各场景的测点。沿三个坐标轴作半球有符号电荷差，组成 \(\mathbf b=(\Delta Q_x,\Delta Q_y,\Delta Q_z)\)，单位为 C。球的净电荷为零不等于半球差为零。\(\mathbf b\) 是统一的外部物理指标，不是 TC 的感应电荷或输出。固定参考电位球只作第 2 章的辅助模型：局部近似下其总电荷为 \(4\pi\varepsilon_0a(V_{\mathrm{ref}}-\phi_e)\)，参考电位为零时取 \(-4\pi\varepsilon_0a\phi_e\)；不混入本章的主比较列。
-
-\subsection{局部电场与半球电荷差的换算及精度}
 \label{sec:ch3-ball-conv}
-当未扰动外场在球尺度内近似均匀时，由球面场和半球积分得到
-\[\Delta Q_i=6\pi\varepsilon_0a^2E_i.\]
-宏观工程不显式放球，由接收点电场三分量换算；频域保留分量相位再求矢量模，V13 用有效值。区分规定档位下的 C、交流有效值 \(\mathrm{C_{RMS}}\)、单位电流 C/A、单位差模电压 C/V。
-独立均匀场工程 \path{uniform_sphere_check.mph} 显式求解并积分球面：解析值 \(1.66898\times10^{-16}\,\mathrm C\)，加密解 \(1.65517\times10^{-16}\,\mathrm C\)。误差和网格指标集中见表~\ref{tab:ch3-mesh}，原值见 \path{uniform_sphere_check.csv}。该基准验证接收球换算，不验证真实 TC 或高压源场。
+以半径1~mm的导体球介绍半球电荷积分与局部电场换算。给出测线取样、矢量模值、有效值相量与规定电流归一化方法。
 
-\section{受控源项的基准核验}
-\label{sec:ch3-source-bench}
-
-\subsection{稳态源项的数值实现与线性核验}
-\label{sec:ch3-bench-static}
-在 \path{source_benchmark_combined_Benchmark.mph} 的同一水域及接收点，依次比较无源、界面注流与回流、规定速度下的运动感应、电导率一阶扰动及联合输入。报告无源 \(\mathbf b=0\)、界面回路相对闭合残差约 \(0.029\%\)、运动感应解析矢量偏差 \(0.125\%\)、该项网格变化 \(0.691\%\)。电导率扰动 \(2\%/10\%\) 的一阶解相对材料重算电荷增量的偏差为 \(2.71\%/13.75\%\)，说明误差随扰动幅度扩大，不把 \(2\%\) 算例结论推广到所有小扰动。依据 \path{source_benchmark_verification.json}。
-
-\subsection{轴系调制的频域核验与时序重建}
-\label{sec:ch3-bench-shaft}
-\path{shaft_benchmark_Benchmark.mph} 取 \(2/6\,\mathrm{Hz}\) 的规定轴系一阶电流，核验电流闭合和接收复相量。同频叠加轴系项与两项体源，复矢量叠加相对误差约 \(2.23\times10^{-7}\)。用 \path{unified_source_period.csv} 说明如何重建周期信号，分别报告稳态矢量和交流有效值。结论限于受控源项实现，不是对真实轴系阻抗、调制深度或尾流源强的验证；依据 \path{shaft_benchmark_verification.json}。
-
-\section{跨介质传播的解析对照}
+\subsection{仿真模型验证}
 \label{sec:ch3-layered}
-\path{layered_propagation_Layers.mph} 用 \(100\,\mathrm m\) 水深和平衡电流源对，比较低电导率海底与海底、海水等电导率的对照。镜像级数分别核验近底水侧电位和空气侧电荷矢量；\path{layered_extra_Layers.mph} 用于中间外域补算。同域加密与逐级扩域指标分开列入表~\ref{tab:ch3-mesh}。本算例的四点中，低电导率海底对应的电荷差模较等电导率工况高 \(2.38\%\) 至 \(27.6\%\)，不推广到任意测点或海底。出处为 \path{layered_propagation_charge.csv} 与 \path{layered_propagation_verification.json}。
-
-\section{各场景的网格与外域收敛性汇总}
 \label{sec:ch3-mesh}
-汇总时区分与解析值偏差、加密变化、扩域变化和无独立核验四种情况，不用一个合格百分比概括全部工程。各百分比只覆盖表中边界、测点和对照范围。
+\para{跨介质电场计算验证} 水深100~m，源深50~m，平衡电流源对为$\pm50$~A。给出电位剖面及空气侧41个测点的电位、场分量和电荷差模值。与镜像级数解比较，电荷差矢量相对偏差中位数为0.405\%，最大值为1.79\%。
+\para{虚拟接收球计算验证} 在1~V/m均匀场中比较近球面径向场的角向分布，以球面直接积分核对局部场换算结果。
+\para{网格及计算域影响分析} 展示外边界与球面网格。比较三档球面单元尺寸，并在分层模型的四个位置分别考察网格加密及扩域的影响。
 \begin{table}[htbp]
-\centering
-\caption{各场景的解析、网格与外域核验}
+\centering\small
+\caption{接收球半球电荷差与解析值的对照}
 \label{tab:ch3-mesh}
-\small
-\begin{tabularx}{\textwidth}{@{}p{.30\textwidth}X@{}}
+\begin{tabular}{ccc}
 \toprule
-算例 & 核验方式及结果 \\
+球面最大单元尺寸/mm & 电荷差/$10^{-16}$~C & 相对偏差\\
 \midrule
-均匀场基准球 & 加密解比解析值低 \(0.83\%\)；两网格半球差变化 \(2.33\%\)。\\
-通用艇体 & base/fine 基准点矢量变化 \(1.06\%\)；\(20\,\mathrm m\) 浸深下 fine/wide 六高度模值最大变化 \(0.56\%\)。\\
-分层传播 & 同域加密四点最大约 \(0.67\%\)；最终两外域四点最大变化 \(1.94\%\)。\\
-高压发生模块空气代理 & 近、远点两网格变化分别为 \(25.5\%\)、\(16.7\%\)；未达 \(5\%\)。\\
-高压发生模块满淡水塔代理 & 两网格变化 \(39.7\%\)，未达 \(5\%\)；盐水塔未找到同源求解。\\
-高压针板，对地对称 & 空气轴向、空气侧向、盐水塔分别变化 \(0.89\%\)、\(0.52\%\)、\(1.17\%\)。\\
-高压针板，板接地或隔离 & 无独立加密核验；板接地仅有细网格结果，隔离近抵消不作严格下界。\\
-V2 方箱 & \(2\,\mathrm m\) 处网格变化 \(0.635\%\)，扩域变化 \(0.0243\%\)。\\
-V13 电机电缆 & \(2\,\mathrm m\) 处 \(30/50\,\mathrm{Hz}\) 扩域变化 \(0.0673\%/0.0223\%\)，不是独立加密。\\
+0.35 & 1.6175 & 3.08\%\\
+0.18 & 1.6552 & 0.83\%\\
+0.10 & 1.6648 & 0.25\%\\
 \bottomrule
-\end{tabularx}
+\end{tabular}
 \end{table}
-
-针板对地对称时，直接 \(10\,\mathrm{kV}\) 解与单位电压缩放的最大相对矢量差为 \(2.16\times10^{-7}\)，核验的是该线性模型的缩放。改变对地边界的影响不是网格误差，见第~\ref{sec:ch3-res-needle}节。历史淡水透明方舱的两网格变化为 \(57.0\%\)，不移用新针板的验收。
-
-原表：艇体见 \path{hull_baseline_mesh_check.csv} 和 \path{hull_domain_check.csv}。旧代理见 \path{lab_mesh_check.csv}。新针板见 \path{field_checks.json} 和 \path{field_transfer.csv}。V2 见 \path{verification.json}。
-
-V13 扩域原表见 \path{minimal_electric_v13_domain_sensitivity.csv}。
 
 \section{通用艇体参考场景}
 \label{sec:ch3-hull}
@@ -261,7 +232,7 @@ V13（\path{water_system_3d_minimal_electric_v13_solved.mph}）：提取 \(30/50
 \label{sec:ch3-hv-needle}
 由 \path{CylindricalNeedlePlate.java} 显式建立针板：针杆半径/长 \(0.8/8\,\mathrm{mm}\)，锥尖长 \(4\,\mathrm{mm}\)，轴向针板净距 \(150\,\mathrm{mm}\)；板外形有 \(48.17\times42.23\,\mathrm{mm}\) 卡尺照片依据，板厚估计 \(1.5\,\mathrm{mm}\)，保留孔阵列和缺口。针杆半径不是尖端曲率半径。针、板都在密封气腔内，不给盐水规定针尖注流。
 
-\path{NeedlePlateFieldCases.java} 用三维电流接口，在气腔、绝缘壳、空气及盐水区域中求电位。列出 \(\mathbf E=-\nabla\phi\) 与无体源区域的总电流守恒 \(\nabla\cdot[(\sigma+\mathrm{i}\omega\varepsilon)\mathbf E]=0\)。远边界设参考地，宽端金属盖用浮置电位。主值采用针板对地对称 \((+U/2,-U/2)\)，另设板接地 \((+U,0)\) 和理想隔离作敏感性对照，实际接线参考未独立确认。\(1\,\mathrm{Hz}\) 是低频参照，\(1\,\mathrm V\) 单位解缩放校验见表~\ref{tab:ch3-mesh}及相应说明；不求电弧、击穿时序或 TC 响应。空气组档位为 1、3、5、7、10、13、15、17 kV，盐水塔另加 20 kV；均为电源记录档位。
+\path{NeedlePlateFieldCases.java} 用三维电流接口，在气腔、绝缘壳、空气及盐水区域中求电位。列出 \(\mathbf E=-\nabla\phi\) 与无体源区域的总电流守恒 \(\nabla\cdot[(\sigma+\mathrm{i}\omega\varepsilon)\mathbf E]=0\)。远边界设参考地，宽端金属盖用浮置电位。主值采用针板对地对称 \((+U/2,-U/2)\)，另设板接地 \((+U,0)\) 和理想隔离作敏感性对照，实际接线参考未独立确认。\(1\,\mathrm{Hz}\) 是低频参照，\(1\,\mathrm V\) 单位解缩放校验采用直接求解对照及相应说明；不求电弧、击穿时序或 TC 响应。空气组档位为 1、3、5、7、10、13、15、17 kV，盐水塔另加 20 kV；均为电源记录档位。
 
 \subsection{两种接收布置}
 \label{sec:ch3-hv-layout}
@@ -309,7 +280,7 @@ V13（\path{water_system_3d_minimal_electric_v13_solved.mph}）：提取 \(30/50
 
 \section{本章小结}
 \label{sec:ch3-summary}
-四点收束：接收球、受控源项和分层传播在各自基准内得到核验；通用艇体提供单位源强的空间参考和时序示例；实验室两类弱源、新针板两种布置及发生模块代理提供可追溯的计算结果，网格与边界覆盖见表~\ref{tab:ch3-mesh}；第 4 章说明装置和实验布置，第 5 章做窄带相容性与针板瞬态工况配对。本章的预测不等于接收链标定、测量阈值或传播路径验证。
+四点收束：接收球与分层传播分别通过球面积分和镜像级数核验；通用艇体提供单位源强的空间参考和时序示例；实验室两类弱源、新针板两种布置及发生模块代理提供可追溯的计算结果，接收球网格核验见表~\ref{tab:ch3-mesh}；第 4 章说明装置和实验布置，第 5 章做窄带相容性与针板瞬态工况配对。本章的预测不等于接收链标定、测量阈值或传播路径验证。
 \par\endgroup
 
 \chapter{实验方法}
