@@ -1362,25 +1362,122 @@ $I$/A & $I_{\rm s}$/A & $I_{\rm p}$/A & $\max\|\Delta\mathbf b_I\|_2/(10^{-21}\,
 
 \section{电化学实验场景的建模与分析}
 \label{sec:ec-lab}
-水下潜体的外加电流阴极保护系统通过辅助阳极向海水注入电流，电流经钢质表面和螺旋桨返回电源。实验室中以石墨棒和局部裸露的钢管分别模拟注流与回流区域，在矩形水箱中形成闭合导电回路。改变供电档位或通断状态，可以在电极位置固定的条件下研究水体电位变化对外部电场的影响。
+水下潜体的辅助阳极向海水注入电流，电流经艇体和螺旋桨返回电源。为单独考察注流区与回流区的相对位置对接收量的影响，实验中以石墨棒作为阳极，将钢管表面局部裸露的区域作为回流窗口。先在矩形浅水箱内考察电流从石墨棒流向窗口的路径，再以小间距电极为起点改变两极间距，比较同一电流下水体电位差与空气侧电场的变化。
 
-\subsection{矩形水箱受控电极的三维建模}
-受控电极实验采用20号无缝碳钢管作为阴极，石墨棒作为阳极。钢管长400~mm，外径100~mm，壁厚3~mm。两端密封后，在管壁面向石墨棒的一侧保留约$200~\mathrm{mm}\times120~\mathrm{mm}$的裸露窗口，其余表面绝缘包覆。这样，钢管与水体之间的电流交换集中在窗口区域，改变窗口朝向也会改变电流在水体中的分布。
+\subsection{电化学实验装置的三维建模与计算条件}
+两种布置均采用长400~mm、外径100~mm、壁厚3~mm的20号无缝碳钢管。管端密封，管壁朝向石墨棒的一侧留出轴向长200~mm、沿圆周弧长120~mm的窗口，其余部分绝缘包覆。石墨棒直径25~mm，接液段长200~mm。
 
-图\ref{fig:cell3}所示水箱内宽为200~mm。直径约25~mm、长约200~mm的石墨棒与钢管平行横置，棒体正对窗口，两电极的水平净距取50~mm。按水面刚好没过窗口的设计，模型取水面高出窗口上缘3~mm。水体按均匀导电介质处理，电导率取0.05~S/m，绝缘包覆区取零法向传导电流。
-
+图\ref{fig:cell3}所示矩形水箱对应E1组。箱内宽200~mm，模型取内长480~mm、内高300~mm、壁厚4~mm。以箱内底面中心为原点，$x$轴由钢管指向石墨棒，$y$轴沿钢管轴线，$z$轴竖直向上。两电极平行横置，轴线距箱底54.5~mm，表面净距50~mm。水面高出窗口上缘3~mm，水深104.1~mm，扣除电极及包覆层后水量约6.59~L。
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=.46\linewidth,height=.25\textheight,keepaspectratio]{../../research/simulation/projects/lab_cathodic/rectangular_tank_v2/tank_electrode_layout.png}\hfill
-\includegraphics[width=.51\linewidth,height=.25\textheight,keepaspectratio]{../../research/simulation/projects/lab_cathodic/rectangular_tank_v2/water_potential.png}
-\caption{矩形水箱的电极布置（左）及水中电位分布（右）}
+\includegraphics[width=.66\linewidth,height=.25\textheight,keepaspectratio]{../../research/simulation/projects/lab_cathodic/rectangular_tank_v2/tank_electrode_layout.png}
+\caption{矩形浅水箱内的钢管裸露窗口与石墨棒布置}
 \label{fig:cell3}
 \end{figure}
-\subsection{水体电位与空气侧接收量}
-计算选取20~V作为参考电位差，钢管窗口与石墨电极分别取$-10$~V和$+10$~V。以1~mHz频域解近似持续通电后的准静态场，求得图\ref{fig:cell3}中的水体电位分布，再提取水箱外空气测点的电场。
 
+E2、E3组采用约10~mm的小间距电极。以第3.4节的180~L圆桶为参考容器，钢管水平悬置，石墨棒竖直置于窗口前方。钢管轴线距地面455.5~mm，石墨接液段距地面302～502~mm。为容纳不同间距的电极，两轴在水平面上沿$x$方向的中点相对桶心偏移55~mm。供电引线由电源端延伸至桶盖上方，负、正极支路分别位于距地面0.90和0.92~m处。
 
-接收点位于水箱外壁外2~m、离地0.5~m处。该点电场模为$1.167\times10^{-3}$~V/m，对应的虚拟球半球电荷差为$1.947\times10^{-19}$~C。这里规定的是两个理想电极相对地面的电位，未计入电极极化引起的界面压降。第4章记录的电源端电压不能直接替代水体两端的电位差。
+矩形水箱的等效电导率取0.005~S/m，圆桶沿用小间距参考模型的0.05~S/m。两种布置分别在箱壁和桶壁外设置水平测线，矩形水箱沿$x$轴正向、圆桶沿$y$轴负向取点，接收高度均取0.5~m。下文以$d$表示电极表面净距，以$l$表示接收点至容器外壁的水平距离。
+
+水体内的传导电流密度为$\mathbf J=-\sigma_{\rm w}\nabla\varphi$。空气、容器壁和包覆层的直流电导率取零，保留介质的位移电流。在COMSOL中以1~mHz频域解求取准静态场，各域满足
+\begin{equation}
+ \nabla\cdot[(\sigma+\mathrm j\omega\varepsilon)\nabla\varphi]=0 .
+\end{equation}
+石墨棒与钢管分别为等势体。记两极电位差为$U$，在单位电位差$U_1=1$~V下求得电场$\mathbf E_1$，由水域$\Omega_{\rm w}$的欧姆耗散确定电导$G$。对于给定的通电电流$I$，有
+\begin{equation}
+ G=\frac{\int_{\Omega_{\rm w}}\sigma_{\rm w}|\mathbf E_1|^2\,\mathrm d\Omega}{U_1^2},
+ \qquad U=\frac{I}{G},\qquad P_{\rm w}=\frac{I^2}{G}.
+\end{equation}
+在固定几何和相同对地参考条件下，场量按$U/U_1$缩放。每次改变电极位置后重新求解单位电位差下的电场和电导。
+
+\subsection{水体传导电流与电场分布}
+矩形水箱的等效电阻为572.24~$\Omega$。E1a和E1b分别取5和35~mA，计算得到水体电位差为2.86和20.03~V，水体耗散功率为0.0143和0.701~W。以下以35~mA为例，取两极对地电位的平均值为零。
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figs/cell_water.pdf}
+\caption{矩形水箱中央横截面的电位、电场强度及电流线（$y=0$）}
+\label{fig:cellwater}
+\end{figure}
+图\ref{fig:cellwater}中，石墨棒与钢管相对的两侧等势线较密。电流从石墨棒表面向外扩展，穿过两极之间的水体后汇入钢管窗口。靠近水面和箱底的电流线随绝缘边界弯曲。水体电导率均匀，因而电流线与电场线重合。
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figs/cell_current.pdf}
+\caption{钢管窗口附近的法向电流密度与电极轴线高度处的传导电流密度}
+\label{fig:cellj}
+\end{figure}
+
+图\ref{fig:cellj}左图沿钢管圆周展开，以窗口中心为弧长零点，在距钢管表面0.6~mm的水侧提取指向钢管的法向分量。窗口中央的电流密度约为2.04~A/m$^2$，沿轴向移至距窗口端部2~mm处增至5.14~A/m$^2$。窗口以外的管壁由绝缘层覆盖，沿轴向从窗口外侧绕入的电流集中在窗口端部。右图沿两极中心连线由钢管向石墨棒取样，距钢管表面0.5~mm处、间隙中点及距石墨棒表面0.5~mm处的电流密度依次为2.04、1.75和3.34~A/m$^2$。石墨棒半径较小，靠近棒面的电流线更为密集。
+
+\subsection{电极间距与供电电流对电场的影响}
+为分离电极间距与电流大小的影响，先将圆桶内的通电电流固定为100~mA，在10、20、50、100、200和300~mm六个净距下分别求解。图\ref{fig:cellround}选取其中三种间距进行比较。钢管与石墨棒的轴线相互垂直，最短传导路径位于钢管窗口正对石墨棒的一侧。随着间距增大，两极之间的电位过渡区变宽，电流向周围水体扩展。
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figs/cell_round.pdf}
+\caption{不同电极净距下圆桶中央纵剖面的电位与传导电流密度（$y=0$）}
+\label{fig:cellround}
+\end{figure}
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figs/cell_distance.pdf}
+\caption{电极净距对水体等效电阻及不同距离处半球电荷差的影响（100~mA）}
+\label{fig:celldistance}
+\end{figure}
+
+图\ref{fig:celldistance}中，电极净距由10~mm增至100~mm，水体等效电阻由28.98~$\Omega$增至48.75~$\Omega$。为维持相同的注流量，两极间电位差相应由2.90~V升至4.87~V。按照式\eqref{eq:ball-field-relation}将空气侧场强换算为半径1~mm的虚拟接收球半球电荷差，桶壁外2~m处的电荷差由$1.24\times10^{-18}$~C增至$1.66\times10^{-18}$~C。净距增至300~mm时，等效电阻为67.56~$\Omega$，2~m处的电荷差为$4.11\times10^{-18}$~C，约为10~mm间距时的3.33倍。该组计算中馈入支路随电极移动，测线结果包含引线位置改变的影响。
+
+固定净距10~mm，分别取E2和E3的各档设定电流，得到表\ref{tab:cell35}所示的水体电位差和接收量。两组共有的200~mA档对应同一个稳态解。
+\begin{table}[htbp]
+\centering
+\caption{小间距参考模型在各电流档位下的计算结果（$l=2$~m）}
+\label{tab:cell35}
+\begin{tabular}{cccc}
+\toprule
+组别 & 设定电流/mA & 水体电位差/V & 半球电荷差/$10^{-18}$~C\\
+\midrule
+E2 & 10 & 0.290 & 0.124\\
+E2 & 50 & 1.449 & 0.618\\
+E2 & 100 & 2.898 & 1.237\\
+E2、E3 & 200 & 5.796 & 2.473\\
+E3 & 500 & 14.491 & 6.183\\
+E3 & 1000 & 28.982 & 12.366\\
+E3 & 3000 & 86.945 & 37.097\\
+\bottomrule
+\end{tabular}
+\end{table}
+E2a的电源电压设为5~V，10～100~mA三档所需的水体电位差均低于该值。对于E3的3~A档，参考模型所需水体电位差达到86.94~V。表中各行给出设定电流全部流经水体时的计算值，实际通电电流还受电源输出范围和回路电阻制约。
+
+\subsection{供电边界与空气侧电场分布}
+在矩形水箱中，设石墨棒和钢管相对地面的电位分别为$V_{\rm a}$和$V_{\rm c}$，则
+\begin{equation}
+ U=V_{\rm a}-V_{\rm c},\qquad V_{\rm cm}=(V_{\rm a}+V_{\rm c})/2 .
+\end{equation}
+固定$U$，同时提高两极电位，水体内部的电位梯度基本不变，箱壁和水面相对地面的电位却随之升高。为计算这部分电场，在单位差模解的基础上将两极同时抬高1~V，取两次电场矢量之差作为单位共模响应。
+
+矩形水箱的地面及外域边界取零电位。对孤立且总自由电荷为零的电极与水箱系统，按高斯定律令包围系统的外边界上电位移通量积分为零。将差模与共模响应线性叠加，求得准静态浮置条件下$V_{\rm cm}/U$约为0.0543。35~mA时，浮置电极的平均电位约为1.09~V。
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figs/cell_plan.pdf}
+\caption{平衡差模和浮置条件下离地0.5~m水平面内的电场强度（35~mA）}
+\label{fig:cellplan}
+\end{figure}
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figs/cell_air.pdf}
+\caption{矩形水箱上方纵剖面场强及不同对地参考和接收高度下的电荷差（右下为平衡差模）}
+\label{fig:cellair}
+\end{figure}
+
+图\ref{fig:cellplan}和图\ref{fig:cellair}中，平衡差模下两极在远处产生的电场部分抵消。浮置工况下，沿箱壁外法线移至2~m处，电场强度由平衡差模的$1.17\times10^{-3}$~V/m增至$7.12\times10^{-3}$~V/m。钢管接地和石墨棒接地时，平均电位分别为$U/2$和$-U/2$，同一位置的电场强度分别为0.0569和0.0548~V/m。两种单端接地工况的场强模接近，共模电场的方向相反。
+
+圆桶模型进一步计入从电源至桶盖的两条引线。固定净距10~mm和两极电位差1~V，将引线导体域替换为空气并取消相应的等势约束，桶壁外2~m处的场强由$2.556\times10^{-3}$降至$2.520\times10^{-3}$~V/m。在这组正负引线相邻敷设的条件下，两次计算的场强模相差约1.4\%。
+
+\subsection{不同供电工况下的接收量分析}
+矩形水箱采用平衡差模供电时，E1a与E1b在箱壁外2~m处的半球电荷差分别为$2.79\times10^{-20}$和$1.95\times10^{-19}$~C。固定电极布置后，供电电流决定通电平台的幅值，开关时序决定平台的持续时间和重复频率。
+
+图\ref{fig:celltime}按第4章的名义通断时序重建小间距参考模型的接收量。以断电状态为零点，令$k_Q(l)$为单位电流对应的半球电荷差，则各时段的平台值为$k_Q(l)I(t)$。在距桶壁2~m处，$k_Q$约为$1.24\times10^{-17}$~C/A。
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figs/cell_time.pdf}
+\caption{小间距模型的准静态电荷差时序（从左至右、从上至下为E2b、E2c、E2d和E3）}
+\label{fig:celltime}
+\end{figure}
+
+E2b在100~mA下两次接通各30~s，E2c的四段通电平台随电流依次升高。E2d以10~s为通断间隔，重复频率为0.05~Hz。E3以1~A档为例，在首尾各约30~s的断电时段之间连续通断12次，重复频率为0.1~Hz。对于占空比为50\%的理想周期方波，设通电平台为$Q_0$，去除直流分量后基波峰值为$2Q_0/\pi$，三次谐波峰值为基波的三分之一。由此得到图中E2d与E3周期段的基波峰值分别约为$7.87\times10^{-19}$和$7.87\times10^{-18}$~C。
+
+矩形水箱的水域、近端空气域和测线周围空气域的网格尺寸上限分别由9、60和250~mm减至7、45和150~mm后，35~mA平衡差模工况下2~m处场强变化3.04\%。将空气域半宽和高度由10~m增至15~m，同一测点的场强变化0.03\%。在4~m处，两项变化分别达到12.7\%和17.8\%，因此选用2~m处的结果比较各供电工况。
 \FloatBarrier
 \section{密封放电实验的设计与建模}
 \label{sec:high-voltage-devices}
@@ -1479,7 +1576,7 @@ $I$/A & $I_{\rm s}$/A & $I_{\rm p}$/A & $\max\|\Delta\mathbf b_I\|_2/(10^{-21}\,
 水循环系统 & 30~Hz，桶壁外2~m & 电缆基波有效值 & $2.70\times10^{-18}$\\
 水循环系统 & 50~Hz，桶壁外2~m & 电缆基波有效值 & $4.51\times10^{-18}$\\
 水循环系统 & 额定流量，桶壁外2~m & 桶内运动感应量 & $2.21\times10^{-26}$\\
-矩形水箱 & 20~V，箱壁外2~m & 准静态 & $1.947\times10^{-19}$\\
+矩形水箱 & 35~mA，箱壁外2~m & 平衡差模 & $1.95\times10^{-19}$\\
 针板（空气） & 10~kV，前缘外1~m & 放电前估算 & $1.916\times10^{-15}$\\
 针板（水塔） & 针尖外接，板浮置 & 放电前估算 & 待求解\\
 \midrule
