@@ -1,0 +1,28 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small,thick]
+\draw (0,0)--(0,1.1) (0,2.3)--(0,3.4)--(4,3.4)--(4,0)--(0,0)
+ (4,3.4)--(10,3.4)--(10,0)--(4,0);
+\draw[fill=white](0,1.7)circle(.6);
+\draw[->](0,1.32)--(0,2.08);
+\node[left] at(-.63,1.7){$I$};
+\draw[->,teal!75!black,very thick](1.05,3.4)--(2.14,3.4);
+\node[above] at(2,3.55){辅助阳极};
+\node[above] at(7,3.55){海水公共节点};
+\node[below] at(7,-.12){船体金属节点 $V_{\rm m}$};
+\foreach \x in {4,10}{
+\fill(\x,3.4)circle(2pt) (\x,0)circle(2pt);
+\draw[->,teal!75!black,very thick](\x,3.25)--(\x,2.73);}
+\foreach \x/\y/\s in {4/1.58/R_{\rm h},10/2.09/R_{\rm p},10/.65/R_{\rm s}(\theta)}{
+\draw[fill=white](\x-.2,\y-.46)rectangle(\x+.2,\y+.46);
+\node[right]at(\x+.28,\y){$\s$};}
+\draw[->](9.47,.12)--(10.43,1.2);
+\node[left]at(3.94,2.9){$K_{\rm h}$};
+\node[left]at(9.94,2.9){$K_{\rm p}$};
+\fill (10,1.37)circle(2pt);
+\node[left]at(9.9,1.4){桨盘 $V_{\rm p}$};
+\node[left]at(3.6,1.58){船体支路};
+\end{tikzpicture}
+\caption{总保护电流恒定时船体与桨盘的双支路等效电路}
+\label{fig:ch2-circuit}
+\end{figure}

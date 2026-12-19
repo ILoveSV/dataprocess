@@ -1,0 +1,29 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\footnotesize]
+\fill[cyan!6](0,0)rectangle(6.15,4.3);
+\foreach \y in {.1,4.14}\fill[black!45](0,\y)rectangle(6.15,\y+.07);
+\foreach \x in {.6,1.58,...,5.6}{
+\node at(\x,3.83){$+$};\node at(\x,.5){$-$};}
+\draw[->,thick,teal!70!black](.45,2.2)--(2.07,2.2)node[midway,above]{$\mathbf u$};
+\node at(2.93,2.24){$\otimes\,\mathbf B_0$};
+\draw[->,thick,orange!85!black](4,1.09)--(4,3.31)node[above]{$\mathbf J_v$};
+\draw[->,thick,blue!70!black](5.33,3.31)--(5.33,1.09)node[below]{$\sigma_{\rm w}\mathbf E$};
+\node at(3.07,-.45){（a）绝缘侧壁间的均匀流动};
+\begin{scope}[shift={(10.65,2.15)}]
+\fill[cyan!6](-3.24,-2.15)rectangle(3.24,2.15);
+\draw[gray,dashed](-3,0)--(3,0);
+\draw[fill=black!16](-1.78,0)ellipse(.24 and 1.33);
+\node at(-2.26,1.68){桨盘};
+\foreach \y in {-1,1}\draw[gray]( -1.78,\y*1.33)..controls(-.2,\y*1.12)and(1.3,\y*1.54)..(3,\y*1.8);
+\foreach \y/\l in {-.9/1.2,0/2.25,.9/1.2}
+\draw[->,thick,teal!75!black](-1.36,\y)--++(\l,0);
+\node at(-.55,.37){$\mathbf u$};
+\draw[->,thick,orange!85!black](1.29,0)--(1.29,1.23)node[above]{$\mathbf J_v$};
+\node at(2.35,-.74){$\otimes\,\mathbf B_0$};
+\node at(0,-2.6){（b）桨后轴向速度不均匀的流动};
+\end{scope}
+\end{tikzpicture}
+\caption{垂直纸面向里的磁场中水体运动产生的电流分量}
+\label{fig:ch2-flow}
+\end{figure}

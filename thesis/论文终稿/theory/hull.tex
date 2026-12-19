@@ -1,0 +1,35 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\footnotesize,line join=round]
+\foreach \x/\case in {0/0,7.2/1}{
+\begin{scope}[xshift=\x cm]
+\fill[cyan!6](0,0) rectangle(6.8,4.1);
+\draw[teal!75!black](0,4.1)--(6.8,4.1);
+\draw[thick,fill=black!12] (.42,2.4)..controls(.42,3.22)and(3.5,3.33)..(5.4,2.4)..controls(3.5,1.47)and(.42,1.58)..cycle;
+\draw[fill=black!12] (1.94,3.02)--(2.16,3.52)--(2.7,3.52)--(2.86,3.01)--cycle;
+\draw[very thick](5.3,2.4)--(6,2.4);
+\draw[fill=orange!55] (6,2.4)ellipse(.13 and .77);
+\node at(2.15,2.4){钢质船体};
+\node at(5.96,3.53){桨盘};
+\node at(1,3.7){海水};
+\ifnum\case=0
+\foreach \a in {1.1,2.45,3.8}
+\draw[->,thick,teal!75!black](\a,1.78)..controls(\a,.12+.18*\a)and(5.7,.06+.19*\a)..(5.94,1.7);
+\draw[->,thick](5.94,2.4)--(3.5,2.4);
+\node at(3.2,.32){电偶电流};
+\node at(3.4,-.43){（a）保护电源断开};
+\else
+\draw[thick] (2.95,1.68)--(2.95,2.4)--(3.39,2.4) (3.75,2.4)--(5.4,2.4);
+\draw[thick] (3.39,2.1)--(3.39,2.7) (3.75,2.23)--(3.75,2.57);
+\node at(3.16,2.65){$+$};\node at(3.98,2.65){$-$};
+\draw[fill=orange!75] (2.62,1.64)rectangle(3.28,1.86);
+\draw[->,thick,teal!75!black](2.85,1.64)..controls(2.48,.22)and(.79,.65)..(.92,1.91);
+\draw[->,thick,teal!75!black](3.08,1.64)..controls(3.72,.13)and(5.68,.54)..(5.97,1.63);
+\node at(3,.38){辅助阳极};\draw[thin](3,.62)--(3,1.57);
+\node at(3.4,-.43){（b）外加电流阴极保护};
+\fi
+\end{scope}}
+\end{tikzpicture}
+\caption{船体与桨盘间的电偶电流及外加电流阴极保护回路}
+\label{fig:ch2-hull}
+\end{figure}

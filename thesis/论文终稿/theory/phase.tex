@@ -1,0 +1,30 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize,>=Stealth]
+\foreach \xx/\k in {0/0,7.3/1}{
+\begin{scope}[shift={(\xx,0)}]
+\foreach \x/\t in {0/0,1.4/90,2.8/180,4.2/270,5.6/360}{
+\draw[black!15](\x,0)--(\x,3);
+\node[below] at(\x,0){$\t^\circ$};}
+\draw[black!40,dotted](0,1.5)--(5.6,1.5);
+\draw[->](0,0)--(5.98,0)node[right]{$\theta$};
+\draw[->](0,0)--(0,3.42);
+\ifnum\k=0
+\node[above]at(0,3.42){$R_{\rm s}/\mathrm{m}\Omega$};
+\foreach \y/\v in {.3/0.5,1.5/1.0,2.7/1.5}\node[left]at(0,\y){$\v$};
+\draw[very thick,teal!75!black]plot[domain=0:5.6,samples=101](\x,{1.5+1.2*cos(360*\x/5.6)});
+\foreach \n in {0,...,8}\fill[teal!75!black](.7*\n,{1.5+1.2*cos(45*\n)})circle(1.5pt);
+\node at(2.8,-.83){（a）轴系电阻与转角};
+\else
+\foreach \y/\v in {.3/-1,1.5/0,2.7/1}\node[left]at(0,\y){$\v$};
+\draw[very thick,teal!75!black]plot[domain=0:5.6,samples=101](\x,{1.5-1.2*cos(360*\x/5.6)});
+\draw[very thick,orange!85!black,dashed]plot[domain=0:5.6,samples=101](\x,{1.5+1.2*cos(360*\x/5.6)});
+\draw[teal!75!black,very thick](.25,3.44)--(.98,3.44)node[right,black]{$\Delta K_{\rm p}/A$};
+\draw[orange!85!black,very thick,dashed](3.1,3.44)--(3.83,3.44)node[right,black]{$\Delta K_{\rm h}/A$};
+\node at(2.8,-.83){（b）回流增量的一阶近似};
+\fi
+\end{scope}}
+\end{tikzpicture}
+\caption{轴系电阻的周期变化与两支路回流增量的相位关系}
+\label{fig:ch2-redistribute}
+\end{figure}
