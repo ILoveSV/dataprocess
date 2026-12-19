@@ -1,0 +1,29 @@
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[font=\small,>=Stealth,line cap=round,line join=round,
+ sea/.style={draw=teal!75!black,thick},flow/.style={->,thick,orange!80!black},
+ metal/.style={draw=black!75,fill=blue!8!gray!24},lab/.style={fill=white,inner sep=1.5pt}]
+
+\fill[black!10] (0,.3)rectangle(6.1,.62);
+\foreach \i in {0,...,8}{
+\begin{scope}[shift={(\i*.67,0)}]
+\filldraw[metal] (.18,.62)rectangle(.51,2.15);
+\fill[teal!65!black] (.18,1.2)rectangle(.51,1.45) (.18,1.93)rectangle(.51,2.15);
+\end{scope}}
+\shade[bottom color=white,top color=orange!55] (0,2.15)rectangle(6.1,2.74);
+\shade[top color=white,bottom color=orange!55] (0,2.74)rectangle(6.1,3.33);
+\draw[<->,very thick,teal!60!black] (.48,2.74)--(5.6,2.74);
+\node at(3.05,3.67){沿带面场强变化较小};
+\draw[->] (6.55,2.7)--(7.5,2.7);
+\draw[->] (8,.48)--(13.8,.48)node[below left]{法向位置};
+\draw[->] (8,.48)--(8,3.95)node[right]{相对场强};
+\fill[orange!18] (10.24,.5)rectangle(11.36,3.49);
+\draw[sea,very thick] plot[domain=8.1:13.65,samples=120] (\x,{.66+2.6*exp(-4*(\x-10.8)^2)});
+\node at(12.4,3.05){极化带};
+\draw[->] (11.95,2.81)--(11.15,2.35);
+\node at(3,-.22){（a）周期电极截面};\node at(10.9,-.22){（b）法向变化示意};
+
+\end{tikzpicture}
+\caption{微纳电极阵列与极化带电场分布示意图\cite{ding2024}}
+\label{fig:review-pbe}
+\end{figure}

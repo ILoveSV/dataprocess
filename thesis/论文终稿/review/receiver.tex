@@ -1,0 +1,28 @@
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[font=\small,>=Stealth,line cap=round,line join=round,
+ sea/.style={draw=teal!75!black,thick},flow/.style={->,thick,orange!80!black},
+ metal/.style={draw=black!75,fill=blue!8!gray!24},lab/.style={fill=white,inner sep=1.5pt}]
+
+\fill[cyan!7] (0,-2.85)rectangle(14,0);
+\draw[sea] (0,0)--(14,0);
+\node at(1,1.45){空气};\node at(1,-1.5){水体};\node at(1,.29){水面};
+\draw[thick] (3,-1.62)--(6,-1.62);
+\foreach \x/\s/\txt in {3/+/注入,6/-/回流}{
+\node[circle,draw,fill=white,inner sep=3pt] at(\x,-1.62){$\s$};
+\node at(\x,-2.24){\txt};}
+\foreach \v in {.65,1.13,1.65}\draw[flow] (3,-1.39)..controls(3,-1.39+\v)and(6,-1.39+\v)..(6,-1.39);
+\draw[densely dashed] (4.5,-1.62)--(4.5,2.58) (10.6,0)--(10.6,2.58) (10.6,1.28)--(13.5,1.28) (6,-1.62)--(8.7,-1.62);
+\draw[<->] (4.5,2.4)--node[above]{水平距离 $x$}(10.6,2.4);
+\draw[<->] (8.3,0)--node[right]{源深 $d$}(8.3,-1.62);
+\draw[<->] (13.3,0)--node[right]{$h$}(13.3,1.28);
+\shade[ball color=teal!32] (10.6,1.28) circle(.46);
+\draw (10.6,1.28) circle(.46);
+\node at(10.6,.45){理想接收球};
+\node at(11,-.85){水面电位 $\phi_s$};
+\draw[->] (11,-.58)--(11,-.06);
+
+\end{tikzpicture}
+\caption{水下电流源、水面与空气侧理想接收球的相对位置}
+\label{fig:ch2-layers}
+\end{figure}

@@ -1,0 +1,26 @@
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[font=\small,>=Stealth,line cap=round,line join=round,
+ sea/.style={draw=teal!75!black,thick},flow/.style={->,thick,orange!80!black},
+ metal/.style={draw=black!75,fill=blue!8!gray!24},lab/.style={fill=white,inner sep=1.5pt}]
+
+\fill[cyan!6] (0,.95)rectangle(6,3.6);
+\fill[cyan!6] (7,.95)rectangle(13.8,3.6);
+\foreach \x/\y in {0/6,7/13.8}{\draw[sea](\x,3.6)--(\y,3.6);}
+\foreach \y in {1.4,2.15,2.9}\draw[->,teal!70!black] (.36,\y)--(1.6,\y);
+\draw[flow] (2.45,2.55)--(5.25,2.55)node[above left]{流速 $\mathbf u$};
+\draw[->,thick] (2.45,2.55)--(2.45,1.12) node[right]{$\mathbf B_0$};
+\node[fill=cyan!6,inner sep=0pt] at(2.45,2.55){\Large$\otimes$};
+\node at(3, .55){$\mathbf u\times\mathbf B_0$ 垂直纸面向里};
+\fill[brown!23] (7,.32)rectangle(13.8,.95);
+\fill[black!10] (7,-.21)rectangle(13.8,.32);
+\draw[thick] (8.2,2.21)--(10.4,2.21);
+\foreach \x/\s in {8.2/+,10.4/-}\node[circle,draw,fill=white,inner sep=2pt] at(\x,2.21){$\s$};
+\node at(9.3,2.86){水平电流偶极子};
+\foreach \y/\s in {3.93/空气,2.21/海水,.64/导电海底层,.04/绝缘底层}\node at(12.5,\y){\s};
+\node at(3,-.68){（a）运动感应};\node at(10.4,-.68){（b）分层介质};
+
+\end{tikzpicture}
+\caption{海水运动产生的电动势方向及水平电流偶极子的四层介质模型\cite{woloszyn2022layers}}
+\label{fig:review-layers}
+\end{figure}

@@ -1,0 +1,24 @@
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[font=\small,>=Stealth,line cap=round,line join=round,
+ sea/.style={draw=teal!75!black,thick},flow/.style={->,thick,orange!80!black},
+ metal/.style={draw=black!75,fill=blue!8!gray!24},lab/.style={fill=white,inner sep=1.5pt}]
+
+\foreach \x/\a/\b/\txt in {0/1/3/（a）两侧电极放电,7/2/2/（b）中间电极放电}{
+\begin{scope}[shift={(\x,0)}]
+\draw[black!55,thick,rounded corners] (0,.25)rectangle(6.35,3.62);
+\foreach \i in {1,2,3}{
+\draw[metal] (\i*1.5-.22,3.13)rectangle(\i*1.5+.22,3.9);
+}
+\foreach \i in {\a,\b}{
+\shade[inner color=orange!68,outer color=white] (\i*1.5,2.21) ellipse(.65 and .9);
+\draw[orange!75!black,thick] (\i*1.5,3.12)--++(-.13,-.52)--++(.24,.03)--++(-.21,-.58);}
+\foreach \i in {0,...,6}\filldraw[sea,fill=teal!20] (.88+.66*\i,.65)rectangle(1.27+.66*\i,.97);
+\node[font=\footnotesize] at (3.12,1.28){微传感器阵列};
+\node at(3.12,-.19){\txt};
+\end{scope}}
+
+\end{tikzpicture}
+\caption{多点放电电极与微传感器阵列布置示意图\cite{guan2025}}
+\label{fig:review-plasma}
+\end{figure}

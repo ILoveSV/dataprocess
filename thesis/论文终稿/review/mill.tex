@@ -1,0 +1,27 @@
+\begin{figure}[!htbp]
+\centering\small
+\begin{tikzpicture}[font=\small,>=Stealth,line cap=round,line join=round,
+ sea/.style={draw=teal!75!black,thick},flow/.style={->,thick,orange!80!black},
+ metal/.style={draw=black!75,fill=blue!8!gray!24},lab/.style={fill=white,inner sep=1.5pt}]
+
+\node at (1.6,2.8){\includegraphics[height=5.1cm]{review/mast.png}};
+\node at (1.6,0){（a）船岸同步观测};
+\foreach \x/\ang/\txt in {6/0/（b）遮蔽,11/45/（c）暴露}{
+\begin{scope}[shift={(\x,2.1)}]
+\foreach \y in {0,1.55}{
+\begin{scope}[shift={(0,\y)},yscale=.42]
+\draw[black!45] (0,0) circle(1.85);
+\foreach \a in {0,90,180,270}{
+\ifdim\y pt=0pt \filldraw[fill=orange!48,draw=orange!55!black] (0,0)--(\a:1.8)arc(\a:\a+45:1.8)--cycle;
+\else \filldraw[fill=teal!42,draw=teal!65!black] (0,0)--(\a+\ang:1.8)arc(\a+\ang:\a+\ang+45:1.8)--cycle;\fi}
+\end{scope}}
+\draw[very thick] (0,0)--(0,1.8);
+\foreach \a in {-1.25,-.65,.65,1.25}\draw[->,blue!60!black] (\a,3.13)--(\a,2.32);
+\node at (0,-2.1){\txt};
+\end{scope}}
+\node[font=\footnotesize] at (8.5,.75){\textcolor{teal!70!black}{上层为接地屏蔽片}\quad \textcolor{orange!65!black}{下层为感应电极}};
+
+\end{tikzpicture}
+\caption{海上大气电场观测布置\cite{barbosa2025sail}与旋转式场磨的工作原理示意\cite{agorastou2022}}
+\label{fig:review-mill}
+\end{figure}
