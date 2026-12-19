@@ -437,116 +437,239 @@
 
 本章从导电介质中的电磁场基本方程出发，分析海水中的电荷弛豫过程及电准静态近似的适用条件，建立水下目标电化学作用、轴系调制及水体运动所对应的电学源模型。在此基础上，以点电流源和电偶极子为基本模型，结合水—气界面及海底边界条件，求解水体内部、水面及空气中的电位与电场分布，分析电学源位置、方向及介质参数对空气侧电场的影响。最后，以理想导体球为接收结构，分别研究固定电位和浮置中性条件下的表面感应电荷分布，推导相对两个半球的感应电荷差与外部电场之间的关系，为后续水下目标及实验场景的电场计算提供理论基础。
 
-\section{导电水体中的电学源描述}
+\section{导电水体中的电场理论基础}
 \label{sec:ch2-source}
+
+将一对接入直流电源的电极浸入海水，两电极之间可以维持稳定的电流。此时，远离电极的水体中正、负离子所带的电荷近似相抵，而沿电流方向选取的两个测点之间仍存在电位差。要说明这两种现象为何能够同时出现，需要分别考察水体内净电荷的变化和电流在空间中的分布。对于随时间变化的激励，还需确定在何种频率和空间尺度下可以由电位求得电场。
+
+\subsection{导电介质中的电磁场基本方程}
+\label{sec:ch2-maxwell}
+
+在宏观尺度上，水体中的电磁场满足麦克斯韦方程组\cite{haus1989}
+\begin{equation}
+\begin{aligned}
+\nabla\cdot\mathbf D&=\rho_f, &
+\nabla\cdot\mathbf B&=0,\\
+\nabla\times\mathbf E&=-\frac{\partial\mathbf B}{\partial t}, &
+\nabla\times\mathbf H&=\mathbf J_f+\frac{\partial\mathbf D}{\partial t}.
+\end{aligned}
+\label{eq:ch2-maxwell}
+\end{equation}
+式中，$\mathbf E$ 和 $\mathbf D$ 分别为电场强度和电位移，$\mathbf H$ 和 $\mathbf B$ 分别为磁场强度和磁感应强度，$\rho_f$ 为单位体积内的净自由电荷量，$\mathbf J_f$ 为自由电流密度。对于线性、各向同性介质，电位移与电场强度、磁感应强度与磁场强度之间的关系为
+\begin{equation}
+\mathbf D=\varepsilon\mathbf E,\qquad
+\mathbf B=\mu\mathbf H .
+\label{eq:ch2-constitutive}
+\end{equation}
+其中，$\varepsilon=\varepsilon_0\varepsilon_r$ 为介电常数，$\mu$ 为磁导率。海水的磁导率接近真空磁导率，以下水体算例取 $\mu=\mu_0$。
+
+在静止且离子浓度均匀的水体中，正、负离子在电场作用下沿相反方向迁移。由于两类离子带电符号相反，其定向迁移对传导电流的贡献方向相同。在欧姆定律适用的范围内，传导电流密度 $\mathbf J_c$ 与局部电场强度成正比。将由其他物理过程产生的规定电流密度记为 $\mathbf J_s$，则
+\begin{equation}
+\mathbf J_c=\sigma\mathbf E,\qquad
+\mathbf J_f=\mathbf J_c+\mathbf J_s ,
+\label{eq:ch2-current}
+\end{equation}
+式中 $\sigma$ 为水体电导率，单位为 S/m。电流密度的单位为 $\mathrm{A/m^2}$。例如，海水在给定磁场中运动所产生的电流项可由水体速度、磁感应强度及电导率给出，归入 $\mathbf J_s$。
+
+对式~(\ref{eq:ch2-maxwell}) 中的安培--麦克斯韦方程两端取散度，利用旋度的散度恒为零及电场的高斯定律，得到电荷连续性方程
+\begin{equation}
+\frac{\partial\rho_f}{\partial t}+\nabla\cdot\mathbf J_f=0 .
+\label{eq:ch2-continuity}
+\end{equation}
+取水体中的固定体积 $V$，以 $\mathbf n$ 表示其边界 $\partial V$ 的单位外法向。对式~(\ref{eq:ch2-continuity}) 作体积分，得到
+\begin{equation}
+\frac{\mathrm d}{\mathrm dt}\int_V\rho_f\,\mathrm dV
+=-\oint_{\partial V}\mathbf J_f\cdot\mathbf n\,\mathrm dS .
+\label{eq:ch2-integral}
+\end{equation}
+流出体积 $V$ 的电流大于流入电流时，体积内的净电荷量减小。稳态下，穿过闭合面的净电流为零，流入和流出各部分表面的电流仍可分别具有有限的数值。由此可将电极附近的电荷积累与水体内部的稳态电流联系起来。
 
 \subsection{电荷弛豫与界面电荷}
 \label{sec:ch2-relax}
 
-在电导率 $\sigma$ 和介电常数 $\varepsilon$ 均匀、无外加体源的欧姆导体中，联立电荷守恒 $\nabla\cdot\mathbf J+\partial_t\rho=0$、欧姆定律 $\mathbf J=\sigma\mathbf E$ 和高斯定律 $\nabla\cdot(\varepsilon\mathbf E)=\rho$，可得 $\partial_t\rho=-(\sigma/\varepsilon)\rho$。初始净体电荷因此随时间指数衰减，弛豫时间为\cite{haus1989}
+\noindent\textbf{（1）自由电荷的弛豫过程}
+
+考虑远离电极和介质界面的一小块均匀水体。设初始时刻该区域内存在局部正电荷扰动，扰动形成的电场指向区域外部，由此产生向外的传导电流，如图~\ref{fig:ch2-relax}（a）所示。当 $\sigma$ 和 $\varepsilon$ 为空间常数且 $\mathbf J_s=0$ 时，由式~(\ref{eq:ch2-current}) 和式~(\ref{eq:ch2-continuity}) 得
 \begin{equation}
-  \tau=\frac{\varepsilon}{\sigma}.
-  \label{eq:ch2-tau}
+\frac{\partial\rho_f}{\partial t}
+=-\sigma\nabla\cdot\mathbf E
+=-\frac{\sigma}{\varepsilon}\rho_f .
+\label{eq:ch2-decay}
 \end{equation}
-参照标准海水电导率及水介电常数的低频量级，算例取海水 \(\sigma=4\,\mathrm{S/m}\)、\(\varepsilon_r=80\)\cite{teos2010c3515,itup527}，得 \(\tau\approx1.8\times10^{-10}\,\mathrm{s}\)。若取自来水的代表性电导率 \(0.025\,\mathrm{S/m}\)，则 \(\tau\approx2.8\times10^{-8}\,\mathrm{s}\)。两种情形的弛豫时间均远小于本文所讨论的激励时间尺度，均匀体相中的初始净电荷扰动因而迅速衰减。本章的代表性电导率用于比较介质特性。第~\ref{chap:simulation}~章各装置的计算另按相应工况取值。
-
-局部净电荷可以在介质界面存在。金属表面的电荷使邻近海水中的离子重新分布，海水侧紧密层和扩散层中的补偿电荷与金属表面电荷共同形成电双层\cite{bard2001}。扩散层内电势扰动的特征衰减长度可用德拜长度估计\cite{iupacDebye}
+在介质参数保持不变的条件下，对时间积分可得\cite{haus1989}
 \begin{equation}
-  \lambda_D=\sqrt{\frac{\varepsilon RT}{2F^2I_c}},
-  \label{eq:ch2-debye}
+\rho_f(\mathbf r,t)=\rho_f(\mathbf r,0)\exp(-t/\tau),
+\qquad \tau=\frac{\varepsilon}{\sigma}.
+\label{eq:ch2-tau}
 \end{equation}
-式中，$R$ 为摩尔气体常数，$F$ 为法拉第常数，$T$ 为热力学温度，$I_c$ 为按体积浓度计算的离子强度。对盐度约为 35 的海水，取 $I_c\approx0.70$~mol/L\cite{dickson2007}，即约 $700$~mol/m$^3$，在 25~$^\circ$C 下取 $\varepsilon_r=80$，按上述公式估算得 $\lambda_D\approx0.37$~nm。该尺度远小于本章讨论的电极和场分布尺度。在宏观场计算中，电双层的作用可以归入电极边界上的界面关系（极化电阻、过电位等），不必显式求解其内部的电荷分布。
+$\tau$ 称为电荷弛豫时间，表示净电荷密度的绝对值衰减至初值的 $1/\mathrm e$ 所需的时间。在相同的初始电场下，水体的电导率越大，单位时间内流出该区域的电荷量越多。随着局部净电荷逐渐减少，由其产生的电场和传导电流也随之减小。
 
-由此得到本章的源描述方式：远离界面和局部注入区的均匀水体按准电中性处理，宏观电场由传导电流的注入与回流决定。界面驱动的电学源以界面电流通量描述，水体内的分布式激励以体电流源描述。这样定义的源项可以由源端电流测量或电化学边界模型给出，不需要事先知道界面储荷的具体数值。
+\input{theory/relax}
 
-\subsection{电准静态条件及其判据}
-\label{sec:ch2-eqs}
+水体中离子的种类和浓度不同，电导率可相差数个数量级。美国环境保护署给出的蒸馏水电导率范围为 $0.5$ 至 $3\,\mathrm{\mu S/cm}$，美国河流水样的常见范围为 $50$ 至 $1500\,\mathrm{\mu S/cm}$，电导率均以 $25\,^\circ\mathrm C$ 为参考温度\cite{epaStreamConductivity}。标准海水在实用盐度为 35、温度为 $15\,^\circ\mathrm C$（IPTS-68）、海压为零时的电导率为 $4.2914\,\mathrm{S/m}$\cite{teos2010c3515}。为比较电导率的影响，按水的低频介电常数量级统一取 $\varepsilon_r=80$\cite{itup527}，由式~(\ref{eq:ch2-tau}) 计算各代表值对应的弛豫时间，结果列于表~\ref{tab:ch2-relax}。
 
-在 $e^{j\omega t}$ 相量约定下，由法拉第定律 $\nabla\times\mathbf E=-j\omega\mathbf B$，可引入磁矢位 $\mathbf A$（$\mathbf B=\nabla\times\mathbf A$），电场的一般形式为
-\begin{equation}
-  \mathbf E=-\nabla\phi-j\omega\mathbf A.
-  \label{eq:ch2-EA}
-\end{equation}
-右端第一项是由电荷分布决定的保守场，第二项是时变磁场感应出的非保守场。电准静态（electroquasistatic，EQS）近似忽略磁感应对电场的贡献，取 $\mathbf E\approx-\nabla\phi$\cite{haus1989}。这一近似是否成立，需要比较两项的相对量级。
-
-在导电介质中，电流主要由传导分量构成时，安培定律给出 $\nabla\times\mathbf H\approx\sigma\mathbf E$。以 $L_c$ 表示场分布及其电流回路的代表性空间尺度，按量级有 $B\sim\mu\sigma EL_c$，进而 $|\omega\mathbf A|\sim\omega BL_c\sim\omega\mu\sigma L_c^2E$。由此定义两个无量纲判据：
-\begin{equation}
-  \eta_D=\frac{\omega\varepsilon}{\sigma},\qquad
-  \eta_M=\omega\mu\sigma L_c^2=2\left(\frac{L_c}{\delta}\right)^2,\qquad
-  \delta=\sqrt{\frac{2}{\omega\mu\sigma}}.
-  \label{eq:ch2-eta}
-\end{equation}
-式中 \(\mu\) 为磁导率，\(\delta\) 为趋肤深度。\(\eta_D\) 衡量位移电流相对于传导电流的大小。\(\eta_M\) 是传导占主导时估计磁感应影响的尺度参数。COMSOL 的 Electric Currents 接口同样以趋肤深度远大于模型特征尺寸作为磁感应可忽略的条件之一\cite{comsolec63}。
-
-较大的 \(\eta_D\) 表明需要保留位移电流。位移电流可以通过复电导率 \(\gamma=\sigma+j\omega\varepsilon\) 保留。对位移电流不可忽略的介质，还须检查由位移电流引起的感应效应，可用 \(\omega^2\mu\varepsilon L_c^2\) 作量级筛查\cite{haus1989}。将 $\mathbf E=-\nabla\phi$ 代入总电流连续方程 $\nabla\cdot(\sigma\mathbf E+j\omega\varepsilon\mathbf E+\mathbf J_s)=0$，得到包含传导电流、位移电流和外加源电流的电位方程\cite{haus1989}
-\begin{equation}
-  -\nabla\cdot\big[(\sigma+j\omega\varepsilon)\nabla\phi\big]=-\nabla\cdot\mathbf J_s=s.
-  \label{eq:ch2-eqs}
-\end{equation}
-式中，$\mathbf J_s$ 为外加源电流密度，$s=-\nabla\cdot\mathbf J_s$ 为单位体积的净注入电流，单位为 A/m$^3$。直流时 $\omega=0$，式~(\ref{eq:ch2-eqs}) 退化为稳恒电流场方程，$\eta_D$ 与 $\eta_M$ 同时为零，电位描述严格成立。
-
-表~\ref{tab:ch2-eta} 给出三种代表性电导率下 \(\eta_D\) 和 \(\delta\) 随频率的变化。\(1\,\mathrm{S/m}\) 用于展示加盐水体的参数敏感性。图~\ref{fig:ch2-eqs} 给出海水和自来水算例的频率关系。
-
-\begin{table}[htbp]
-  \centering
-  \caption{不同水体中位移电流比 $\eta_D$ 与趋肤深度 $\delta$（$\varepsilon_r=80$，$\mu=\mu_0$）}
-  \label{tab:ch2-eta}
-  \begin{tabular}{ccccccc}
-    \toprule
-    \multirow{2}{*}{频率} & \multicolumn{2}{c}{海水 $\sigma=4$~S/m} & \multicolumn{2}{c}{盐水示例 $\sigma=1$~S/m} & \multicolumn{2}{c}{自来水 $\sigma=0.025$~S/m} \\
-    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
-     & $\eta_D$ & $\delta$/m & $\eta_D$ & $\delta$/m & $\eta_D$ & $\delta$/m \\
-    \midrule
-    1 Hz    & $1.1\times10^{-9}$ & 252  & $4.5\times10^{-9}$ & 503  & $1.8\times10^{-7}$ & 3180 \\
-    50 Hz   & $5.6\times10^{-8}$ & 35.6 & $2.2\times10^{-7}$ & 71.2 & $8.9\times10^{-6}$ & 450  \\
-    4 kHz   & $4.5\times10^{-6}$ & 3.98 & $1.8\times10^{-5}$ & 7.96 & $7.1\times10^{-4}$ & 50.3 \\
-    100 kHz & $1.1\times10^{-4}$ & 0.80 & $4.5\times10^{-4}$ & 1.59 & $1.8\times10^{-2}$ & 10.1 \\
-    \bottomrule
-  \end{tabular}
+\begin{table}[!htbp]
+\centering\small
+\caption{不同水体的代表性电导率与电荷弛豫时间（$\varepsilon_r=80$）}
+\label{tab:ch2-relax}
+\begin{tabular}{lccc}
+\toprule
+水体 & 电导率 $\sigma$/($\mathrm{S/m}$) & 取值条件 & 弛豫时间 $\tau$/s\\
+\midrule
+蒸馏水 & $1.00\times10^{-4}$ & $25\,^\circ\mathrm C$，范围内取值 & $7.08\times10^{-6}$\\
+河水 & $0.025$ & $25\,^\circ\mathrm C$，范围内取值 & $2.83\times10^{-8}$\\
+盐水 & $1.00$ & 中间电导率算例 & $7.08\times10^{-10}$\\
+标准海水 & $4.2914$ & $15\,^\circ\mathrm C$，实用盐度 35 & $1.65\times10^{-10}$\\
+\bottomrule
+\end{tabular}
 \end{table}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\textwidth]{figs/fig2_eqs.pdf}
-  \caption{海水和自来水算例中趋肤深度与位移电流比随频率的变化}
-  \label{fig:ch2-eqs}
-\end{figure}
+下文海水算例取 $\sigma=4\,\mathrm{S/m}$，相应的 $\tau$ 为 $0.177$~ns。图~\ref{fig:ch2-relax}（b）中，电导率为 $0.025\,\mathrm{S/m}$ 的水体达到相同比例的衰减需 $28.3$~ns。两者相差 160 倍，但均远短于 50~Hz 交变电流的周期 20~ms。在这一时间尺度上，远离局部注入区和界面的均匀水体可按准电中性处理。
 
-由表~\ref{tab:ch2-eta} 可见，在本文涉及的频率范围内，三种水体的 $\eta_D$ 均不超过 $2\times10^{-2}$，水体电流以传导分量为主。磁感应的影响则取决于 $L_c$ 与 $\delta$ 的相对大小，需要结合具体几何判断。使用式~(\ref{eq:ch2-eta}) 时有三点需要说明。
+在准电中性的均匀水体中，高斯定律给出 $\nabla\cdot\mathbf E\approx 0$。例如，两块平行平板电极间距为 $l$，电位差为 $U$，忽略边缘效应时，板间场强为 $U/l$，传导电流密度为 $\sigma U/l$。场强在板间处处相同，任一小体积的流入和流出电流相等。只要电源维持两端的电位差，水体中就可同时具有近似为零的净体电荷密度和稳定的传导电流。
 
-第一，$\omega$ 应取外部激励的频率，即源端电流或电压频谱中的成分。接收系统按黑箱处理，其输出中出现的频率成分与外部场频率之间的关系尚未标定，输出频率可能来自接收系统自身，不能据此判断外部场是否满足 EQS 条件。源端频谱需由源端参考测量给出，采样率和模拟带宽应覆盖所关心的频率。
+\noindent\textbf{（2）固液界面与电双层}
 
-第二，$L_c$ 是导电区域中承载感应电流的代表尺度。对均匀无界水体中的源，可取源到观测点的距离；对水桶、水塔等有限水体，水体尺寸、电流回路尺寸、源距和接收高度都可能起作用，应取其中对感应电流起主导作用的尺度。因此 $\eta_M$ 只是数量级判据，不是严格的误差界。
+在金属与电解质的接触面附近，电荷分布具有明显的空间非均匀性。以带负电的金属表面为例，溶液中的阳离子在界面附近富集，阴离子浓度降低。紧邻金属表面的溶剂分子和吸附离子构成紧密层。离开紧密层后，静电作用与离子的热运动共同决定正、负离子的浓度分布，形成扩散层。金属表面电荷与溶液侧的补偿电荷共同构成电双层\cite{bard2001}。
 
-第三，本文采用如下处理规则：当 $\eta_M<0.1$ 时，采用 EQS 模型；当 $\eta_M\geqslant0.1$ 或 $L_c$ 难以确定时，EQS 结果只作估计，需要在同一几何上用计入磁感应的耦合电磁模型做数值核验，比较接收点的场量和虚拟接收量的幅值与相位差。0.1 是筛查阈值，不对应确定的误差百分比。
+\input{theory/double}
 
-对参考模型的直流源项，\(\eta_D\) 与 \(\eta_M\) 均为零。取海水电导率 \(4\,\mathrm{S/m}\)、\(L_c=50\,\mathrm m\) 时，1 Hz 对应 \(\delta\approx252\,\mathrm m\)、\(\eta_M\approx0.08\)，10 Hz 时 \(\eta_M\approx0.8\)。取自来水电导率 \(0.025\,\mathrm{S/m}\)、\(L_c=2\text{--}3\,\mathrm m\) 时，4 kHz 对应 \(\eta_M\approx0.003\text{--}0.007\)，98 kHz 对应约 \(0.08\text{--}0.17\)，100 kHz 对应约 \(0.08\text{--}0.18\)。后两个频率的估计处于筛查阈值附近。若用 \(1\,\mathrm{S/m}\) 的盐水示例参数，100 kHz 时同一尺度下的 \(\eta_M\) 约为 \(3.2\text{--}7.1\)。这些数值用于对给定假设进行筛查。实验中的高频成分是否进入水体源项，需由源端频谱确认。第三章数值对照采用规定的激励条件，对尚未核验的高频工况，EQS 结果只作量级估计。
+图~\ref{fig:ch2-double} 以溶液体相电位为零，沿金属表面外法向取坐标 $x$。在平面界面、稀溶液和低电位条件下，线性化泊松--玻尔兹曼方程给出的扩散层电位随距离近似呈指数衰减。设扩散层起点为 $x_d$，则
+\begin{equation}
+\phi(x)=\phi(x_d)\exp\left(-\frac{x-x_d}{\lambda_D}\right),\quad x\geqslant x_d,
+\qquad
+\lambda_D=\sqrt{\frac{\varepsilon RT}{2F^2I_c}} .
+\label{eq:ch2-debye}
+\end{equation}
+其中，$\lambda_D$ 为德拜长度，$R$ 为摩尔气体常数，$T$ 为热力学温度，$F$ 为法拉第常数。离子强度 $I_c=\frac12\sum_i c_i z_i^2$，$c_i$ 和 $z_i$ 分别为第 $i$ 种离子的物质的量浓度和电荷数，$c_i$ 以 $\mathrm{mol/m^3}$ 计\cite{iupacDebye}。
 
-近地面空气电导率约为 \(10^{-14}\,\mathrm{S/m}\)\cite{rycroft2008global}。100 kHz 时自由空间波长约为 3 km，远大于实验装置尺度，传播延迟和辐射可忽略。源回路、供电线和读出线缆之间仍可能发生近场感应，其影响作为模型外耦合路径在第~\ref{sec:ch2-blackbox}~节说明。
+在 $25\,^\circ\mathrm C$ 下取 $\varepsilon_r=80$，当 $I_c=1\,\mathrm{mol/m^3}$ 时，$\lambda_D$ 约为 $9.71$~nm。盐度约为 35 的海水离子强度约为 $700\,\mathrm{mol/m^3}$\cite{dickson2007}，代入式~(\ref{eq:ch2-debye}) 得到的屏蔽长度量级为 $0.37$~nm。海水中离子间相互作用较强，稀溶液近似给出的这一数值仅用于比较空间尺度。对于厘米至米尺度的水体电场计算，可将界面附近的电位变化集中到电极表面，以界面电位差与法向电流密度之间的关系描述电极的极化作用。
+
+\subsection{电准静态近似及其适用条件}
+\label{sec:ch2-eqs}
+
+\noindent\textbf{（1）传导电流与位移电流}
+
+当电极电流发生周期性变化时，水体中的电场和电位移也随时间变化。取时间因子 $\mathrm e^{\mathrm j\omega t}$，其中 $\mathrm j^2=-1$，$\omega=2\pi f$，$f$ 为激励频率。以下用相同的符号表示各场量的复振幅。传导电流密度与位移电流密度之和为
+\begin{equation}
+\mathbf J_c+\mathbf J_d
+=\sigma\mathbf E+\mathrm j\omega\varepsilon\mathbf E
+=\gamma\mathbf E,\qquad \gamma=\sigma+\mathrm j\omega\varepsilon .
+\label{eq:ch2-gamma22}
+\end{equation}
+复电导率 $\gamma$ 的实部反映传导作用，虚部反映电位移随时间的变化。对于同一电场，两种电流密度的幅值之比为
+\begin{equation}
+\eta_D=\frac{|\mathbf J_d|}{|\mathbf J_c|}
+=\frac{\omega\varepsilon}{\sigma}=\omega\tau .
+\label{eq:ch2-displacement}
+\end{equation}
+由此可见，电荷弛豫时间也决定了交变电场中两种电流分量的相对大小。若 $\omega\tau\ll1$，水体中的电流以传导分量为主。在空气中，电导率很低，非零频率下的位移电流通常占主导。求解水体与空气组成的双域问题时，可分别为两种介质指定复电导率。
+
+\noindent\textbf{（2）磁感应作用与特征尺度}
+
+电流随时间变化时，其产生的磁场也发生变化。由 $\mathbf B=\nabla\times\mathbf A$ 及法拉第定律，电场可写为
+\begin{equation}
+\mathbf E=-\nabla\phi-\mathrm j\omega\mathbf A ,
+\label{eq:ch2-EA}
+\end{equation}
+式中 $\phi$ 和 $\mathbf A$ 分别为标量电位和磁矢位。沿两条不同路径对电场作线积分，两者之差等于这两条路径所构成的闭合回路上的电场环量。取积分回路 $C$ 及其所围曲面 $S$，则
+\begin{equation}
+\oint_C\mathbf E\cdot\mathrm d\mathbf l
+=-\mathrm j\omega\int_S\mathbf B\cdot\mathbf n\,\mathrm dS .
+\label{eq:ch2-faraday-loop}
+\end{equation}
+若穿过回路的磁通变化所引起的电动势远小于所考察的电位差，可在该尺度上忽略感应电场，采用电准静态（electroquasistatic，EQS）近似，以 $\mathbf E\approx-\nabla\phi$ 求解电场\cite{haus1989}。
+
+设水体内电流分布的特征长度为 $L_c$，电场强度的典型值为 $E_c$。当传导电流占主导时，由安培环路定律估计，磁场强度的量级为 $\sigma E_cL_c$。将相应的磁感应强度代入式~(\ref{eq:ch2-faraday-loop})，面积为 $L_c^2$ 量级的回路所产生的感应电动势约为 $\omega\mu\sigma E_cL_c^3$。与电位差尺度 $E_cL_c$ 相比，可得磁感应尺度参数
+\begin{equation}
+\eta_M=\omega\mu\sigma L_c^2=2\left(\frac{L_c}{\delta}\right)^2,
+\qquad \delta=\sqrt{\frac{2}{\omega\mu\sigma}} .
+\label{eq:ch2-eta}
+\end{equation}
+$\delta$ 为良导体近似下的趋肤深度。$L_c$ 远小于 $\delta$ 时，水体电流自身引起的磁感应作用较弱\cite{comsolec63}。当位移电流较大时，对 $\omega\varepsilon E_c$ 作同样的尺度估计，可得另一无量纲参数 $\omega^2\mu\varepsilon L_c^2$。因此，在空气域中应结合电磁波长考察计算区域的尺度，并在电位方程中保留位移电流。
+
+\noindent\textbf{（3）不同介质参数下的适用范围}
+
+图~\ref{fig:ch2-eqs} 给出了频率从 1~Hz 增至 100~kHz 时三种电导率对应的计算结果。由图（a）和图（b）可见，在相同频率下，水体电导率增大使位移电流比减小，同时使趋肤深度减小。前者有利于采用传导电流近似，后者则使磁感应对大尺度电流回路的影响增强。
+
+\input{theory/eqs}
+
+以表~\ref{tab:ch2-eta} 中的 4~kHz 激励为例，两种水体的位移电流比均小于 $10^{-3}$。在 1~m 尺度下，电导率由 $0.025$~S/m 增至 $4$~S/m 时，$\eta_M$ 由 $7.90\times10^{-4}$ 增至 $0.126$，增大了 160 倍。若将后一工况的特征长度减至 0.1~m，$\eta_M$ 则降至 $1.26\times10^{-3}$。因而，即使两种水体中均可忽略位移电流，判断能否采用电位模型仍需考虑电流回路的尺度。
+
+\begin{table}[!htbp]
+\centering\small
+\caption{两种电导率下的位移电流比、趋肤深度及磁感应尺度参数（$L_c=1$~m）}
+\label{tab:ch2-eta}
+\begin{tabular}{ccccccc}
+\toprule
+\multirow{2}{*}{频率} & \multicolumn{3}{c}{$\sigma=0.025$ S/m} & \multicolumn{3}{c}{$\sigma=4$ S/m}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+& $\eta_D$ & $\delta$/m & $\eta_M$ & $\eta_D$ & $\delta$/m & $\eta_M$\\
+\midrule
+1 Hz & $1.78\times10^{-7}$ & 3180 & $1.97\times10^{-7}$ & $1.11\times10^{-9}$ & 252 & $3.16\times10^{-5}$\\
+50 Hz & $8.90\times10^{-6}$ & 450 & $9.87\times10^{-6}$ & $5.56\times10^{-8}$ & 35.6 & $1.58\times10^{-3}$\\
+4 kHz & $7.12\times10^{-4}$ & 50.3 & $7.90\times10^{-4}$ & $4.45\times10^{-6}$ & 3.98 & $0.126$\\
+100 kHz & $0.0178$ & 10.1 & $0.0197$ & $1.11\times10^{-4}$ & 0.796 & $3.16$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+为比较不同工况，本文取 $\eta_M=0.1$ 作为进一步核验磁感应影响的筛查值。令式~(\ref{eq:ch2-eta}) 中的 $\eta_M$ 等于该值，可得图~\ref{fig:ch2-eqs}（d）中的特征长度
+\begin{equation}
+L_{0.1}(f)=\sqrt{\frac{0.1}{2\pi f\mu\sigma}} .
+\label{eq:ch2-Lcrit}
+\end{equation}
+在给定频率下，曲线下方对应 $\eta_M<0.1$。当电流回路尺度达到或超过曲线所示长度时，电准静态解用作量级估计，场量的幅值和相位需结合具体几何条件，采用计入磁感应的模型核验。尺度参数由典型场量估得，实际误差还取决于回路形状和磁通分布。
+
+对于电导率为 4~S/m 的海水，若电流的注入与回流相距约 50~m，取 $L_c=50$~m，则在 1~Hz 和 10~Hz 下分别有 $\eta_M=0.079$ 和 $0.79$。同一回路的稳态电流、基波与各次谐波因而需要分别考察。直流稳态下，式~(\ref{eq:ch2-faraday-loop}) 右端为零。对于周期性激励，计算中取源端电流或电压的各频率分量，特征长度按相应分量的主要电流路径确定。
 
 \subsection{电流源与等效电荷源}
 \label{sec:ch2-eqcharge}
 
-在均匀参考水体中，$\sigma$ 和 $\varepsilon$ 均为空间常数，式~(\ref{eq:ch2-eqs}) 与同一介质中的泊松方程可分别写成\cite{haus1989}
-\begin{equation*}
-  -\nabla^2\phi=\frac{s}{\sigma+j\omega\varepsilon},\qquad
-  -\nabla^2\phi=\frac{\rho_{\mathrm{eq}}}{\varepsilon}.
-\end{equation*}
-比较两式右端，得到电流源密度 $s$ 对应的等效电荷密度
-\begin{equation}
-  \rho_{\mathrm{eq}}=\frac{\varepsilon}{\sigma+j\omega\varepsilon}\,s.
-  \label{eq:ch2-rhoeq}
-\end{equation}
-在相同的电位边界条件和参考电位下，两种源项表示给出同一电位分布。需要强调的是，$\rho_{\mathrm{eq}}$ 是按泊松方程的形式定义的源项，不是水体中实际存在的净电荷。由第~\ref{sec:ch2-relax}~节，电极界面的储荷和水—气界面的自由面电荷分别由各自的界面条件决定。
+\noindent\textbf{（1）导电介质中的电位控制方程}
 
-对注入电流为 $I$ 的点源，将式~(\ref{eq:ch2-rhoeq}) 对源区积分，得到
+在电准静态条件下，以电位 $\phi$ 为未知量，计入传导电流、位移电流和规定电流密度后，总电流密度为
 \begin{equation}
-  Q_s=\frac{\varepsilon I}{\sigma+j\omega\varepsilon}\approx\tau I\qquad(\omega\tau\ll1).
-  \label{eq:ch2-Qs}
+\mathbf J=-\gamma\nabla\phi+\mathbf J_s .
+\label{eq:ch2-totalcurrent}
 \end{equation}
-按式~(\ref{eq:ch2-tau}) 所用的海水参数，低频下每安培注入电流对应约 177~pC 的等效源电荷。式~(\ref{eq:ch2-Qs}) 说明，在均匀介质、相同电位边界条件和低频近似下，产生相同电位分布的等效源电荷与注入电流之比近似为介质的弛豫时间。等效电荷描述便于与静电感应理论衔接，电流描述则与源端测量量直接对应。本文以电流描述为基本形式，需要与静电结果比较时再按式~(\ref{eq:ch2-rhoeq}) 换算。
+将外部回路向单位体积水体注入的电流记为 $q_v$，单位为 $\mathrm{A/m^3}$，注入取正，抽取取负。将外部回路的作用用体源表示时，水体中的电流守恒条件为 $\nabla\cdot\mathbf J=q_v$。代入式~(\ref{eq:ch2-totalcurrent}) 得
+\begin{equation}
+-\nabla\cdot(\gamma\nabla\phi)=s,\qquad
+s=q_v-\nabla\cdot\mathbf J_s .
+\label{eq:ch2-eqs}
+\end{equation}
+其中，$q_v$ 表示由外部回路直接注入的电流，$-\nabla\cdot\mathbf J_s$ 表示规定电流密度在局部的净流入量。以水体内一对有限体积的源区为例，若电流 $I$ 由体积为 $V_+$ 的区域均匀注入，经体积为 $V_-$ 的区域均匀流出，则
+\begin{equation}
+q_v(\mathbf r)=
+\begin{cases}
+ I/V_+, & \mathbf r\in\Omega_+,\\
+-I/V_-, & \mathbf r\in\Omega_-,\\
+0, & \text{其余水域}.
+\end{cases}
+\label{eq:ch2-pair22}
+\end{equation}
+两源区的体积分分别为 $I$ 和 $-I$。当模型中已给出电极表面时，也可直接指定电流穿过电极表面的通量。以水域外法向为正，向水体注入的电流密度 $j_\Gamma$ 对应 $\mathbf n\cdot\mathbf J=-j_\Gamma$。采用这一边界条件时，同一电极的注入电流在体源项中取零。
 
-等效电荷换算只适用于均匀参考介质。存在水—气界面、器壁或电导率分层时，$\varepsilon/\gamma$ 在不同区域取值不同，同一电流源在各区域对应的等效电荷也不同，此时应保留原始的电流源与通量边界条件。实际激励的电流从哪里注入、从哪里回流，以及水体内是否存在分布式激励，共同决定了电位方程的源项和边界条件，下一节分别建立。
+\noindent\textbf{（2）电流源与等效电荷源的对应关系}
+
+在均匀参考水体中，$\gamma$ 为空间常数，式~(\ref{eq:ch2-eqs}) 可写为 $\nabla^2\phi=-s/\gamma$。若用给定电荷分布产生相同的电位场，在相同的电位边界条件和参考电位下，泊松方程为 $\nabla^2\phi=-\rho_{\mathrm{eq}}/\varepsilon$。比较两式右端，得到
+\begin{equation}
+\rho_{\mathrm{eq}}=\frac{\varepsilon}{\sigma+\mathrm j\omega\varepsilon}\,s
+=\frac{\tau}{1+\mathrm j\omega\tau}\,s .
+\label{eq:ch2-rhoeq}
+\end{equation}
+源项 $s$ 的单位为 $\mathrm{A/m^3}$，乘以具有时间量纲的系数后得到等效电荷密度，单位为 $\mathrm{C/m^3}$。对式~(\ref{eq:ch2-pair22}) 中的注入区积分，取 $\mathbf J_s=0$，可得电流 $I$ 对应的等效源电荷
+\begin{equation}
+Q_s=\frac{\varepsilon I}{\sigma+\mathrm j\omega\varepsilon}
+=\frac{\tau I}{1+\mathrm j\omega\tau}
+\approx\tau I,\qquad \omega\tau\ll1 .
+\label{eq:ch2-Qs}
+\end{equation}
+回流区对应的等效电荷为 $-Q_s$。两源区的等效电荷之和为零，空间上的分离使其在周围水体中形成电位差。以 1~A 的稳态注入电流为例，取 $\varepsilon_r=80$，当 $\sigma=4$~S/m 时，$Q_s$ 约为 177~pC；当 $\sigma=0.025$~S/m 时，$Q_s$ 约为 28.3~nC。对于相同的源区几何和回流位置，电导率较低的水体需要更大的电位梯度才能维持相同的传导电流。
+
+上述换算以电位分布相同为依据。稳定电流持续通过电极时，经过电极的电荷量随通电时间增加，而式~(\ref{eq:ch2-Qs}) 中的等效源电荷由电流和介质参数确定。在水体与空气、海底等介质组成的分层区域内，各域的 $\varepsilon/\gamma$ 不同，需分别求解各域的电位并满足界面条件。因此，下文从电流的注入、回流及水体内部的规定电流密度出发，建立不同物理激励对应的源项模型。
+
 \section{物理激励与统一源项模型}
 \label{sec:ch2-excitation}
 
@@ -883,7 +1006,7 @@ $\mathbf b$ 正比于球心处的局部电场，与参考电位的选取无关�
 
 本章模型的适用范围包括以下几点：
 \begin{enumerate}
-  \item \textbf{电准静态条件}：由式~(\ref{eq:ch2-eta}) 的 $\eta_D$ 和 $\eta_M$ 分别判断，频率取源端激励的频率。$\eta_M\geqslant0.1$ 时，EQS 结果只作估计，需要数值核验。
+  \item \textbf{电准静态条件}：由式~(\ref{eq:ch2-displacement}) 和式~(\ref{eq:ch2-eta}) 分别计算 $\eta_D$ 和 $\eta_M$，频率取源端激励的频率。$\eta_M\geqslant0.1$ 时，EQS 结果只作估计，需要数值核验。
   \item \textbf{低频两步求解}：要求空气侧对水体的电流反馈可以忽略，并且水体中 $\mathbf E_w=-\nabla\phi_w$ 成立。两个条件需分别满足；直流时的解还取决于所设的水体参考电位及空气侧边界条件。
   \item \textbf{多极展开}：要求观测距离大于源尺度。近场计算应保留界面电流和体源的空间分布，直接按式~(\ref{eq:ch2-kernel}) 积分。
   \item \textbf{理想接收结构}：式~(\ref{eq:ch2-Qfixed}) 和式~(\ref{eq:ch2-b}) 要求球半径远小于外场变化尺度和到其他导体的距离。虚拟接收量是外部物理量，不等同于 TC 的实际输出。

@@ -1,0 +1,36 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\footnotesize]
+\begin{scope}[shift={(2.55,2.45)}]
+\fill[cyan!5](-2.55,-2.12)rectangle(2.55,2.12);
+\draw[teal!65!black,dashed,fill=teal!10] (0,0)circle(.95);
+\foreach \a in {0,45,...,315}{
+ \draw[->,thick,teal!70!black] (\a:1.02)--(\a:1.78);
+}
+\foreach \a in {0,60,...,300}\node[orange!70!black] at (\a:.56){$+$};
+\node at(0,0){$+$};
+\node at(1.73,1.46){$\mathbf J_c$};
+\node at(-1.78,-1.65){$\rho_f>0$};
+\end{scope}
+\begin{scope}[shift={(6.65,.7)},x=1.13cm,y=3.42cm]
+\foreach \i in {0,...,5}{
+ \draw[black!12] (\i,0)--(\i,1);
+ \node[below] at(\i,0){\ifnum\i=0 $10^{-2}$\else$10^{\the\numexpr\i-2\relax}$\fi};}
+\foreach \y in {0,0.5,1}{\draw[black!15](0,\y)--(5,\y);\node[left] at(0,\y){$\y$};}
+\draw[->] (0,0)--(5.42,0)node[right]{$t$/ns};
+\draw[->] (0,0)--(0,1.15)node[above]{$\rho_f(t)/\rho_f(0)$};
+\draw[gray,dotted] (0,.36788)--(5,.36788);
+\node[left] at(0,.36788){$1/e$};
+\foreach \tauval/\stylecol/\linekind in {0.17708/teal!75!black/solid,28.333/orange!85!black/dashed}{
+\draw[\stylecol,very thick,\linekind] plot[domain=0:5,samples=101] (\x,{exp(-min(12,10^(\x-2)/\tauval))});
+\fill[\stylecol] ({log10(\tauval)+2},.36788)circle(1.55pt);
+}
+\node[teal!75!black] at(1.98,.62){4 S/m};
+\node[orange!85!black] at(4.33,.83){0.025 S/m};
+\end{scope}
+\node at(2.55,-.22){（a）局部正电荷引起的传导电流};
+\node at(9.56,-.22){（b）净电荷密度随时间的变化};
+\end{tikzpicture}
+\caption{均匀导电水体中自由电荷的弛豫过程}
+\label{fig:ch2-relax}
+\end{figure}

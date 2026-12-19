@@ -1,0 +1,29 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\footnotesize,x=1cm,y=1cm]
+\fill[black!13](0,0)rectangle(2.5,3.35);
+\fill[orange!14](2.5,0)rectangle(4.45,3.35);
+\fill[teal!8](4.45,0)rectangle(9,3.35);
+\fill[cyan!3](9,0)rectangle(13.5,3.35);
+\foreach \x/\s in {1.2/金属,3.47/紧密层,6.7/扩散层,11.25/溶液体相}\node at(\x,3.72){\s};
+\draw[thick](2.5,-2.58)--(2.5,3.35);
+\draw[dashed,gray](4.45,-2.58)--(4.45,3.35);
+\foreach \y in {.35,.88,...,3.05}{
+ \node at(2.17,\y){$-$};
+ \node[circle,fill=orange!25,inner sep=1pt] at(3.44,\y){$+$};}
+\foreach \x/\y in {4.87/.48,5.1/1.6,4.96/2.87,5.96/.97,6.3/2.45,7.4/1.72,8.2/.56,8.6/2.9,9.75/1.5,10.8/2.78,11.58/.5,12.75/1.8}
+ \node[circle,fill=orange!25,inner sep=1pt] at(\x,\y){$+$};
+\foreach \x/\y in {5.48/2.24,6.82/.52,7.57/2.76,8.45/1.54,9.56/2.67,10.4/.5,11.73/1.8,12.94/2.9}
+ \node[circle,fill=blue!13,inner sep=1pt] at(\x,\y){$-$};
+\draw[->](.23,-.44)--(13.75,-.44)node[right]{$x$};
+\draw[->](.42,-2.75)--(.42,-.15)node[left]{$\phi$};
+\draw[very thick,teal!70!black](.43,-2.53)--(2.5,-2.53)--(4.45,-1.58)
+plot[domain=4.45:13.4,samples=65] (\x,{-.44-1.14*exp(-(\x-4.45)/1.18)});
+\node at(1.44,-1.7){$\phi_m$};
+\node at(11,-1.06){$\phi_\infty=0$};
+\draw[<->](4.45,-2.26)--node[below]{$\lambda_D$}(5.63,-2.26);
+\draw[dotted](5.63,-2.26)--(5.63,-.86);
+\end{tikzpicture}
+\caption{带负电金属表面的电双层结构及界面电位分布示意图}
+\label{fig:ch2-double}
+\end{figure}

@@ -1,0 +1,46 @@
+\begin{center}\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[font=\footnotesize,>=Stealth]
+% 各轴用十进对数坐标，纵坐标由 log10 y 的上下限线性映射。
+\foreach \xx/\yy/\lo/\hi/\step/\ylab/\titletext in {
+0/5.25/-10/0/2/{$\eta_D$}/{（a）位移电流比},
+7.5/5.25/-1/4/1/{$\delta$/m}/{（b）趋肤深度},
+0/0/-7/1/2/{$\eta_M$}/{（c）磁感应尺度参数（$L_c=1$ m）},
+7.5/0/-1/3/1/{$L_c$/m}/{（d）$\eta_M=0.1$ 对应的特征长度}}{
+\begin{scope}[shift={(\xx,\yy)}]
+\foreach \i in {0,...,5}{
+ \draw[black!13](\i,0)--(\i,3.2);
+ \node[below] at(\i,0){$10^{\i}$};}
+\pgfmathtruncatemacro{\nexttick}{\lo+\step}
+\foreach \j in {\lo,\nexttick,...,\hi}{
+ \draw[black!13](0,{3.2*(\j-\lo)/(\hi-\lo)})--++(5,0);
+ \node[left] at(0,{3.2*(\j-\lo)/(\hi-\lo)}){$10^{\j}$};}
+\draw (0,0)rectangle(5,3.2);
+\node[above] at(0,3.2){\ylab};
+\node at(2.5,-.68){$f$/Hz};
+\node at(2.5,-1.18){\titletext};
+\begin{scope}
+\clip(0,0)rectangle(5,3.2);
+\foreach \sg/\col/\kind in {4/teal!80!black/solid,1/blue!70!black/dashed,0.025/orange!85!black/dash dot}{
+\pgfmathsetmacro{\ls}{log10(\sg)}
+% log10(2 pi epsilon), log10(2 pi mu_0)
+\pgfmathsetmacro{\km}{-5.10261+\ls}
+\ifnum\lo=-10
+ \def\m{1}\pgfmathsetmacro{\c}{-8.35158-\ls}
+\else\ifnum\lo=-7
+ \def\m{1}\pgfmathsetmacro{\c}{\km}
+\else\ifnum\hi=4
+ \def\m{-.5}\pgfmathsetmacro{\c}{.5*(log10(2)-\km)}
+\else
+ \def\m{-.5}\pgfmathsetmacro{\c}{.5*(-1-\km)}
+\fi\fi\fi
+\draw[\kind,\col,very thick](0,{3.2*(\c-\lo)/(\hi-\lo)})--(5,{3.2*(5*\m+\c-\lo)/(\hi-\lo)});
+}
+\end{scope}
+\end{scope}}
+\foreach \xx/\sg/\col/\kind in {0/4/teal!80!black/solid,4.3/1/blue!70!black/dashed,8.55/0.025/orange!85!black/dash dot}{
+\draw[\kind,\col,very thick](\xx,9.51)--++(.86,0) node[right,black]{$\sigma=\sg$ S/m};}
+\end{tikzpicture}
+\captionof{figure}{不同电导率下位移电流比、趋肤深度及磁感应尺度参数与频率的关系}
+\label{fig:ch2-eqs}
+\end{minipage}\end{center}
