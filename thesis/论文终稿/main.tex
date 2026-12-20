@@ -45,7 +45,6 @@
 
 \mainmatter
 \chapter{绪论}
-\begingroup
 \emergencystretch=1.5em
 \clubpenalty=10000
 \widowpenalty=10000
@@ -344,12 +343,12 @@
 \subsection{研究目的和意义}
 \label{sec:ch1-significance}
 
-本课题的目的是研究已有极化带效应 MEMS 传感器阵列探测水下目标的能力。围绕这一目的，研究工作按外部物理建模和传感器黑箱响应两条线组织：外部物理建模建立水下电学源、水面电位与空气侧电场之间的关系，并通过水下潜体参考场景和实验室受控场景的数值计算比较不同源项、几何边界和介质条件下的响应；传感器黑箱响应研究则在受控电学激励下使用现有极化带效应 MEMS 传感器阵列，结合背景观测和重复测量分析通道输出，并在激励与接收条件匹配时与计算结果对照。
+本课题的目的是研究已有极化带效应 MEMS 传感器阵列探测水下目标的能力。本文从外部物理建模和传感器黑箱响应两方面开展研究。外部物理建模以水下目标的等效电荷分布为基础，研究空气侧接收导体的感应电荷，通过数值模拟比较不同源项、几何边界和介质条件下的响应。传感器黑箱响应研究通过背景观测和受控激励下的重复测量分析阵列的通道输出，在激励与接收条件匹配时与计算结果对照。
 
 本文工作的意义主要体现在以下三个方面：
 
 \begin{enumerate}
-  \item 提出一种非接触、水面以上的水下电学目标感知方式。该方式沿“水下电流源 $\rightarrow$ 水面电位 $\rightarrow$ 空气侧感应电荷”的传递链建立跨介质耦合模型，以广义 Shockley--Ramo 关系联系源项与接收电荷，使水下源的电流变化、界面电位和空气侧接收量能够在同一理论框架中描述。
+  \item 提出一种非接触、水面以上的水下电学目标感知方式。将船体表面的电流交换和水体运动产生的电流统一表示为等效电荷分布，利用广义 Shockley--Ramo 定理，通过跨介质权重函数计算水下各处的等效电荷对接收导体感应电荷的贡献。
 
   \item 采用统一的虚拟接收结构，把目标场景和多类实验场景放到同一物理表征下比较。以浮置中性球的半球感应电荷差作为共同接收量，不同源类型、几何尺度和介质条件下的响应可以在相同的接收几何和电气约束下计算，从而区分源场分布变化与接收量定义变化，为数值计算和实验记录的对照提供共同尺度。
 
@@ -358,11 +357,9 @@
 
 \subsection{信号源特征的理论分析与数值模拟}
 
-本课题理论部分的目的，是建立水下电学源到空气侧接收的传递关系，并用统一的虚拟接收量比较不同场景的响应，从而建立从等效实验到目标场景的对应，解释已有传感器的探测能力。理论工作从电准静态方程出发，把阴极保护电流、轴系调制和水体运动感应对应的界面通量与体源统一到同一电位边值问题中，并建立电流源与等效电荷源之间的对应，随后由广义 Shockley--Ramo 关系建立源项到感应电荷的传递，以浮置中性球的半球感应电荷差作为统一虚拟接收量。数值部分以该接收量为基础，建立水下潜体参考场景和实验室受控场景的有限元模型，比较不同源项、几何边界和介质条件下的空气侧响应，为实验对照提供共同尺度。
+船体阴极保护系统的总电流保持恒定时，轴系转动仍可改变船体和螺旋桨之间的回流分配。两处回流的变化量之和为零。由于船体和螺旋桨所处位置的权重一般不同，接收导体上的感应电荷仍可随轴系转角变化。本文由电流的空间分布确定等效体电荷和面电荷，将水体与空气的电学性质、介质界面和接收导体的几何及电气约束引入权重函数，研究等效电荷分布与空气侧感应电荷的关系。
 
-外部物理建模采用水下潜体参考几何和规定源项，研究水下传导电流形成的水体电位分布及其与空气侧电场之间的界面静电耦合。本文只处理传导通道，海面形变对大气电场的调制及环境杂波见第~7~章。水下潜体计算结果限于给定的参考场景。
-
-在此基础上，建立水下源、水面电位与空气侧电场之间的关系，给出用于比较不同场景的虚拟接收量及其适用条件。计算规定源项下的外部场分布与虚拟接收量，考察计算结果的稳定性，明确各场景中与实验共用的物理条件。
+在水下潜体参考场景和实验室受控场景的数值模拟中，本文依据各场景的几何形状和激励条件求解水体及空气中的电场，以浮置中性导体球的半球感应电荷差作为虚拟接收量，比较各场景中接收位置和激励条件变化引起的响应差异。海面形变对大气电场的调制及环境杂波在第~7~章讨论。
 
 \subsection{传感器阵列实验与信号处理}
 \label{sec:ch1-system}
@@ -392,7 +389,7 @@
     \node[wide] (top) at (0,0) {水下电学扰动的水面上方感知};
     \node[head] (L0) at (-38mm,-14mm) {外部物理建模};
     \node[head] (R0) at ( 38mm,-14mm) {传感器黑箱响应研究};
-    \node[box]  (L1) at (-38mm,-29mm) {信号源建模与跨介质场求解\\（第~2~章）};
+    \node[box]  (L1) at (-38mm,-29mm) {等效电荷源与跨介质感应\\（第~2~章）};
     \node[box]  (R1) at ( 38mm,-29mm) {等效实验与信号记录\\（第~4~章）};
     \node[box]  (L2) at (-38mm,-46mm) {目标场景与实验场景仿真\\（第~3~章）};
     \node[box]  (R2) at ( 38mm,-46mm) {信号特征分析与响应建模\\（第~5~章）};
@@ -416,26 +413,26 @@
 \end{figure}
 \FloatBarrier
 
-全文共七章。第~1~章提出研究问题并界定范围，第~2~章建立水下源到空气侧接收的理论模型，第~3~章开展参考场景与实验场景仿真。第~4~章介绍实验系统和采集条件，第~5~章表征 TC 阵列的背景与实测响应，第~6~章研究连续记录的特征识别及回放验证，第~7~章总结主要结论与适用范围。
+全文共七章。第~1~章提出研究问题并界定范围，第~2~章建立水下等效电荷源与空气侧感应电荷之间的关系，第~3~章开展参考场景与实验场景仿真。第~4~章介绍实验系统和采集条件，第~5~章表征 TC 阵列的背景与实测响应，第~6~章研究连续记录的特征识别及回放验证，第~7~章总结主要结论与适用范围。
 
 
-\chapter{水下目标电场建模与空气侧感应电荷分析}
+\chapter{水下目标等效电荷源与跨介质感应电荷模型}
 \label{chap:model}
 
 \section{引言}
 \label{sec:ch2-intro}
 
-水下目标在海洋环境中的运行伴随着多种形式的电学活动。以水下航行体为例，金属壳体与海水之间的电化学作用以及阴极保护系统的运行可在航行体与周围海水之间形成电流。推进轴系转动时，轴系电阻的变化还会改变船体与螺旋桨之间的回流分配。与此同时，航行体运动及螺旋桨旋转引起周围水体流动，具有一定电导率的海水在地磁场中运动时，还会产生运动感应电场。上述电学活动与航行体的结构、材料、运行状态及所处的海洋环境密切相关，共同形成了水下目标在周围空间中的电场分布。
+水下航行体的金属壳体和螺旋桨经传动轴相连，又同时与海水接触。阴极保护系统工作时，辅助阳极向海水注入电流，船体和螺旋桨分别承担回流。轴系转动引起的接触电阻变化使一部分回流在两者之间转移。与此同时，螺旋桨推动海水在地磁场中运动，桨后流动区域内也会产生电流。前一种电流变化集中在金属与海水的交界面，后一种则分布于水体内部。这两类电流的空间分布有何差异，又如何影响水面上方接收导体的感应电荷，是本章研究的主要问题。
 
-海水中含有大量能够自由迁移的离子，具有较高的电导率。在外加电场作用下，水体中的正负离子发生定向迁移，形成传导电流。对于局部积累的自由电荷，由其产生的电场将驱动周围介质中的电荷重新分布，使水体内部的净电荷密度迅速衰减。当水下目标与海水之间存在持续的电流交换，或水体运动受到外部磁场作用时，水体中仍可维持一定的电位分布。因此，研究水下目标产生的电场，需要结合导电介质中的电荷迁移与电流分布，分析不同物理过程形成电学激励的方式及其对周围水体电位的影响。
+海水中局部积累的自由电荷会在自身电场作用下迅速弛豫，而持续的电流交换可以维持稳定的电位分布。对于给定的电流源，可在均匀参考水体中选取一组电荷，使其产生与原电流源相同的电位分布。这样，电流从金属表面流入和流出海水的位置、运动水体中电流的汇聚与发散以及它们随时间的变化，均可用等效电荷的大小、符号及位置描述。
 
-水下目标产生的电场分布还受到海洋介质边界的影响。海水与空气在电导率和介电常数等方面存在显著差异，水体中的传导电流在接近水面时受到水—气界面的约束，界面处的电荷分布随之发生变化。在水面电位具有空间差异的情况下，水面上方的空气中也会形成相应的电场。水下目标的潜深、电学源的空间分布与方向、水体深度以及接收位置等因素，均会影响空气侧电场的大小和方向。对于布置在水面以上的感知装置，明确水下电学源与空气侧电场之间的关系，是研究水下目标非接触式电学感知的基础。
+等量异号的两个电荷对接收导体的感应作用取决于它们各自所处的位置。以图~\ref{fig:ch2-layers} 中保持固定电位的接收球为例，为确定不同位置的电荷对球面总感应电荷的贡献，可借助静电互易原理构造辅助场。移去源电荷，令接收球具有单位电位，其余固定电位边界接地，由此得到的归一化电位称为权重电位。经典肖克利--拉莫（Shockley--Ramo）定理利用这一辅助场，将电荷的位置和运动与接收电极上的感应信号联系起来\cite{shockley1938,ramo1939}。
 
 \input{review/receiver}
 
-当接收导体置于图~\ref{fig:ch2-layers} 所示的空气侧电场中时，导体内部的自由电荷在电场力作用下发生迁移，并在导体表面形成感应电荷分布。感应电荷的分布与外部电场及导体自身的几何形状、电位约束等因素有关。即使导体与外部没有电荷交换，其表面不同区域所带的电荷量也会随外部电场的变化而改变。通过研究给定接收结构表面的感应电荷分布，可以进一步建立水下目标电学活动与接收位置处感应电荷之间的定量关系。
+本研究中，电学源位于导电海水中，接收球位于空气中。海水中的电流以传导电流为主，空气中则以位移电流为主。在水面处，两侧电位及总电流密度的法向分量分别连续。有限电导率介质对时变激励的响应随频率变化，相应的权重场也具有频率依赖性\cite{riegler2004,riegler2019}。对于给定的线性互易介质和接收结构，利用广义 Shockley--Ramo 定理，可由满足上述界面条件的辅助场确定水中各点的权重函数 $W_k(\mathbf r,\omega)$。将水下等效电荷按其所在位置的权重积分，即可求得接收电极上的感应电荷。
 
-本章从导电介质中的电磁场基本方程出发，分析海水中的电荷弛豫过程及电准静态近似的适用条件，建立水下目标电化学作用、轴系调制及水体运动所对应的电学源模型。在此基础上，以点电流源和电偶极子为基本模型，结合水—气界面及海底边界条件，求解水体内部、水面及空气中的电位与电场分布，分析电学源位置、方向及介质参数对空气侧电场的影响。最后，以理想导体球为接收结构，分别研究固定电位和浮置中性条件下的表面感应电荷分布，推导相对两个半球的感应电荷差与外部电场之间的关系，为后续水下目标及实验场景的电场计算提供理论基础。
+本章首先从导电介质中的电荷守恒关系出发，给出体电流和界面电流向等效电荷的换算方法，分别建立船体电化学作用、轴系调制和水体运动的等效电荷源模型。随后研究跨越水—气界面的感应电荷计算方法，并以理想导体球为接收结构，分析不同电气约束下的感应量。固定电位球可以与外电路交换电荷，浮置中性球的总电荷则恒为零。对于后者，本文取相对两个半球的感应电荷之差表征球面电荷的重新分布。
 
 \section{导电水体中的电场理论基础}
 \label{sec:ch2-source}
@@ -651,31 +648,51 @@ q_v(\mathbf r)=
 \end{equation}
 两源区的体积分分别为 $I$ 和 $-I$。当模型中已给出电极表面时，也可直接指定电流穿过电极表面的通量。取单位向量 $\mathbf n$ 沿水域外法向，向水体注入的电流密度 $j_\Gamma$ 对应 $\mathbf n\cdot\mathbf J=-j_\Gamma$。采用这一边界条件时，同一电极的注入电流在体源项中取零。
 
-\noindent\textbf{（2）电流源与等效电荷源的对应关系}
+\noindent\textbf{（2）等效体电荷与面电荷}
 
-在均匀参考水体中，$\gamma$ 为空间常数，式~(\ref{eq:ch2-eqs}) 可写为 $\nabla^2\phi=-s/\gamma$。若用给定电荷分布产生相同的电位场，在相同的电位边界条件和参考电位下，泊松方程为 $\nabla^2\phi=-\rho_{\mathrm{eq}}/\varepsilon$。比较两式右端，得到
+取电导率 $\sigma_{\rm w}$ 和介电常数 $\varepsilon_{\rm w}$ 均匀的参考水体，复电导率为 $\gamma_{\rm w}=\sigma_{\rm w}+\mathrm j\omega\varepsilon_{\rm w}$。将式~(\ref{eq:ch2-eqs}) 两端同乘 $\varepsilon_{\rm w}/\gamma_{\rm w}$，得到泊松方程的形式
 \begin{equation}
-\rho_{\mathrm{eq}}=\frac{\varepsilon}{\sigma+\mathrm j\omega\varepsilon}\,s
-=\frac{\tau}{1+\mathrm j\omega\tau}\,s .
+-\nabla\cdot(\varepsilon_{\rm w}\nabla\phi)
+=\rho_{\mathrm{eq},V},\qquad
+\rho_{\mathrm{eq},V}=c_{\rm w}(\omega)\big(q_v-\nabla\cdot\mathbf J_s\big).
 \label{eq:ch2-rhoeq}
 \end{equation}
-源项 $s$ 的单位为 $\mathrm{A/m^3}$，乘以具有时间量纲的系数后得到等效电荷密度，单位为 $\mathrm{C/m^3}$。对式~(\ref{eq:ch2-pair22}) 中的注入区积分，取 $\mathbf J_s=0$，可得电流 $I$ 对应的等效源电荷
+式中，$\rho_{\mathrm{eq},V}$ 为等效体电荷密度，单位为 $\mathrm{C/m^3}$。从电流到等效电荷的换算系数为
 \begin{equation}
-Q_s=\frac{\varepsilon I}{\sigma+\mathrm j\omega\varepsilon}
-=\frac{\tau I}{1+\mathrm j\omega\tau}
-\approx\tau I,\qquad \omega\tau\ll1 .
+c_{\rm w}(\omega)=\frac{\varepsilon_{\rm w}}{\gamma_{\rm w}}
+=\frac{\tau_{\rm w}}{1+\mathrm j\omega\tau_{\rm w}},\qquad
+\tau_{\rm w}=\frac{\varepsilon_{\rm w}}{\sigma_{\rm w}} .
+\label{eq:ch2-conversion}
+\end{equation}
+该系数具有时间量纲。对式~(\ref{eq:ch2-pair22}) 给出的两源区，取 $\mathbf J_s=0$，在注入区内积分得到
+\begin{equation}
+Q_s=c_{\rm w}(\omega) I,\qquad
+Q_s\approx\tau_{\rm w}I\quad(\omega\tau_{\rm w}\ll1).
 \label{eq:ch2-Qs}
 \end{equation}
-回流区对应的等效电荷为 $-Q_s$。两源区的等效电荷之和为零，空间上的分离使其在周围水体中形成电位差。以 1~A 的稳态注入电流为例，取 $\varepsilon_r=80$，当 $\sigma=4$~S/m 时，$Q_s$ 约为 177~pC；当 $\sigma=0.025$~S/m 时，$Q_s$ 约为 28.3~nC。对于相同的源区几何和回流位置，电导率较低的水体需要更大的电位梯度才能维持相同的传导电流。
+回流区对应的等效电荷为 $-Q_s$。直流稳态下 $c_{\rm w}(0)=\tau_{\rm w}$。当 $\sigma_{\rm w}=4$~S/m、$\varepsilon_r=80$ 时，1~A 的稳态注入电流对应约 177~pC 的等效电荷。只要电流保持恒定，该值就保持不变，而通过电极的累积电荷量随通电时间增加。
 
-上述换算以电位分布相同为依据。稳定电流持续通过电极时，经过电极的电荷量随通电时间增加，而式~(\ref{eq:ch2-Qs}) 中的等效源电荷由电流和介质参数确定。在水体与空气、海底等介质组成的分层区域内，各域的 $\varepsilon/\gamma$ 不同，需分别求解各域的电位并满足界面条件。因此，下文从电流的注入、回流及水体内部的规定电流密度出发，建立不同物理激励对应的源项模型。
+当电流由电极表面注入水体时，还需将给定的法向电流密度换算为等效面电荷密度。将式~(\ref{eq:ch2-totalcurrent}) 代入 $\mathbf n\cdot\mathbf J=-j_\Gamma$，得到
+\begin{equation}
+\gamma_{\rm w}\partial_n\phi=j_\Gamma+\mathbf n\cdot\mathbf J_s .
+\label{eq:ch2-normal-current}
+\end{equation}
+两端同乘 $c_{\rm w}$ 后，边界上的等效面电荷密度为
+\begin{equation}
+\rho_{\mathrm{eq},S}=\varepsilon_{\rm w}\partial_n\phi
+=c_{\rm w}(\omega)\big(j_\Gamma+\mathbf n\cdot\mathbf J_s\big).
+\label{eq:ch2-surface-source}
+\end{equation}
+式中 $\partial_n$ 表示沿水域外法向的导数，$\rho_{\mathrm{eq},S}$ 的单位为 $\mathrm{C/m^2}$。在静止水体的电极表面，向水体注入电流对应正的等效面电荷，回流对应负的等效面电荷。在运动水体的绝缘壁面上，虽然穿过壁面的总电流为零，规定电流的法向分量仍可使 $\partial_n\phi$ 取非零值。
 
-\section{水下目标的电学源模型}
+由此，原电流问题与等效电荷问题在参考水体内具有相同的电位方程和相应的边界条件。给定相同的参考电位，两者的解一致。上述面电荷描述电流激励对水体电位的作用，区别于电极双电层内实际储存的电荷。在水—气等介质交界面，材料参数的跃变由两侧场的连续条件处理，源项中只计入给定的电流激励。
+
+\section{水下目标的等效电荷源模型}
 \label{sec:ch2-excitation}
 
-水下航行体的钢质壳体、传动轴和螺旋桨通过金属结构相互连接，又分别与周围海水接触。电流从一处金属表面进入海水，经另一处表面返回航行体，其在水中的路径取决于各部分的电位和空间位置。螺旋桨转动时，轴系导电状态的变化会改变各处的回流，同时桨后水体在地磁场中的运动也会产生电动势。回流的变化体现为金属与海水交界面上电流密度的变化，运动电动势则分布在桨后流动区域内。以下分别确定两类电流在电位方程中的表示。
+船体表面各处的电流方向和大小可以不同。即使闭合回路的净注入电流为零，注入区和回流区的空间分离仍会影响接收导体上的感应电荷。以下取水体电导率和介电常数均匀，沿用向水体注入电流为正的约定，先确定金属表面的等效电荷及其随轴系转角的变化，再讨论水体运动所产生的体电荷和边界面电荷。
 
-\subsection{船体电化学电流与阴极保护电流}
+\subsection{船体电化学作用的等效电荷源}
 \label{sec:ch2-iccp}
 
 钢质船体与铜合金螺旋桨在同一海水环境中的开路电位不同。两者经传动轴接通后，金属内部的电子输运与海水中的离子迁移构成闭合回路。在钢材电位较负的条件下，常规电流由钢质表面流入海水，经螺旋桨表面返回金属回路。即使外加电源断开，船体与螺旋桨之间仍可存在电偶电流\cite{bard2001,o11}。
@@ -710,10 +727,41 @@ j_{\rm p}(\mathbf r)&=\alpha_{\rm p}f_{\rm p}
 \end{equation}
 式中，$f_{\rm s}$ 和 $f_{\rm p}$ 分别为钢材和桨盘材料的极化曲线，$\alpha_{\rm s}$ 和 $\alpha_{\rm p}$ 为各自表面的有效裸露面积比例。对涂层破损点分散的表面，按裸露面积比例折算单位总面积上的平均电流密度。裸露的桨盘取 $\alpha_{\rm p}=1$。即使同一金属表面的电位处处相等，周围海水电位的空间变化仍会使各处的电流密度不同。
 
-\subsection{轴系电阻变化与轴频电场}
+水体静止时，式~(\ref{eq:ch2-surface-source}) 中的规定体电流为零。将各表面的稳态电流密度分别换算为等效面电荷密度并积分，可得
+\begin{equation}
+\begin{aligned}
+ \rho_{\mathrm{eq},S}(\mathbf r)&=\tau_{\rm w} j_\Gamma(\mathbf r),\\
+ (Q_{\rm a},Q_{\rm h},Q_{\rm p})&=\tau_{\rm w}(I,I_{\rm s},I_{\rm p}),\qquad
+ Q_{\rm a}+Q_{\rm h}+Q_{\rm p}=0 .
+\end{aligned}
+\label{eq:ch2-electrode-charge}
+\end{equation}
+其中 $Q_{\rm a}$、$Q_{\rm h}$ 和 $Q_{\rm p}$ 依次为辅助阳极、钢质船体和桨盘的等效电荷。表~\ref{tab:ch2-branch-charge} 选取第~\ref{chap:simulation}~章表~\ref{tab:sub-current} 中保护电源断开和保护电流为 10~A 的两组支路电流，按 $\sigma_{\rm w}=4$~S/m、$\varepsilon_r=80$ 换算。
+
+\begin{table}[!htbp]
+\centering\small
+\caption{保护电源断开与通电时各金属表面的电流和等效电荷}
+\label{tab:ch2-branch-charge}
+\begin{tabular}{lrrr}
+\toprule
+物理量 & 辅助阳极 & 钢质船体 & 桨盘\\
+\midrule
+断电时的电流/A & $0$ & $3.378$ & $-3.378$\\
+通电时的电流/A & $10.000$ & $-6.255$ & $-3.745$\\
+\midrule
+断电时的等效电荷/nC & $0$ & $0.598$ & $-0.598$\\
+通电时的等效电荷/nC & $1.771$ & $-1.108$ & $-0.663$\\
+通电前后的等效电荷增量/nC & $1.771$ & $-1.706$ & $-0.065$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+保护电源断开时，钢质船体和桨盘之间的电偶电流对应一对大小约为 $0.598$~nC 的异号等效电荷。通电后，船体由注入电流转为承担回流，其等效电荷由正变负。桨盘在两种工况下均承担回流，通电后其等效电荷由 $-0.598$~nC 变为 $-0.663$~nC，增量为 $-0.065$~nC。因此，计算外加保护电流引起的感应电荷增量时，应在相同位置对通电和断电两种工况的等效面电荷密度作差。
+
+\subsection{轴系电阻变化产生的时变等效电荷源}
 \label{sec:ch2-shaft}
 
-螺旋桨经传动轴与船体相连。轴系转动过程中，轴承和轴接地装置等处的接触状态随转角变化，桨盘与船体之间的等效电阻也随之改变\cite{tighe2000,o14}。若保护电源维持恒定的总电流，螺旋桨支路电流的变化将由船体支路补偿。由于桨盘集中在艇艉，而船体回流分布于较大的表面，两支路电流的增减对同一测点产生的电场一般不能相互抵消。
+螺旋桨经传动轴与船体相连。轴系转动过程中，轴承和轴接地装置等处的接触状态随转角变化，桨盘与船体之间的等效电阻也随之改变\cite{tighe2000,o14}。若保护电源维持恒定的总电流，螺旋桨支路电流的变化将由船体支路补偿。由于桨盘集中在艇艉，而船体回流分布于较大的表面，等量回流在两处转移时，等效面电荷的空间分布也随之改变。
 
 \noindent\textbf{（1）轴系电阻与支路回流}
 
@@ -744,7 +792,7 @@ R_{\rm h}\Delta K_{\rm h}
 \end{equation}
 轴系电阻减小时，桨盘回流增加，钢质表面的回流等量减小。给定轴系电阻变化量时，原有桨盘回流越大，轴系压降受电阻变化的影响越明显。两支路的增量电阻越大，回流重新分配的幅度越小。
 
-\noindent\textbf{（2）轴系转动引起的周期性电场}
+\noindent\textbf{（2）船体与桨盘等效电荷的周期变化}
 
 设轴系每转一周，接触电阻完成一次周期变化。取其基波分量，令
 \begin{equation}
@@ -760,32 +808,38 @@ A=\frac{K_{\rm p0}\widehat R_{\rm s}}{R_{\rm h}+R_{\rm p}+R_{\rm s0}} .
 \label{eq:ch2-branchamp}
 \end{equation}
 
+轴系转动引起的表面电流密度增量记为 $\Delta j_\Gamma$。对其在角频率 $\omega$ 处的分量，有
+\begin{equation}
+\Delta\rho_{\mathrm{eq},S}(\mathbf r,\omega)
+=c_{\rm w}(\omega)\Delta j_\Gamma(\mathbf r,\omega).
+\label{eq:ch2-shaft-density}
+\end{equation}
+对船体和桨盘表面分别积分，可得两支路的等效电荷增量。由于回流以从水体流入金属为正，桨盘和船体的注入电流增量分别为 $-\Delta K_{\rm p}$ 和 $-\Delta K_{\rm h}$。令 $\omega_{\rm rot}=2\pi f_{\rm rot}$，当 $\omega_{\rm rot}\tau_{\rm w}\ll1$ 时，取 $c_{\rm w}(\omega_{\rm rot})\approx\tau_{\rm w}$，由式~(\ref{eq:ch2-branchamp}) 得到两支路等效电荷的基波分量
+\begin{equation}
+\Delta Q_{\rm p}(t)\approx \tau_{\rm w}A\cos\theta,\qquad
+\Delta Q_{\rm h}(t)\approx-\tau_{\rm w}A\cos\theta .
+\label{eq:ch2-shaft-charge}
+\end{equation}
+
 \input{theory/phase}
 
-图~\ref{fig:ch2-redistribute}（a）取 $R_{\rm s0}=1\,\mathrm{m}\Omega$、$\widehat R_{\rm s}=0.5\,\mathrm{m}\Omega$，圆点表示以 $45^\circ$ 为间隔选取的转角。由图（b）可见，轴系从 $0^\circ$ 转至 $180^\circ$ 的过程中，桨盘回流从最小值增至最大值，船体回流的变化方向相反。式~(\ref{eq:ch2-branchamp}) 给出了工作点附近的相位关系。第~\ref{chap:simulation}~章按各转角对应的电阻值联立求解极化边界与水体电位，再从一个周期的场量中提取基波幅值。
+图~\ref{fig:ch2-redistribute}（a）取 $R_{\rm s0}=1\,\mathrm{m}\Omega$、$\widehat R_{\rm s}=0.5\,\mathrm{m}\Omega$，圆点表示相隔 $45^\circ$ 的转角。由图（b）可见，轴系电阻最大时，桨盘回流最小，其负等效电荷的绝对值也最小。转过半周后，桨盘回流增大，相应的等效电荷增量由正变负。图中以 $\tau_{\rm w} A$ 归一化，给出工作点附近两支路的相位关系。
 
-在水体电导率恒定且可忽略磁感应的条件下，若两支路的回流增量分别集中于 $\mathbf r_{\rm h}$ 和 $\mathbf r_{\rm p}$ 附近，记 $G(\mathbf r,\mathbf r')$ 为在 $\mathbf r'$ 处向水体注入单位电流时测点 $\mathbf r$ 的电位响应，两个单位源采用相同的回流位置和电位参考。由注入取正的约定，桨盘回流增加 $\Delta K_{\rm p}$ 时，船体侧相当于增加等量注入，因而
-\begin{equation}
-\Delta\phi(\mathbf r,\theta)=
-\Delta K_{\rm p}(\theta)
-\big[G(\mathbf r,\mathbf r_{\rm h})-G(\mathbf r,\mathbf r_{\rm p})\big].
-\label{eq:ch2-shaftpotential}
-\end{equation}
-两项中的公共回流贡献相消。括号内的差值取决于测点相对船体和桨盘的位置。对上式取负梯度即可得到轴频电场。由此可见，在辅助阳极注入电流保持恒定的条件下，回流位置的周期性转移仍能在水中形成交变电场。
+第~\ref{chap:simulation}~章按各转角的轴系电阻与金属表面极化曲线联立求解支路电流。如图~\ref{fig:sub-phase} 所示，转角由 $0^\circ$ 变为 $180^\circ$ 时，桨盘回流由 $3.690$~A 增至 $3.802$~A。按表~\ref{tab:ch2-branch-charge} 所用水体参数换算，桨盘等效电荷改变约 $-19.8$~pC，船体等效电荷改变约 $+19.8$~pC。在式~(\ref{eq:ch2-shaft-charge}) 的余弦近似下，两转角间的电荷差值大小为基波幅值的两倍。
 
-\subsection{水体运动感应电场}
+\subsection{水体运动产生的等效电荷源}
 \label{sec:ch2-motion}
 
-\noindent\textbf{（1）导电水体在磁场中的运动}
+\noindent\textbf{（1）均匀流动产生的等效面电荷}
 
 海水以速度 $\mathbf u$ 在地磁场 $\mathbf B_0$ 中运动时，随水体运动的电荷 $q$ 受到磁场力 $q\mathbf u\times\mathbf B_0$。正、负离子受到的磁场力方向相反，离子的相对迁移形成电流，并使水体内部和边界处的电荷重新分布。忽略感应磁场对原有磁场的反馈，在给定速度场下，运动水体的欧姆定律为\cite{xu2018wake,o17}
 \begin{equation}
-\mathbf J_c=\sigma_{\rm w}(\mathbf E+\mathbf u\times\mathbf B_0)
+\mathbf J_f=\sigma_{\rm w}(\mathbf E+\mathbf u\times\mathbf B_0)
 =-\sigma_{\rm w}\nabla\phi+\mathbf J_v,\qquad
 \mathbf J_v=\sigma_{\rm w}\mathbf u\times\mathbf B_0 .
 \label{eq:ch2-mot}
 \end{equation}
-式中，$\sigma_{\rm w}$ 为海水电导率，$\mathbf J_v$ 为水体运动产生的电流分量。水体中实际通过的传导电流还取决于电荷重新分布所建立的电场。
+式中，$\sigma_{\rm w}$ 为海水电导率，$\mathbf J_v$ 为水体运动产生的电流分量。将 $\mathbf J_v$ 作为式~(\ref{eq:ch2-current}) 中的规定电流密度，水体中的自由电流密度 $\mathbf J_f$ 还包含电场驱动的传导电流。
 
 \input{theory/wake}
 
@@ -796,9 +850,17 @@ A=\frac{K_{\rm p0}\widehat R_{\rm s}}{R_{\rm h}+R_{\rm p}+R_{\rm s0}} .
 \end{equation}
 其中横向以向上为正。取 $u=1$~m/s、$B_0=40\,\mu\mathrm T$、$b=1$~m，两侧电位差为 $40\,\mu\mathrm V$。在这一开路条件下，运动电流分量与电场驱动的电流分量大小相等、方向相反。
 
-\noindent\textbf{（2）非均匀流动与螺旋桨尾流}
+在均匀流段内，$\nabla\cdot\mathbf J_v=0$，故等效体电荷密度为零。两侧壁面的外法向相反，由式~(\ref{eq:ch2-surface-source}) 得到
+\begin{equation}
+\rho_{\mathrm{eq},S}^{\text{上}}=+\varepsilon_{\rm w}uB_0,\qquad
+\rho_{\mathrm{eq},S}^{\text{下}}=-\varepsilon_{\rm w}uB_0 .
+\label{eq:ch2-wallcharge}
+\end{equation}
+按上述流速和磁场取值，$\varepsilon_r=80$ 时，两壁的等效面电荷密度大小均为 $2.83\times10^{-14}\,\mathrm{C/m^2}$。忽略边缘效应，两平行面源在壁间产生的电场指向下方，大小为 $|\rho_{\mathrm{eq},S}^{\text{上}}|/\varepsilon_{\rm w}=uB_0$，与式~(\ref{eq:ch2-openflow}) 的开路电场一致。
 
-螺旋桨向海水传递轴向动量和角动量，桨后水体沿轴向加速并绕桨轴旋转。图~\ref{fig:ch2-flow}（b）所示的轴向速度随横向位置变化，各处的运动电流分量也随之改变。对于稳态流动，将式~(\ref{eq:ch2-mot}) 代入 $\nabla\cdot\mathbf J_c=0$，得到
+\noindent\textbf{（2）螺旋桨尾流产生的等效体电荷}
+
+螺旋桨向海水传递轴向动量和角动量，桨后水体沿轴向加速并绕桨轴旋转。图~\ref{fig:ch2-flow}（b）所示的轴向速度随横向位置变化，各处的运动电流分量也随之改变。对于稳态流动，将式~(\ref{eq:ch2-mot}) 代入 $\nabla\cdot\mathbf J_f=0$，得到
 \begin{equation}
 \nabla\cdot(\sigma_{\rm w}\nabla\phi)
 =\nabla\cdot(\sigma_{\rm w}\mathbf u\times\mathbf B_0).
@@ -813,68 +875,112 @@ $\nabla\cdot(\mathbf u\times\mathbf B_0)=
 s_{\rm mot}=-\sigma_{\rm w}\mathbf B_0\cdot\boldsymbol{\omega}_u .
 \label{eq:ch2-vorticity}
 \end{equation}
-由此可知，决定水体内部等效源强度的是涡量在背景磁场方向上的投影。当流速处处相同时，涡量为零，式~(\ref{eq:ch2-motionphi}) 右端也为零。此时绝缘壁上的零法向电流条件仍要求 $\partial_n\phi=\mathbf n\cdot(\mathbf u\times\mathbf B_0)$，这正是图~\ref{fig:ch2-flow}（a）中横向电位差的来源。
-
-取 $x$ 轴沿潜体纵轴指向艏部，$z$ 轴竖直向上，$y$ 轴按右手坐标系确定。当背景磁场竖直向下时，$\mathbf B_0=B_z\mathbf e_z$，$B_z<0$，有
+式中，$s_{\rm mot}=-\nabla\cdot\mathbf J_v$ 为水体运动产生的体电流源项。对于随时间变化的流动，取速度场在角频率 $\omega$ 处的分量，代入式~(\ref{eq:ch2-rhoeq})，得到
 \begin{equation}
-\mathbf J_v=\sigma_{\rm w} B_z(u_y\mathbf e_x-u_x\mathbf e_y),\qquad
-s_{\rm mot}=-\sigma_{\rm w}B_z
+\rho_{\mathrm{eq},V}^{\rm mot}
+=-c_{\rm w}(\omega)\nabla\cdot\mathbf J_v
+=-\frac{\varepsilon_{\rm w}}{1+\mathrm j\omega\tau_{\rm w}}\,
+\mathbf B_0\cdot\boldsymbol{\omega}_u .
+\label{eq:ch2-wakecharge}
+\end{equation}
+在稳态下，等效体电荷密度为 $-\varepsilon_{\rm w}\mathbf B_0\cdot\boldsymbol{\omega}_u$。涡量垂直于地磁场时，该处等效体电荷密度为零。
+
+取 $x$ 轴沿潜体纵轴指向艏部，$z$ 轴竖直向上，$y$ 轴按右手坐标系确定。当背景磁场竖直向下时，$\mathbf B_0=B_z\mathbf e_z$，$B_z<0$。对于稳态尾流，有
+\begin{equation}
+\begin{aligned}
+\mathbf J_v&=\sigma_{\rm w} B_z(u_y\mathbf e_x-u_x\mathbf e_y),\\
+\rho_{\mathrm{eq},V}^{\rm mot}
+&=-\varepsilon_{\rm w}B_z
 \left(\frac{\partial u_y}{\partial x}-\frac{\partial u_x}{\partial y}\right).
+\end{aligned}
 \label{eq:ch2-Jv}
 \end{equation}
-桨后轴向速度 $u_x$ 产生横向电流分量，其沿 $y$ 方向的变化进入体源项。绕桨轴旋转的水体中，速度的水平横向分量 $u_y$ 产生纵向电流分量，而平行于磁场的 $u_z$ 对叉积的贡献为零。计算螺旋桨引起的电场增量时，可将尾流速度与均匀来流之差代入上式，再结合潜体表面和水域边界的电流条件求解电位增量。
+以图~\ref{fig:ch2-flow}（b）中的轴向流动为例，若 $u_x$ 关于桨轴对称，则其横向梯度在轴线两侧异号，形成正、负两个体电荷区。旋转流动还通过 $u_y$ 沿轴向的变化影响体电荷分布。平行于磁场的速度分量 $u_z$ 对运动电流没有贡献。
 
-\subsection{水下电学源的统一描述}
+计算螺旋桨引起的等效电荷增量时，取桨后速度场与均匀来流之差 $\Delta\mathbf u$，相应的运动电流增量为 $\Delta\mathbf J_v=\sigma_{\rm w}\Delta\mathbf u\times\mathbf B_0$。均匀来流的涡量为零，扣除来流不改变水体内部的体电荷密度。若边界上 $\mathbf n\cdot\Delta\mathbf J_v$ 非零，还应计入 $c_{\rm w}\mathbf n\cdot\Delta\mathbf J_v$ 对等效面电荷密度的贡献。
+
+\subsection{水下目标等效电荷源的统一表示}
 \label{sec:ch2-unified}
 
-电化学作用和轴系调制决定电流从哪些金属表面进入海水以及由何处返回，水体运动则在给定速度场的区域内产生分布式电流。表~\ref{tab:ch2-excitation} 归纳了各物理过程对应的输入量及其在电场模型中的表示。
+记水域为 $\Omega_w$，与海水接触的电极和金属表面合记为 $\Gamma_e$。将电化学作用及轴系转动引起的电流交换全部计入 $j_\Gamma$，水体内部的规定电流取为 $\mathbf J_v$。对给定频率分量，式~(\ref{eq:ch2-eqs}) 和式~(\ref{eq:ch2-normal-current}) 分别给出
+\begin{equation}
+  \begin{aligned}
+    -\nabla\cdot(\gamma_{\rm w}\nabla\phi)&=-\nabla\cdot\mathbf J_v &&\text{在 }\Omega_w\text{ 内},\\
+    \gamma_{\rm w}\partial_n\phi&=j_\Gamma+\mathbf n\cdot\mathbf J_v &&\text{在 }\Gamma_e\text{ 上}.
+  \end{aligned}
+  \label{eq:ch2-bvp-w}
+\end{equation}
+取 $\mathbf n$ 为水域外法向。把 $j_\Gamma$ 在 $\Gamma_e$ 以外延拓为零，表示这些位置无外部电极注入电流。水—气界面的法向总电流由两侧介质的界面条件确定。据此，水下目标的等效电荷分布可统一写为
+\begin{equation}
+\begin{aligned}
+\rho_{\mathrm{eq},V}(\mathbf r,\omega)
+&=-c_{\rm w}(\omega)\nabla\cdot\mathbf J_v, &&\mathbf r\in\Omega_w,\\
+\rho_{\mathrm{eq},S}(\mathbf r,\omega)
+&=c_{\rm w}(\omega)\big(j_\Gamma+\mathbf n\cdot\mathbf J_v\big), &&\mathbf r\in\partial\Omega_w .
+\end{aligned}
+\label{eq:ch2-source-distribution}
+\end{equation}
+式中，$j_\Gamma$ 的稳态分量和周期分量由金属表面各处的电流密度确定。水体运动既可在水域内部形成体电荷，也可在边界处形成面电荷。表~\ref{tab:ch2-excitation} 列出了各类激励的贡献。
 
 \begin{table}[!htbp]
 \centering\small
-\caption{水下目标电学源及其在电位模型中的表示}
+\caption{各类水下电流激励对应的等效电荷密度}
 \label{tab:ch2-excitation}
 \begin{tabular}{lll}
 \toprule
-物理过程 & 主要输入量 & 电流表示\\
+物理过程 & 等效体电荷密度（$\mathrm{C/m^3}$） & 等效面电荷密度（$\mathrm{C/m^2}$）\\
 \midrule
-船体电化学作用与阴极保护 & 保护电流、极化曲线 & 界面电流密度 $j_\Gamma$\\
-轴系转动 & 轴系电阻 $R_{\rm s}(\theta)$ & 船体及桨盘回流的周期变化\\
-水体运动 & 速度场 $\mathbf u$、背景磁场 $\mathbf B_0$ & 体电流密度 $\mathbf J_v$\\
+电化学作用与阴极保护（稳态） & $0$ & $\tau_{\rm w} j_\Gamma$\\
+轴系电阻变化（交流分量） & $0$ & $c_{\rm w}(\omega)\Delta j_\Gamma$\\
+水体运动 & $-c_{\rm w}(\omega)\nabla\cdot\mathbf J_v$ & $c_{\rm w}(\omega)\mathbf n\cdot\mathbf J_v$\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-记水域为 $\Omega_w$，与海水接触的各电极和金属表面合记为 $\Gamma_e$，$\mathbf n$ 为水域单位外法向。对给定频率分量，取 $\gamma_{\rm w}=\sigma_{\rm w}+\mathrm j\omega\varepsilon_{\rm w}$。将式~(\ref{eq:ch2-eqs}) 中的规定电流密度取为 $\mathbf J_v$，电极电流全部通过边界给出，则
+用 $\mathrm dQ_{\rm eq}$ 表示等效电荷元。对任意光滑函数 $g(\mathbf r)$，将式~(\ref{eq:ch2-source-distribution}) 中的体电荷和面电荷分别加权积分，并对运动电流的散度项分部积分，得到
 \begin{equation}
-  \begin{aligned}
-    -\nabla\cdot(\gamma_{\rm w}\nabla\phi)&=-\nabla\cdot\mathbf J_v &&\text{在 }\Omega_w\text{ 内},\\
-    \mathbf n\cdot(-\gamma_{\rm w}\nabla\phi+\mathbf J_v)&=-j_\Gamma &&\text{在 }\Gamma_e\text{ 上}.
-  \end{aligned}
-  \label{eq:ch2-bvp-w}
+\begin{aligned}
+\int g\,\mathrm dQ_{\rm eq}
+&=\int_{\Omega_w}g\rho_{\mathrm{eq},V}\,\mathrm dV
++\int_{\partial\Omega_w}g\rho_{\mathrm{eq},S}\,\mathrm dS\\
+&=c_{\rm w}(\omega)\left[
+\int_{\Gamma_e}g j_\Gamma\,\mathrm dS+
+\int_{\Omega_w}\mathbf J_v\cdot\nabla g\,\mathrm dV\right].
+\end{aligned}
+\label{eq:ch2-charge-integral}
 \end{equation}
-界面电流密度以注入水体为正，故第二式右端取负号。对绝缘表面取 $j_\Gamma=0$。水体静止时 $\mathbf J_v=0$，方程退化为由界面电流驱动的电位问题。存在轴系调制时，先由各转角下的回路方程和极化曲线确定界面电流分布，再对周期解提取相应的频率分量。水面处的电位和法向电流还需满足水体与空气之间的界面条件。
-
-为研究电流分布对远处电场的影响，考虑图~\ref{fig:ch2-pair} 所示的静水闭合回路。将全部注入面和回流面分别记为 $\Gamma_+$ 和 $\Gamma_-$，两者通过的电流大小均为 $I_b$。用各面元通过的电流作为权重，可得注入区与回流区的电流中心
+分部积分产生的边界项恰与运动电流对应的面电荷项相消。取 $g=1$ 时，式~(\ref{eq:ch2-charge-integral}) 右端仅余电极的净注入电流与 $c_{\rm w}$ 的乘积。对电流收支平衡的闭合回路，总等效电荷为零。分别取 $g=x,y,z$，可得等效电荷分布的电偶极矩
 \begin{equation}
-\mathbf r_+=\frac{1}{I_b}\int_{\Gamma_+}\mathbf r' j_\Gamma\,\mathrm dS,\qquad
-\mathbf r_-=-\frac{1}{I_b}\int_{\Gamma_-}\mathbf r' j_\Gamma\,\mathrm dS .
+\mathbf p_q=\int\mathbf r\,\mathrm dQ_{\rm eq}
+=c_{\rm w}(\omega)\left[
+\int_{\Gamma_e}\mathbf r j_\Gamma\,\mathrm dS+
+\int_{\Omega_w}\mathbf J_v\,\mathrm dV\right].
+\label{eq:ch2-charge-moment}
+\end{equation}
+其单位为 $\mathrm{C\cdot m}$。当总等效电荷为零时，$\mathbf p_q$ 与坐标原点的选取无关。
+
+以静止水体中的稳态电流回路为例，设注入区 $\Gamma_+$ 和回流区 $\Gamma_-$ 的电流大小均为 $I_b$，对应的等效电荷分别为 $+Q_b$ 和 $-Q_b$，其中 $Q_b=\tau_{\rm w} I_b$。由等效面电荷密度确定正、负电荷中心
+\begin{equation}
+\mathbf r_+=\frac{1}{Q_b}\int_{\Gamma_+}\mathbf r\,\rho_{\mathrm{eq},S}\,\mathrm dS,\qquad
+\mathbf r_-=-\frac{1}{Q_b}\int_{\Gamma_-}\mathbf r\,\rho_{\mathrm{eq},S}\,\mathrm dS .
 \label{eq:ch2-centres}
 \end{equation}
 
 \input{theory/pair}
 
-将两处电流分别集中在 $\mathbf r_+$ 和 $\mathbf r_-$，所得电流源对与原分布具有相同的净注入电流和电流偶极矩。按由回流中心指向注入中心的方向定义电流偶极矩，有
+如图~\ref{fig:ch2-pair} 所示，将正、负电荷分别集中于各自的电荷中心，所得点电荷对与原分布具有相同的总电荷和电偶极矩。记电流偶极矩为 $\mathbf p=\int_{\Gamma_e}\mathbf r j_\Gamma\,\mathrm dS$，则
 \begin{equation}
-\mathbf p=\int_{\Gamma_e}\mathbf r' j_\Gamma\,\mathrm dS
-=I_b(\mathbf r_+-\mathbf r_-).
+\mathbf p_q=Q_b(\mathbf r_+-\mathbf r_-)=\tau_{\rm w}\mathbf p .
 \label{eq:ch2-surface-dipole}
 \end{equation}
-其单位为 $\mathrm{A\cdot m}$。当辅助阳极的位置和注入电流保持不变，且两支路各自的回流中心近似固定时，式~(\ref{eq:ch2-transfer}) 所描述的回流转移使偶极矩产生增量
+对于轴系转动引起的回流转移，若辅助阳极的电流分布保持不变，且船体和桨盘的回流中心 $\mathbf r_{\rm h}$ 和 $\mathbf r_{\rm p}$ 近似固定，由式~(\ref{eq:ch2-shaft-charge}) 得到电偶极矩增量
 \begin{equation}
-\Delta\mathbf p=\Delta K_{\rm p}(\mathbf r_{\rm h}-\mathbf r_{\rm p}) .
+\Delta\mathbf p_q(t)\approx \tau_{\rm w} A\cos\theta\,(\mathbf r_{\rm p}-\mathbf r_{\rm h}).
 \label{eq:ch2-shaftmoment}
 \end{equation}
-同样大小的回流增量作用在相距越远的两个区域，产生的偶极矩变化越大。对于均匀无界水体中偶极矩非零的局域电流分布，当观测距离远大于源区尺度时，可用偶极项近似其远场。水下目标与接收位置之间还存在水面，有限水深下海底也会改变电流路径。下一节从点电流源出发，分析这些边界对水体电位和空气侧电场的影响。
+因此，在总保护电流不变的条件下，轴系转动仍可引起电偶极矩的周期性变化。
+
+对图~\ref{fig:ch2-pair}（b）中的点电荷对，加权积分为 $Q_b[g(\mathbf r_+)-g(\mathbf r_-)]$。只要两个位置的权重不同，等量异号电荷的贡献就不能完全抵消。当权重在各源区内的空间变化不能用线性函数近似时，需要保留电荷的实际分布，按式~(\ref{eq:ch2-charge-integral}) 积分。为计算空气侧接收球的感应电荷，还需根据水体、空气及接收球的边界条件确定相应的权重函数。
 
 \section{水体传播与水—气界面条件}
 \label{sec:ch2-propagation}

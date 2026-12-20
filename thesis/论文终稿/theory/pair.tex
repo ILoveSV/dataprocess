@@ -1,24 +1,23 @@
 \begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[>=Stealth,font=\footnotesize]
-\foreach \dx/\s/\txt in {0/1/注入区,3.7/-1/回流区}{
+\foreach \dx/\sgn/\col/\txt in {0/+/orange/注入区,3.55/-/blue/回流区}{
 \begin{scope}[shift={(\dx,0)}]
-\draw[fill=cyan!7,draw=teal!80!black] (0,0)ellipse(.97 and 1.35);
-\foreach \y/\l in {-.82/.55,-.41/.83,0/1.04,.41/.83,.82/.55}{
-\ifnum\s=1 \draw[->,teal!75!black,thick](1,\y)--++(\l,0);
-\else \draw[<-,orange!85!black,thick](-1,\y)--++(-.48*\l,0);\fi}
+\draw[fill=\col!5,draw=\col!70!black,semithick] (0,0)ellipse(1.07 and 1.32);
+\foreach \x/\y in {0/1.03,-.5/.77,.5/.77,-.76/.3,.76/.3,-.76/-.3,.76/-.3,-.5/-.77,.5/-.77,0/-1.03}{
+\node[inner sep=0pt,text=\col!70!black] at (\x,\y) {$\sgn$};}
 \fill(0,0)circle(1.6pt);
-\ifnum\s=1 \node[below] at(0,-.04){$\mathbf r_+$};\else \node[below] at(0,-.04){$\mathbf r_-$};\fi
-\node at(0,1.72){\txt};
+\node[below] at(0,-.04){$\mathbf r_{\sgn}$};
+\node at(0,1.68){\txt\ $\Gamma_{\sgn}$};
 \end{scope}}
-\draw[->,thick](5.27,0)--(6.62,0);
-\foreach \x/\i/\r in {8/I_b/+,12/-I_b/-}{
-\node[draw,fill=cyan!7,circle,minimum size=9mm] at(\x,0){$\i$};
-\node at(\x,-.88){$\mathbf r_{\r}$};}
-\draw[->,teal!75!black,very thick](12,.99)--node[above]{$\mathbf p$}(8,.99);
-\draw[->,thick](8.5,0)--node[below]{水中电流}(11.5,0);
-\node at(1.85,-1.85){（a）分布式界面电流};\node at(10,-1.85){（b）等效电流源对};
+\draw[->,thick](5.12,0)--(6.72,0);
+\foreach \x/\sgn/\col in {7.95/+/orange,11.55/-/blue}{
+\node[draw=\col!70!black,semithick,fill=\col!5,circle,minimum size=10mm] at(\x,0){$\sgn Q_b$};
+\node at(\x,-.89){$\mathbf r_{\sgn}$};}
+\draw[->,teal!75!black,very thick](11.55,1.04)--node[above]{$\mathbf p_q$}(7.95,1.04);
+\node at(1.775,-1.85){（a）等效面电荷分布};
+\node at(9.75,-1.85){（b）集中于电荷中心的点电荷对};
 \end{tikzpicture}
-\caption{界面电流的等效集中表示与电流偶极矩方向}
+\caption{等效面电荷的集中表示与电偶极矩方向}
 \label{fig:ch2-pair}
 \end{figure}

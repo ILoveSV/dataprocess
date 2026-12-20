@@ -19,12 +19,12 @@
 \foreach \y/\v in {.3/-1,1.5/0,2.7/1}\node[left]at(0,\y){$\v$};
 \draw[very thick,teal!75!black]plot[domain=0:5.6,samples=101](\x,{1.5-1.2*cos(360*\x/5.6)});
 \draw[very thick,orange!85!black,dashed]plot[domain=0:5.6,samples=101](\x,{1.5+1.2*cos(360*\x/5.6)});
-\draw[teal!75!black,very thick](.25,3.44)--(.98,3.44)node[right,black]{$\Delta K_{\rm p}/A$};
-\draw[orange!85!black,very thick,dashed](3.1,3.44)--(3.83,3.44)node[right,black]{$\Delta K_{\rm h}/A$};
-\node at(2.8,-.83){（b）回流增量的一阶近似};
+\draw[teal!75!black,very thick](.25,3.44)--(.98,3.44)node[right,black]{$\Delta Q_{\rm h}/(\tau_{\rm w}A)$};
+\draw[orange!85!black,very thick,dashed](3.1,3.44)--(3.83,3.44)node[right,black]{$\Delta Q_{\rm p}/(\tau_{\rm w}A)$};
+\node at(2.8,-.83){（b）归一化等效电荷增量};
 \fi
 \end{scope}}
 \end{tikzpicture}
-\caption{轴系电阻的周期变化与两支路回流增量的相位关系}
+\caption{轴系电阻与船体、桨盘等效电荷增量的相位关系}
 \label{fig:ch2-redistribute}
 \end{figure}

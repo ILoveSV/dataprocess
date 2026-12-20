@@ -1,28 +1,52 @@
 \begin{figure}[!htbp]
-\centering\small
-\begin{tikzpicture}[font=\small,>=Stealth,line cap=round,line join=round,
- sea/.style={draw=teal!75!black,thick},flow/.style={->,thick,orange!80!black},
- metal/.style={draw=black!75,fill=blue!8!gray!24},lab/.style={fill=white,inner sep=1.5pt}]
-
-\fill[cyan!7] (0,-2.85)rectangle(14,0);
-\draw[sea] (0,0)--(14,0);
-\node at(1,1.45){空气};\node at(1,-1.5){水体};\node at(1,.29){水面};
-\draw[thick] (3,-1.62)--(6,-1.62);
-\foreach \x/\s/\txt in {3/+/注入,6/-/回流}{
-\node[circle,draw,fill=white,inner sep=3pt] at(\x,-1.62){$\s$};
-\node at(\x,-2.24){\txt};}
-\foreach \v in {.65,1.13,1.65}\draw[flow] (3,-1.39)..controls(3,-1.39+\v)and(6,-1.39+\v)..(6,-1.39);
-\draw[densely dashed] (4.5,-1.62)--(4.5,2.58) (10.6,0)--(10.6,2.58) (10.6,1.28)--(13.5,1.28) (6,-1.62)--(8.7,-1.62);
-\draw[<->] (4.5,2.4)--node[above]{水平距离 $x$}(10.6,2.4);
-\draw[<->] (8.3,0)--node[right]{源深 $d$}(8.3,-1.62);
-\draw[<->] (13.3,0)--node[right]{$h$}(13.3,1.28);
-\shade[ball color=teal!32] (10.6,1.28) circle(.46);
-\draw (10.6,1.28) circle(.46);
-\node at(10.6,.45){理想接收球};
-\node at(11,-.85){水面电位 $\phi_s$};
-\draw[->] (11,-.58)--(11,-.06);
-
+\centering
+\begin{tikzpicture}[font=\footnotesize,line cap=round,line join=round,
+    water/.style={draw=teal!75!black,thick},
+    contour/.style={draw=teal!65!black,semithick},
+    sourcepositive/.style={text=orange!70!black,inner sep=0pt},
+    sourcenegative/.style={text=blue!70!black,inner sep=0pt}]
+% 两个问题采用相同的接收球和水面位置。右图的等值线仅表示水中权重。
+\foreach \dx in {0,7.35}{
+  \begin{scope}[xshift=\dx cm]
+    \fill[cyan!6] (0,-2.72) rectangle (6.8,0);
+    \draw[water] (0,0)--(6.8,0);
+    \node at (.56,1.46){空气};
+    \node at (.56,-.34){水体};
+    \node at (5.9,.28){水面};
+    \shade[ball color=teal!23] (3.4,1.15) circle (.49);
+    \draw[black!75,semithick] (3.4,1.15) circle (.49);
+  \end{scope}
+}
+% 实际问题：给定电位的接收球与水下等效源。
+\draw[thin] (2.91,1.15)--(2.19,1.15)--(2.19,.69);
+\foreach \y/\r in {.69/.22,.59/.14,.49/.06}
+  \draw (2.19-\r,\y)--(2.19+\r,\y);
+\node[anchor=west] at (4,1.15){感应电荷 $Q_k$};
+\draw[thick,black!65] (1.85,-1.18) ellipse (1.07 and .45);
+\foreach \x/\y in {1.18/-.61,1.85/-.51,2.52/-.61}
+  \node[sourcepositive] at (\x,\y){$+$};
+\foreach \x/\y in {1.18/-1.75,1.85/-1.85,2.52/-1.75}
+  \node[sourcenegative] at (\x,\y){$-$};
+\draw[thin,dashed,black!55] (5.02,-1.18) ellipse (1.23 and .81);
+\foreach \x/\y in {4.26/-1.17,4.68/-.78,4.68/-1.55,4.95/-1.15}
+  \node[sourcepositive] at (\x,\y){$+$};
+\foreach \x/\y in {5.27/-.74,5.27/-1.58,5.61/-1.17,5.91/-.98}
+  \node[sourcenegative] at (\x,\y){$-$};
+\node at (1.85,-2.34){等效面电荷 $\rho_{\mathrm{eq},S}$};
+\node at (5.02,-2.34){等效体电荷 $\rho_{\mathrm{eq},V}$};
+\node at (3.4,-3.16){（a）接收球与水下等效电荷源};
+% 辅助问题：接收球取单位权重电位，去掉实际源。
+\begin{scope}[xshift=7.35cm]
+  \node[anchor=west] at (4,1.15){权重电位 $\psi_k=1$};
+  \begin{scope}
+    \clip (0,-2.72) rectangle (6.8,-.02);
+    \foreach \r in {1.42,1.77,2.23,2.84,3.65,4.58}
+      \draw[contour] (3.4,1.15) circle (\r);
+  \end{scope}
+  \node[fill=cyan!6,inner sep=2pt] at (3.4,-2.05){广义权重函数 $W_k(\mathbf r,\omega)$};
+  \node at (3.4,-3.16){（b）接收球对应的水中权重分布};
+\end{scope}
 \end{tikzpicture}
-\caption{水下电流源、水面与空气侧理想接收球的相对位置}
+\caption{固定电位接收球的感应电荷与跨介质权重分布示意图}
 \label{fig:ch2-layers}
 \end{figure}
